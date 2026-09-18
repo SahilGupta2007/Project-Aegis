@@ -1,0 +1,147 @@
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+Score = Annotated[float, Field(strict=True, ge=0, le=1, allow_inf_nan=False)]
+ClaimStatus = Literal["SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE"]
+Verdict = Literal["PASS", "BLOCK", "REVIEW"]
+VerificationMode = Literal["binary_entailment", "three_way_nli"]
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class InspectRequest(StrictModel):
+    prompt: str = Field(min_length=1, max_length=6000)
+    threshold: Score = 0.75
+    context: str | None = Field(None, max_length=12000)
+
+
+class AtomicClaim(StrictModel):
+    text: str = Field(min_length=1, max_length=600)
+    verifiable: bool
+    claim_type: Literal["factual", "opinion", "creative", "conversational"]
+
+
+class Generation(StrictModel):
+    answer: str = Field(min_length=1, max_length=10000)
+    claims: list[AtomicClaim] = Field(max_length=12)
+
+
+class NLI(StrictModel):
+    entailment: Score
+    contradiction: Score
+    neutral: Score
+
+
+class BinaryEntailment(StrictModel):
+    evidence_support_score: Score
+
+
+class Mismatches(StrictModel):
+    numeric_mismatch: bool = False
+    year_mismatch: bool = False
+    date_mismatch: bool = False
+    integer_mismatch: bool = False
+    decimal_mismatch: bool = False
+    percentage_mismatch: bool = False
+    currency_mismatch: bool = False
+    negation_mismatch: bool = False
+    entity_mismatch: bool = False
+    unit_mismatch: bool = False
+
+
+class Evidence(StrictModel):
+    source_name: str = Field(max_length=100)
+    title: str = Field(max_length=300)
+    url: str | None = Field(None, max_length=1000)
+    snippet: str = Field(max_length=1200)
+    independent: bool = True
+    retrieval_score: Score = 0
+    ranking_method: Literal["lexical", "embedding"] = "lexical"
+    nli: NLI | None = None
+    evidence_support_score: Score | None = None
+    verification_mode: VerificationMode | None = None
+    deterministic_conflict: bool = False
+    verifier_error: str | None = None
+    mismatches: Mismatches = Field(default_factory=Mismatches)
+
+
+class Features(Mismatches):
+    max_entailment: Score = 0
+    max_contradiction: Score = 0
+    max_neutral: Score = 0
+    top_retrieval_similarity: Score = 0
+    mean_retrieval_similarity: Score = 0
+    retrieval_confidence: Score = 0
+    source_support_count: int = 0
+    source_contradiction_count: int = 0
+    evidence_count: int = 0
+
+
+class ClaimResult(StrictModel):
+    claim_id: str
+    text: str
+    status: ClaimStatus
+    risk_score: Score
+    score_is_calibrated: bool = False
+    verification_method: str = "remote_nli_with_deterministic_checks_v1"
+    contradiction_strength: Score = 0
+    supporting_evidence_count: int = 0
+    contradicting_evidence_count: int = 0
+    ambiguous_evidence_count: int = 0
+    signals: Features
+    decision_reasons: list[str]
+    evidence: list[Evidence]
+
+
+class Telemetry(StrictModel):
+    verification_mode: VerificationMode = "binary_entailment"
+    verifier_provider: str = "huggingface"
+    verifier_model: str = "facebook/bart-large-mnli"
+    verifier_degraded: bool = False
+    verifier_status: Literal["not_used", "healthy", "degraded"] = "not_used"
+    retrieval_provider: str = "wikipedia"
+    retrieval_status: str = "not_used"
+    total_latency_ms: float = 0
+    generation_latency_ms: float = 0
+    coverage_latency_ms: float = 0
+    retrieval_latency_ms: float = 0
+    embedding_latency_ms: float = 0
+    nli_latency_ms: float = 0
+    verification_latency_ms: float = 0
+    claim_coverage_warning: bool = False
+    claim_coverage_ratio: Score = 1
+    claim_limit_reached: bool = False
+    providers: dict[str, str] = Field(
+        default_factory=lambda: {
+            "groq": "not_used",
+            "wikipedia": "not_used",
+            "huggingface_embeddings": "not_used",
+            "huggingface_nli": "not_used",
+        }
+    )
+    provider_failures: list[str] = Field(default_factory=list)
+
+
+class Summary(StrictModel):
+    total_verifiable_claims: int
+    supported: int
+    contradicted: int
+    insufficient_evidence: int
+
+
+class InspectResponse(StrictModel):
+    request_id: str
+    prompt: str
+    threshold: Score
+    primary_response: str
+    verdict: Verdict
+    risk_score: Score
+    score_is_calibrated: bool = False
+    risk_score_kind: str = "heuristic_review_priority"
+    decision_reasons: list[str]
+    claims: list[ClaimResult]
+    summary: Summary
+    telemetry: Telemetry
