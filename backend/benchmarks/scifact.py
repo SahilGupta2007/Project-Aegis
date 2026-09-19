@@ -121,6 +121,10 @@ def stratified_sample(
     groups = {label: [r for r in records if r.label == label] for label in classes}
     for group in groups.values():
         rng.shuffle(group)
+    eligible = [record for label in classes for record in groups[label]]
+    if limit >= len(eligible):
+        rng.shuffle(eligible)
+        return eligible
     base, remainder = divmod(limit, len(classes))
     sampled = [
         record for i, label in enumerate(classes) for record in groups[label][: base + (i < remainder)]

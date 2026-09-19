@@ -199,6 +199,15 @@ def pending_records(selected: list[Any], existing: list[dict]) -> list[Any]:
     return [record for record in selected if record.example_id not in done]
 
 
+def successful_rows(rows: list[dict]) -> list[dict]:
+    return [row for row in rows if not row.get("provider_errors")]
+
+
+def retryable_provider_errors(errors: list[str]) -> bool:
+    transient = ("timeout", "http_502", "http_503", "rate_limited", "connection_failed")
+    return bool(errors) and all(any(code in error for code in transient) for error in errors)
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8") as handle:
         for row in rows:
@@ -355,7 +364,8 @@ async def run(args: argparse.Namespace) -> None:
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
     predictions = output / "scifact_predictions.jsonl"
-    existing = read_jsonl(predictions) if args.resume else []
+    # Resume only completed records; transient provider failures are retried and replaced.
+    existing = successful_rows(read_jsonl(predictions)) if args.resume else []
     settings = Settings(max_concurrency=args.concurrency)
     cache = BenchmarkCache(root / ".benchmark_data" / "benchmark_cache.sqlite3")
     limits = httpx.Limits(max_connections=args.concurrency, max_keepalive_connections=args.concurrency)
@@ -366,14 +376,20 @@ async def run(args: argparse.Namespace) -> None:
 
         async def bounded(record: Any) -> dict:
             async with semaphore:
-                return await evaluator.evaluate(record)
+                result = await evaluator.evaluate(record)
+                for delay in (1, 2):
+                    if not retryable_provider_errors(result["provider_errors"]):
+                        break
+                    await asyncio.sleep(delay)
+                    result = await evaluator.evaluate(record)
+                return result
 
         pending = pending_records(selected, existing)
         for start in range(0, len(pending), args.concurrency):
             batch = await asyncio.gather(
                 *(bounded(record) for record in pending[start : start + args.concurrency])
             )
-            existing.extend(batch)
+            existing.extend(successful_rows(batch))
             write_jsonl(predictions, existing)
             if any("rate_limited" in error for row in batch for error in row["provider_errors"]):
                 break

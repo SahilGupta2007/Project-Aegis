@@ -4,7 +4,7 @@ import pytest
 
 from benchmarks.cache import BenchmarkCache
 from benchmarks.metrics import classification
-from benchmarks.runner import pending_records, read_jsonl
+from benchmarks.runner import pending_records, read_jsonl, retryable_provider_errors, successful_rows
 from benchmarks.scifact import SciFactRecord, load, map_label, stratified_sample
 
 
@@ -29,6 +29,7 @@ def test_label_mapping_and_stratified_seed():
         "CONTRADICT": 5,
         "NOINFO": 5,
     }
+    assert len(stratified_sample(records, 100, 42, ("SUPPORT", "CONTRADICT", "NOINFO"))) == 30
 
 
 def test_record_parsing_and_malformed_record(tmp_path):
@@ -87,3 +88,11 @@ def test_cache_and_resume_malformed_handling(tmp_path):
     path.write_text("{bad\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Malformed resume file"):
         read_jsonl(path)
+
+
+def test_failed_resume_rows_remain_pending():
+    selected = [record(1, "SUPPORT"), record(2, "SUPPORT")]
+    existing = successful_rows([{"example_id": "1", "provider_errors": ["timeout"]}, {"example_id": "2"}])
+    assert [item.example_id for item in pending_records(selected, existing)] == ["1"]
+    assert retryable_provider_errors(["huggingface_nli: timeout"])
+    assert not retryable_provider_errors(["huggingface_nli: http_402"])
