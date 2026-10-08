@@ -6,6 +6,7 @@ export function isInspection(value: unknown): value is Inspection {
   const r = value as Inspection
   const score = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1
   const strings = (items: unknown) => Array.isArray(items) && items.every(v => typeof v === 'string')
+  const statuses = ['SUPPORTED', 'CONTRADICTED', 'INSUFFICIENT_EVIDENCE']
   return typeof r.request_id === 'string' && typeof r.prompt === 'string' && typeof r.primary_response === 'string'
     && ['PASS', 'BLOCK', 'REVIEW'].includes(r.verdict) && score(r.risk_score) && score(r.threshold)
     && !!r.summary && ['total_verifiable_claims', 'supported', 'contradicted', 'insufficient_evidence']
@@ -23,6 +24,17 @@ export function isInspection(value: unknown): value is Inspection {
     && strings(r.decision_reasons) && Array.isArray(r.claims) && r.claims.length <= 12 && r.claims.every(c =>
       !!c && typeof c.text === 'string' && score(c.risk_score)
       && ['SUPPORTED', 'CONTRADICTED', 'INSUFFICIENT_EVIDENCE'].includes(c.status)
+      && (c.shadow == null || (typeof c.shadow.enabled === 'boolean'
+        && ['ready', 'degraded'].includes(c.shadow.model_status)
+        && statuses.includes(c.shadow.rule_status)
+        && (c.shadow.status === null || statuses.includes(c.shadow.status))
+        && (c.shadow.raw_class === null || statuses.includes(c.shadow.raw_class))
+        && (c.shadow.contradiction_score === null || score(c.shadow.contradiction_score))
+        && (c.shadow.agree === null || typeof c.shadow.agree === 'boolean')
+        && typeof c.shadow.reason === 'string' && typeof c.shadow.abstained === 'boolean'
+        && score(c.shadow.threshold) && c.shadow.score_is_calibrated === false
+        && [c.shadow.feature_latency_ms, c.shadow.inference_latency_ms, c.shadow.total_latency_ms]
+          .every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0)))
       && !!c.signals && strings(c.decision_reasons)
       && [c.supporting_evidence_count, c.contradicting_evidence_count, c.ambiguous_evidence_count]
         .every(n => n === undefined || (Number.isInteger(n) && n! >= 0 && n! <= 4))

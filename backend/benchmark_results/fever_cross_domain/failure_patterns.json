@@ -1,0 +1,96 @@
+{
+  "scope": "descriptive feature associations; no causal or manual category claims",
+  "groups": {
+    "correct": {
+      "count": 106,
+      "mean_features": {
+        "claim_character_count": 46.85849056603774,
+        "claim_token_count": 5.433962264150943,
+        "evidence_character_count": 161.6320754716981,
+        "evidence_token_count": 17.632075471698112,
+        "claim_numeric_count": 0.18867924528301888,
+        "evidence_numeric_count": 1.2452830188679245,
+        "lexical_max": 0.6665468703204552,
+        "embedding_max": 0.7866958767737983,
+        "support_max": 0.7893782388953627,
+        "numeric_mismatch": 0.0,
+        "negation_mismatch": 0.07547169811320754,
+        "strict_contradiction": 0.0
+      },
+      "raw_contradiction_abstentions": 0
+    },
+    "false_contradiction": {
+      "count": 2,
+      "mean_features": {
+        "claim_character_count": 52.0,
+        "claim_token_count": 5.0,
+        "evidence_character_count": 206.5,
+        "evidence_token_count": 20.5,
+        "claim_numeric_count": 0.0,
+        "evidence_numeric_count": 0.5,
+        "lexical_max": 0.7916666666666667,
+        "embedding_max": 0.8295211493968964,
+        "support_max": 0.00019256742598372512,
+        "numeric_mismatch": 0.0,
+        "negation_mismatch": 0.0,
+        "strict_contradiction": 0.0
+      },
+      "raw_contradiction_abstentions": 0
+    },
+    "false_support": {
+      "count": 9,
+      "mean_features": {
+        "claim_character_count": 58.22222222222222,
+        "claim_token_count": 7.0,
+        "evidence_character_count": 229.77777777777777,
+        "evidence_token_count": 24.333333333333332,
+        "claim_numeric_count": 0.4444444444444444,
+        "evidence_numeric_count": 2.4444444444444446,
+        "lexical_max": 0.6823192239858906,
+        "embedding_max": 0.7444359461466471,
+        "support_max": 0.6510379191836869,
+        "numeric_mismatch": 0.1111111111111111,
+        "negation_mismatch": 0.1111111111111111,
+        "strict_contradiction": 0.0
+      },
+      "raw_contradiction_abstentions": 0
+    },
+    "missed_contradiction_abstained": {
+      "count": 73,
+      "mean_features": {
+        "claim_character_count": 48.50684931506849,
+        "claim_token_count": 6.027397260273973,
+        "evidence_character_count": 163.16438356164383,
+        "evidence_token_count": 17.904109589041095,
+        "claim_numeric_count": 0.2876712328767123,
+        "evidence_numeric_count": 1.547945205479452,
+        "lexical_max": 0.48636116547075453,
+        "embedding_max": 0.6879655555503009,
+        "support_max": 0.009095713021128026,
+        "numeric_mismatch": 0.0410958904109589,
+        "negation_mismatch": 0.0,
+        "strict_contradiction": 0.0
+      },
+      "raw_contradiction_abstentions": 30
+    },
+    "support_abstained": {
+      "count": 10,
+      "mean_features": {
+        "claim_character_count": 51.1,
+        "claim_token_count": 6.6,
+        "evidence_character_count": 185.5,
+        "evidence_token_count": 20.7,
+        "claim_numeric_count": 0.3,
+        "evidence_numeric_count": 2.0,
+        "lexical_max": 0.36642857142857144,
+        "embedding_max": 0.6533364236354828,
+        "support_max": 0.3092841724399477,
+        "numeric_mismatch": 0.0,
+        "negation_mismatch": 0.0,
+        "strict_contradiction": 0.0
+      },
+      "raw_contradiction_abstentions": 2
+    }
+  },
+  "frozen_coefficient_source": "../scifact_final_verifier/feature_importance.json"
+}

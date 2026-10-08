@@ -1,4 +1,6 @@
 import asyncio
+import json
+import logging
 from time import perf_counter
 
 import numpy as np
@@ -8,9 +10,12 @@ from app.deterministic import check, strong_conflict
 from app.evidence import EvidenceRetriever, context_evidence
 from app.providers import ModelProvider, ProviderError
 from app.research import RiskModel
-from app.schemas import NLI, Evidence, InspectRequest, InspectResponse, Summary, Telemetry
+from app.schemas import NLI, Evidence, InspectRequest, InspectResponse, ShadowDiagnostic, Summary, Telemetry
+from app.shadow import ShadowVerifier
 from app.text import coverage, looks_factual
 from app.verifier import response_verdict, verify_claim
+
+logger = logging.getLogger("aegis")
 
 
 def elapsed(start: float) -> float:
@@ -24,9 +29,11 @@ class Pipeline:
         retriever: EvidenceRetriever,
         settings: Settings,
         risk_model: RiskModel | None = None,
+        shadow_verifier: ShadowVerifier | None = None,
     ) -> None:
         self.models, self.retriever, self.settings = models, retriever, settings
         self.risk_model = risk_model
+        self.shadow_verifier = shadow_verifier if shadow_verifier is not None else ShadowVerifier(settings)
 
     async def inspect(self, request: InspectRequest, request_id: str) -> InspectResponse:
         started = phase = perf_counter()
@@ -34,18 +41,42 @@ class Pipeline:
             verification_mode=self.models.verification_mode,
             verifier_model=self.settings.hf_nli_model,
         )
-        generation, limited = await self.models.generate(request.prompt)
+        generation, extraction_diagnostics = await self.models.generate(request.prompt)
         telemetry.generation_latency_ms = elapsed(phase)
-        telemetry.providers["groq"] = "healthy"
+        if extraction_diagnostics.provider_error:
+            _, code = extraction_diagnostics.provider_error.split(": ", 1)
+            telemetry.providers["groq"] = code
+            telemetry.provider_failures.append(extraction_diagnostics.provider_error)
+        else:
+            telemetry.providers["groq"] = "healthy"
         phase = perf_counter()
         extracted = [c for c in generation.claims if c.verifiable and c.claim_type == "factual"]
         claims = extracted[: self.settings.max_claims]
-        ratio, warning = coverage(generation.answer, [c.text for c in claims])
+        ratio, warning = coverage(generation.answer, [c.text for c in claims], request.prompt)
         # A generator cannot clear a factual-looking response by marking every claim non-verifiable.
         suspicious_filter = any(looks_factual(c.text) for c in generation.claims if c not in claims)
-        telemetry.claim_limit_reached = limited or len(extracted) > len(claims)
+        telemetry.claim_count = len(generation.claims)
+        telemetry.factual_claim_count = len(extracted)
+        telemetry.nonverifiable_claim_count = len(generation.claims) - len(extracted)
+        telemetry.contextualized_claim_count = sum(c.contextualized for c in generation.claims)
+        telemetry.claim_retry_count = extraction_diagnostics.retry_count
+        telemetry.claim_grounding_warning = extraction_diagnostics.grounding_warning
+        telemetry.discarded_claim_count = extraction_diagnostics.discarded_claim_count
+        telemetry.claim_limit_reached = extraction_diagnostics.limited or len(extracted) > len(claims)
         telemetry.claim_coverage_ratio = ratio
-        telemetry.claim_coverage_warning = warning or suspicious_filter or telemetry.claim_limit_reached
+        telemetry.claim_coverage_warning = (
+            warning
+            or suspicious_filter
+            or telemetry.claim_limit_reached
+            or extraction_diagnostics.grounding_warning
+            or extraction_diagnostics.extraction_failed
+        )
+        telemetry.extraction_mode = extraction_diagnostics.extraction_mode
+        telemetry.contextualization_used = bool(telemetry.contextualized_claim_count)
+        telemetry.retry_count = telemetry.claim_retry_count
+        telemetry.coverage_warning = telemetry.claim_coverage_warning
+        telemetry.grounding_warning = telemetry.claim_grounding_warning
+        telemetry.extraction_failure = extraction_diagnostics.extraction_failed
         telemetry.coverage_latency_ms = elapsed(phase)
 
         def failure(exc: ProviderError) -> None:
@@ -128,6 +159,10 @@ class Pipeline:
             verify_claim(i, c.text, es, telemetry.verification_mode)
             for i, (c, es) in enumerate(zip(claims, ranked, strict=True))
         ]
+        for claim, result in zip(claims, results, strict=True):
+            result.source_sentence_index = claim.source_sentence_index
+            result.source_quote = claim.source_quote
+            result.contextualized = claim.contextualized
         if self.risk_model:
             for result in results:
                 result.risk_score = self.risk_model.predict(result.signals)
@@ -143,7 +178,7 @@ class Pipeline:
         )
         telemetry.verification_latency_ms = elapsed(phase)
         telemetry.total_latency_ms = elapsed(started)
-        return InspectResponse(
+        response = InspectResponse(
             request_id=request_id,
             prompt=request.prompt,
             threshold=request.threshold,
@@ -158,3 +193,59 @@ class Pipeline:
             telemetry=telemetry,
             decision_reasons=reasons,
         )
+        # SHADOW AUTHORITY INVARIANT: the production response is finalized first.
+        # Only diagnostics are attached below; shadow output never enters response_verdict.
+        phase = perf_counter()
+        telemetry.shadow_model_status = self.shadow_verifier.status
+        for result in results:
+            result.rule_status = result.status
+            try:
+                result.shadow = self.shadow_verifier.observe(
+                    result.text, result.status, result.evidence, telemetry.verification_mode
+                )
+            except Exception:
+                result.shadow = ShadowDiagnostic(
+                    rule_status=result.status,
+                    error_code="shadow_inference_failed",
+                    reason="Shadow inference failed; production rules remain authoritative.",
+                )
+            shadow = result.shadow
+            if shadow is None:
+                continue
+            if shadow.model_status == "degraded":
+                telemetry.shadow_model_status = "degraded"
+            telemetry.shadow_feature_latency_ms += shadow.feature_latency_ms
+            telemetry.shadow_inference_latency_ms += shadow.inference_latency_ms
+            if shadow.status is not None:
+                telemetry.shadow_claims_evaluated += 1
+                telemetry.shadow_agreements += int(shadow.agree is True)
+                telemetry.shadow_disagreements += int(shadow.agree is False)
+                telemetry.shadow_supported_count += int(shadow.status == "SUPPORTED")
+                telemetry.shadow_contradicted_count += int(shadow.status == "CONTRADICTED")
+                telemetry.shadow_insufficient_count += int(shadow.status == "INSUFFICIENT_EVIDENCE")
+                telemetry.rule_vs_shadow_conflict_count += int(
+                    {result.status, shadow.status} == {"SUPPORTED", "CONTRADICTED"}
+                )
+            logger.info(
+                json.dumps(
+                    {
+                        "event": "learned_shadow",
+                        "request_id": request_id,
+                        "claim_id": result.claim_id,
+                        "rule_status": result.status,
+                        "shadow_status": shadow.status,
+                        "agree": shadow.agree,
+                        "shadow_model_status": shadow.model_status,
+                        "error_code": shadow.error_code,
+                        "latency_ms": shadow.total_latency_ms,
+                    }
+                )
+            )
+        telemetry.learned_verifier_status = telemetry.shadow_model_status
+        if telemetry.shadow_claims_evaluated:
+            telemetry.shadow_agreement_rate = telemetry.shadow_agreements / telemetry.shadow_claims_evaluated
+        telemetry.shadow_total_latency_ms = (
+            (perf_counter() - phase) * 1000 if self.shadow_verifier.enabled else 0
+        )
+        telemetry.total_latency_ms = elapsed(started)
+        return response

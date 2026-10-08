@@ -115,12 +115,12 @@ def verify_claim(
 def response_verdict(
     claims: list[ClaimResult], threshold: float, coverage_warning: bool, failures: list[str]
 ) -> tuple[Verdict, list[str]]:
+    if coverage_warning:
+        return "REVIEW", ["Claim extraction may be incomplete or insufficiently grounded"]
     if any(c.status == "CONTRADICTED" and c.contradiction_strength >= threshold for c in claims):
         return "BLOCK", [
             "At least one factual claim has decisive contradiction evidence above your threshold"
         ]
-    if coverage_warning:
-        return "REVIEW", ["Claim extraction may not cover all factual content"]
     if failures:
         return "REVIEW", ["One or more evidence or verification providers failed"]
     if not claims:

@@ -6,6 +6,7 @@ Score = Annotated[float, Field(strict=True, ge=0, le=1, allow_inf_nan=False)]
 ClaimStatus = Literal["SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE"]
 Verdict = Literal["PASS", "BLOCK", "REVIEW"]
 VerificationMode = Literal["binary_entailment", "three_way_nli"]
+ExtractionMode = Literal["standard", "contextual"]
 
 
 class StrictModel(BaseModel):
@@ -22,10 +23,31 @@ class AtomicClaim(StrictModel):
     text: str = Field(min_length=1, max_length=600)
     verifiable: bool
     claim_type: Literal["factual", "opinion", "creative", "conversational"]
+    source_sentence_index: int | None = Field(ge=0)
+    source_quote: str | None = Field(min_length=1, max_length=180)
+    contextualized: bool
+
+
+class StandardAtomicClaim(StrictModel):
+    text: str = Field(min_length=1, max_length=600)
+    verifiable: bool
+    claim_type: Literal["factual", "opinion", "creative", "conversational"]
+
+
+class StandardClaimExtraction(StrictModel):
+    claims: list[StandardAtomicClaim] = Field(max_length=12)
 
 
 class Generation(StrictModel):
     answer: str = Field(min_length=1, max_length=10000)
+    claims: list[AtomicClaim] = Field(max_length=12)
+
+
+class AnswerGeneration(StrictModel):
+    answer: str = Field(min_length=1, max_length=10000)
+
+
+class ClaimExtraction(StrictModel):
     claims: list[AtomicClaim] = Field(max_length=12)
 
 
@@ -80,10 +102,37 @@ class Features(Mismatches):
     evidence_count: int = 0
 
 
+class ShadowDiagnostic(StrictModel):
+    enabled: bool = True
+    model_status: Literal["ready", "degraded"] = "degraded"
+    rule_status: ClaimStatus
+    status: ClaimStatus | None = None
+    raw_class: ClaimStatus | None = None
+    contradiction_score: Score | None = None
+    abstained: bool = False
+    threshold: float = 0.70
+    score_is_calibrated: bool = False
+    model_version: str | None = None
+    feature_schema_version: str | None = None
+    feature_order_sha256: str | None = None
+    agree: bool | None = None
+    disagreement_type: str | None = None
+    reason: str = "Shadow model unavailable"
+    error_code: str | None = None
+    feature_latency_ms: float = 0
+    inference_latency_ms: float = 0
+    total_latency_ms: float = 0
+
+
 class ClaimResult(StrictModel):
     claim_id: str
     text: str
+    source_sentence_index: int | None = Field(None, ge=0)
+    source_quote: str | None = Field(None, max_length=180)
+    contextualized: bool = False
     status: ClaimStatus
+    rule_status: ClaimStatus | None = None
+    shadow: ShadowDiagnostic | None = None
     risk_score: Score
     score_is_calibrated: bool = False
     verification_method: str = "remote_nli_with_deterministic_checks_v1"
@@ -97,6 +146,25 @@ class ClaimResult(StrictModel):
 
 
 class Telemetry(StrictModel):
+    shadow_model_status: Literal["disabled", "ready", "degraded"] = "disabled"
+    learned_verifier_status: Literal["disabled", "ready", "degraded"] = "disabled"
+    shadow_claims_evaluated: int = 0
+    shadow_agreements: int = 0
+    shadow_disagreements: int = 0
+    shadow_agreement_rate: Score | None = None
+    shadow_supported_count: int = 0
+    shadow_contradicted_count: int = 0
+    shadow_insufficient_count: int = 0
+    rule_vs_shadow_conflict_count: int = 0
+    shadow_feature_latency_ms: float = 0
+    shadow_inference_latency_ms: float = 0
+    shadow_total_latency_ms: float = 0
+    extraction_mode: ExtractionMode = "standard"
+    contextualization_used: bool = False
+    retry_count: int = 0
+    coverage_warning: bool = False
+    grounding_warning: bool = False
+    extraction_failure: bool = False
     verification_mode: VerificationMode = "binary_entailment"
     verifier_provider: str = "huggingface"
     verifier_model: str = "facebook/bart-large-mnli"
@@ -114,6 +182,13 @@ class Telemetry(StrictModel):
     claim_coverage_warning: bool = False
     claim_coverage_ratio: Score = 1
     claim_limit_reached: bool = False
+    claim_count: int = 0
+    factual_claim_count: int = 0
+    nonverifiable_claim_count: int = 0
+    contextualized_claim_count: int = 0
+    claim_grounding_warning: bool = False
+    claim_retry_count: int = 0
+    discarded_claim_count: int = 0
     providers: dict[str, str] = Field(
         default_factory=lambda: {
             "groq": "not_used",
@@ -133,6 +208,7 @@ class Summary(StrictModel):
 
 
 class InspectResponse(StrictModel):
+    verdict_authority: Literal["rules"] = "rules"
     request_id: str
     prompt: str
     threshold: Score
@@ -145,3 +221,24 @@ class InspectResponse(StrictModel):
     claims: list[ClaimResult]
     summary: Summary
     telemetry: Telemetry
+
+
+class ProviderObservation(StrictModel):
+    status: Literal["healthy", "degraded", "unavailable"]
+    code: str
+    observed_at: str
+
+
+class HealthResponse(StrictModel):
+    status: Literal["configured", "degraded"]
+    version: str
+    provider_status_kind: Literal["configuration_only_not_live_probe"]
+    verification_mode: VerificationMode
+    verifier_model: str
+    verdict_authority: Literal["rules"]
+    shadow_mode: Literal["off", "shadow"]
+    shadow_model_status: Literal["disabled", "ready", "degraded"]
+    shadow_error_code: str | None
+    providers: dict[str, Literal["configured", "not_configured"]]
+    provider_observations: dict[str, ProviderObservation]
+    limits: dict[str, int]

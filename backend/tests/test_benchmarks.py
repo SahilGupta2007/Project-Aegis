@@ -1,10 +1,20 @@
 import json
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
+from app.providers import ProviderError
+from app.schemas import Evidence
 from benchmarks.cache import BenchmarkCache
 from benchmarks.metrics import classification
-from benchmarks.runner import pending_records, read_jsonl, retryable_provider_errors, successful_rows
+from benchmarks.runner import (
+    Evaluator,
+    pending_records,
+    read_jsonl,
+    retryable_provider_errors,
+    successful_rows,
+)
 from benchmarks.scifact import SciFactRecord, load, map_label, stratified_sample
 
 
@@ -96,3 +106,79 @@ def test_failed_resume_rows_remain_pending():
     assert [item.example_id for item in pending_records(selected, existing)] == ["1"]
     assert retryable_provider_errors(["huggingface_nli: timeout"])
     assert not retryable_provider_errors(["huggingface_nli: http_402"])
+
+
+async def test_quota_failure_stops_before_verifier_calls(tmp_path):
+    class QuotaModels:
+        verification_mode = "binary_entailment"
+        verifier_calls = 0
+
+        async def embed(self, _texts):
+            raise ProviderError("huggingface_embeddings", "http_402", retry_after_seconds=120)
+
+        async def verify(self, _premise, _hypothesis):
+            self.verifier_calls += 1
+
+    models = QuotaModels()
+    cache = BenchmarkCache(tmp_path / "cache.sqlite3")
+    evaluator = Evaluator(
+        models,
+        SimpleNamespace(hf_embedding_model="bge", hf_nli_model="bart", max_evidence_per_claim=3),
+        cache,
+        "full_context",
+    )
+    result = await evaluator.evaluate(
+        SimpleNamespace(
+            example_id="1",
+            claim="A factual claim.",
+            label="NOINFO",
+            documents=({"title": "Paper", "doc_id": 1, "abstract": ["A factual claim has evidence."]},),
+        )
+    )
+    assert result["provider_errors"] == ["huggingface_embeddings: http_402"]
+    assert models.verifier_calls == 0
+    assert evaluator.stats["embedding_requests"] == 1
+    assert evaluator.stats["verifier_requests"] == 0
+    assert evaluator.quota_events[0]["retry_after_seconds"] == 120
+    cache.close()
+
+
+async def test_rate_limit_stops_after_first_verifier_request(tmp_path, monkeypatch):
+    class RateLimitedModels:
+        verification_mode = "binary_entailment"
+        verifier_calls = 0
+
+        async def embed(self, texts):
+            return np.tile([1.0, 0.0], (len(texts), 1))
+
+        async def verify(self, _premise, _hypothesis):
+            self.verifier_calls += 1
+            raise ProviderError(
+                "huggingface_nli",
+                "rate_limited",
+                429,
+                retry_after_seconds=45,
+                rate_limit_metadata={"retry-after": "45"},
+            )
+
+    monkeypatch.setattr(
+        "benchmarks.runner.candidates",
+        lambda *_: [
+            Evidence(source_name="SciFact", title="Paper", snippet=f"Evidence {number}.") for number in (1, 2)
+        ],
+    )
+    models = RateLimitedModels()
+    cache = BenchmarkCache(tmp_path / "cache.sqlite3")
+    evaluator = Evaluator(
+        models,
+        SimpleNamespace(hf_embedding_model="bge", hf_nli_model="bart", max_evidence_per_claim=2),
+        cache,
+        "full_context",
+    )
+    result = await evaluator.evaluate(SimpleNamespace(example_id="2", claim="A claim."))
+    assert result["provider_errors"] == ["huggingface_nli: rate_limited"]
+    assert models.verifier_calls == 1
+    assert evaluator.stats["embedding_requests"] == 1
+    assert evaluator.stats["verifier_requests"] == 1
+    assert evaluator.quota_events[0]["rate_limit_metadata"] == {"retry-after": "45"}
+    cache.close()

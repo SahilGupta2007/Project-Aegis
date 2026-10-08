@@ -1,5 +1,7 @@
 # Live integration pass — 2026-09-18
 
+Historical record. Current architecture/results are in [README](README.md), [evaluation](docs/EVALUATION.md), and [release validation](docs/RELEASE_VALIDATION.md). Preserve the observations below; they do not describe every current feature.
+
 The shared Hugging Face verifier now works as a binary evidence-support adapter. Wikimedia retrieval remains blocked in this environment. No end-to-end live PASS or BLOCK using retrieved evidence was demonstrated, and no paid resource was provisioned.
 
 ## Wikimedia diagnosis

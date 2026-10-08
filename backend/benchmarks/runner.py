@@ -78,6 +78,21 @@ class Evaluator:
     def __init__(self, models: RemoteModels, settings: Settings, cache: BenchmarkCache, mode: str) -> None:
         self.models, self.settings, self.cache, self.mode = models, settings, cache, mode
         self.stats: Counter[str] = Counter()
+        self.quota_events: list[dict[str, Any]] = []
+
+    def record_provider_error(self, record_id: str, stage: str, error: ProviderError) -> None:
+        self.stats[f"provider_error:{error.code}"] += 1
+        if error.code in {"http_402", "rate_limited"}:
+            self.quota_events.append(
+                {
+                    "example_id": record_id,
+                    "stage": stage,
+                    "provider": error.provider,
+                    "code": error.code,
+                    "retry_after_seconds": error.retry_after_seconds,
+                    "rate_limit_metadata": error.rate_limit_metadata,
+                }
+            )
 
     async def _embed(self, claim: str, evidence: list[Evidence]) -> float:
         if not evidence:
@@ -88,6 +103,7 @@ class Evaluator:
         )
         cached = self.cache.get(key)
         if cached is None:
+            self.stats["embedding_requests"] += 1
             vectors = await self.models.embed(texts)
             cached = vectors.tolist()
             self.cache.put(key, "embedding", cached)
@@ -104,6 +120,7 @@ class Evaluator:
         key = self.cache.key("verifier", self.settings.hf_nli_model, self.mode, claim, item.snippet)
         cached = self.cache.get(key)
         if cached is None:
+            self.stats["verifier_requests"] += 1
             signal = await self.models.verify(item.snippet, claim)
             cached = signal.model_dump()
             self.cache.put(key, "verifier", cached)
@@ -125,22 +142,24 @@ class Evaluator:
             await self._embed(record.claim, evidence)
         except ProviderError as exc:
             provider_errors.append(str(exc))
-            self.stats[f"provider_error:{exc.code}"] += 1
+            self.record_provider_error(record.example_id, "embedding", exc)
+            if exc.code in {"http_402", "rate_limited"}:
+                return {"example_id": record.example_id, "provider_errors": provider_errors}
         embedding_ms = milliseconds(phase)
         ranked = sorted(evidence, key=lambda item: item.retrieval_score, reverse=True)[
             : self.settings.max_evidence_per_claim
         ]
         phase = perf_counter()
-        calls = [self._verify(record.claim, item) for item in ranked]
-        results = await asyncio.gather(*calls, return_exceptions=True)
-        for item, result in zip(ranked, results, strict=True):
-            if isinstance(result, ProviderError):
+        for item in ranked:
+            try:
+                await self._verify(record.claim, item)
+            except ProviderError as result:
                 item.verification_mode = self.models.verification_mode
                 item.verifier_error = result.code
                 provider_errors.append(str(result))
-                self.stats[f"provider_error:{result.code}"] += 1
-            elif isinstance(result, Exception):
-                raise result
+                self.record_provider_error(record.example_id, "verifier", result)
+                if result.code in {"http_402", "rate_limited"}:
+                    return {"example_id": record.example_id, "provider_errors": provider_errors}
         verifier_ms = milliseconds(phase)
         phase = perf_counter()
         for item in ranked:
@@ -365,7 +384,13 @@ async def run(args: argparse.Namespace) -> None:
     output.mkdir(parents=True, exist_ok=True)
     predictions = output / "scifact_predictions.jsonl"
     # Resume only completed records; transient provider failures are retried and replaced.
-    existing = successful_rows(read_jsonl(predictions)) if args.resume else []
+    source = predictions if predictions.is_file() else (args.resume_from or predictions)
+    existing = successful_rows(read_jsonl(source)) if args.resume else []
+    selected_ids = {record.example_id for record in selected}
+    if len({row["example_id"] for row in existing}) != len(existing) or any(
+        row["example_id"] not in selected_ids for row in existing
+    ):
+        raise ValueError("Resume rows are not unique members of the selected SciFact sample")
     settings = Settings(max_concurrency=args.concurrency)
     cache = BenchmarkCache(root / ".benchmark_data" / "benchmark_cache.sqlite3")
     limits = httpx.Limits(max_connections=args.concurrency, max_keepalive_connections=args.concurrency)
@@ -378,7 +403,9 @@ async def run(args: argparse.Namespace) -> None:
             async with semaphore:
                 result = await evaluator.evaluate(record)
                 for delay in (1, 2):
-                    if not retryable_provider_errors(result["provider_errors"]):
+                    if not retryable_provider_errors(result["provider_errors"]) or any(
+                        "rate_limited" in error for error in result["provider_errors"]
+                    ):
                         break
                     await asyncio.sleep(delay)
                     result = await evaluator.evaluate(record)
@@ -391,7 +418,38 @@ async def run(args: argparse.Namespace) -> None:
             )
             existing.extend(successful_rows(batch))
             write_jsonl(predictions, existing)
-            if any("rate_limited" in error for row in batch for error in row["provider_errors"]):
+            (output / "request_accounting.json").write_text(
+                json.dumps(
+                    {
+                        "completed_records": len(existing),
+                        "remaining_records": len(selected) - len(existing),
+                        "current_run": dict(evaluator.stats),
+                        "current_run_totals": {
+                            "total_requests": evaluator.stats["embedding_requests"]
+                            + evaluator.stats["verifier_requests"],
+                            "cache_hits": evaluator.stats["embedding_cache_hits"]
+                            + evaluator.stats["verifier_cache_hits"],
+                            "provider_failures": sum(
+                                count
+                                for name, count in evaluator.stats.items()
+                                if name.startswith("provider_error:")
+                            ),
+                            "rate_limit_responses": evaluator.stats["provider_error:rate_limited"],
+                            "quota_payment_limit_responses": evaluator.stats["provider_error:http_402"],
+                        },
+                        "quota_events": evaluator.quota_events,
+                        "historical_requests": "unknown; prior run did not persist exact request accounting",
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            if any(
+                "http_402" in error or "rate_limited" in error
+                for row in batch
+                for error in row["provider_errors"]
+            ):
                 break
         summary = make_summary(args, settings, class_counts(records), existing, evaluator.stats)
     cache.close()
@@ -411,6 +469,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--classes", type=lambda value: tuple(value.split(",")), default=tuple(LABELS))
     parser.add_argument("--concurrency", type=int, choices=range(1, 5), default=3)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--resume-from", type=Path, help="Read existing clean rows without changing their file"
+    )
     parser.add_argument("--output", type=Path, default=Path("benchmark_results/scifact_baseline"))
     parser.add_argument("--mode", choices=("gold_evidence", "full_context"), default="full_context")
     parser.add_argument("--split", choices=("train", "dev"), default="dev")

@@ -1,0 +1,6 @@
+# Optional trusted frozen Model A runtime, not a local neural model.
+-r requirements-runtime-lock.txt
+joblib==1.6.0
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.7.0

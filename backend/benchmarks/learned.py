@@ -261,6 +261,25 @@ class TwoStageVerifier:
         return self.predict_with_scores(x)[0]
 
 
+@dataclass
+class ConservativeModelA:
+    classifier: Pipeline
+    contradiction_threshold: float
+
+    def predict(self, x: np.ndarray) -> np.ndarray:
+        predicted = self.classifier.predict(x).astype(object)
+        contradiction = self.classifier.predict_proba(x)[
+            :, list(self.classifier.classes_).index("CONTRADICTED")
+        ]
+        predicted[(predicted == "CONTRADICTED") & (contradiction < self.contradiction_threshold)] = (
+            "INSUFFICIENT_EVIDENCE"
+        )
+        return predicted
+
+    def predict_proba(self, x: np.ndarray) -> np.ndarray:
+        return self.classifier.predict_proba(x)
+
+
 def save_model(path: Path, model: Any, metadata: dict[str, Any]) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump({"model": model, "metadata": metadata}, path, compress=3)
@@ -269,12 +288,24 @@ def save_model(path: Path, model: Any, metadata: dict[str, Any]) -> int:
 
 def load_model(path: Path, expected_schema: str = FEATURE_SCHEMA_VERSION) -> tuple[Any, dict[str, Any]]:
     payload = joblib.load(path)
+    if not isinstance(payload, dict) or not isinstance(payload.get("metadata"), dict):
+        raise ValueError("Incompatible learned-verifier artifact")
+    metadata = payload["metadata"]
+    model = payload.get("model")
     if (
-        not isinstance(payload, dict)
-        or payload.get("metadata", {}).get("feature_schema_version") != expected_schema
+        metadata.get("feature_schema_version") != expected_schema
+        or metadata.get("feature_order") != list(FEATURE_NAMES)
+        or metadata.get("class_mapping") != list(LABELS)
+        or model is None
+        or not callable(getattr(model, "predict", None))
     ):
         raise ValueError("Incompatible learned-verifier artifact")
-    return payload["model"], payload["metadata"]
+    estimator = model.classifier if isinstance(model, ConservativeModelA) else model
+    if isinstance(estimator, Pipeline) and (
+        estimator.n_features_in_ != len(FEATURE_NAMES) or set(estimator.classes_) != set(LABELS)
+    ):
+        raise ValueError("Incompatible learned-verifier artifact")
+    return model, metadata
 
 
 def load_model_or_fallback(

@@ -50,7 +50,7 @@ export default function App() {
       {healthError && !result && <div className="notice" role="status">{healthError}</div>}
       {error && <div className="error" role="alert"><TriangleAlert size={18}/><span>{error}</span></div>}
       {storageError && <div className="notice" role="status">{storageError}</div>}
-      <div className="workspace-grid"><div className="main-column"><Playground prompt={prompt} setPrompt={setPrompt} threshold={threshold} setThreshold={setThreshold} loading={loading} onRun={run}/><div aria-live="polite"><Results result={result}/></div></div><Diagnostics result={result}/></div>
+      <div className="workspace-grid"><div className="main-column"><Playground prompt={prompt} setPrompt={setPrompt} threshold={threshold} setThreshold={setThreshold} loading={loading} onRun={run}/><div aria-live="polite"><Results result={result} loading={loading}/></div></div><Diagnostics result={result}/></div>
       <div id="history"><History entries={entries} onClear={() => save([])} onSelect={r => { if (!loading) { setResult(r); setPrompt(r.prompt); setThreshold(r.threshold); setError(''); window.scrollTo({ top: 0, behavior: 'smooth' }) } }}/></div>
     </main><footer><span><ShieldCheck size={14}/>Project Aegis</span><span>Available evidence ≠ universal truth. NLI can be wrong.</span><span>STATELESS BACKEND · LOCAL HISTORY</span></footer>
   </div>

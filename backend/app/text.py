@@ -42,26 +42,33 @@ def looks_factual(text: str) -> bool:
         return False
     return bool(
         re.search(
-            r"\b(is|are|was|were|has|have|had|born|won|opened|walked|contains|costs|weighs)\b|\d", lower
+            r"\b(is|are|was|were|has|have|had|born|won|opened|walked|contains|costs|weighs)\b|\d",
+            lower,
         )
     )
 
 
-def coverage(answer: str, claims: list[str]) -> tuple[float, bool]:
+def coverage(answer: str, claims: list[str], user_prompt: str = "") -> tuple[float, bool]:
     # ponytail: English lexical coverage misses paraphrases; warning only, never a truth signal.
-    candidates = [s for s in sentences(answer) if looks_factual(s)]
+    candidates = [sentence for sentence in sentences(answer) if looks_factual(sentence)]
+    if not candidates and user_prompt and len(answer.split()) <= 5:
+        candidates = [answer.strip()]
     if not candidates:
         return 1.0, False
 
-    def matches(sentence: str, claim: str) -> bool:
-        sentence_numbers = {t for t in tokens(sentence) if t[0].isdigit()}
-        claim_numbers = {t for t in tokens(claim) if t[0].isdigit()}
+    def represented(sentence: str) -> bool:
+        if re.fullmatch(r"yes[.!]?", sentence, re.I):
+            return bool(claims)
+        if re.fullmatch(r"no[.!]?", sentence, re.I):
+            return any(re.search(r"\b(no|not|never|neither)\b|n['’]t\b", claim, re.I) for claim in claims)
+        related = [claim for claim in claims if tokens(sentence) & tokens(claim)]
+        combined = " ".join(related)
+        sentence_numbers = {token for token in tokens(sentence) if token[0].isdigit()}
+        claim_numbers = {token for token in tokens(combined) if token[0].isdigit()}
         negation = r"\b(no|not|never|neither|without)\b|n['’]t\b"
-        same_polarity = bool(re.search(negation, sentence.lower())) == bool(
-            re.search(negation, claim.lower())
-        )
-        return overlap(sentence, claim) >= 0.7 and sentence_numbers <= claim_numbers and same_polarity
+        same_polarity = bool(re.search(negation, sentence, re.I)) == bool(re.search(negation, combined, re.I))
+        return overlap(sentence, combined) >= 0.7 and sentence_numbers <= claim_numbers and same_polarity
 
-    represented = sum(any(matches(s, c) for c in claims) for s in candidates)
-    ratio = represented / len(candidates)
+    represented_count = sum(represented(sentence) for sentence in candidates)
+    ratio = represented_count / len(candidates)
     return ratio, ratio < 0.85

@@ -48,7 +48,17 @@ def test_cors_requires_exact_http_origins(origin):
 def test_parsing_limits_and_fences():
     raw = {
         "answer": "Some facts.",
-        "claims": [{"text": f"Fact {i}", "verifiable": True, "claim_type": "factual"} for i in range(20)],
+        "claims": [
+            {
+                "text": f"Fact {i}",
+                "verifiable": True,
+                "claim_type": "factual",
+                "source_sentence_index": 0,
+                "source_quote": "Some facts",
+                "contextualized": False,
+            }
+            for i in range(20)
+        ],
     }
     result, truncated = parse_generation("```json\n" + json.dumps(raw) + "\n```", 8)
     assert len(result.claims) == 8 and truncated
@@ -159,6 +169,7 @@ def test_claim_and_response_rules():
     assert unknown.status == "INSUFFICIENT_EVIDENCE"
     assert response_verdict([supported], 0.75, False, [])[0] == "PASS"
     assert response_verdict([supported, contradicted], 0.75, False, [])[0] == "BLOCK"
+    assert response_verdict([contradicted], 0.75, True, [])[0] == "REVIEW"
     assert response_verdict([unknown], 0, False, [])[0] == "REVIEW"
     assert response_verdict([contradicted], 0.99, False, [])[0] == "REVIEW"
     assert response_verdict([supported], 0.75, True, [])[0] == "REVIEW"

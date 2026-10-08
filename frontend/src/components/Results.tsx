@@ -3,13 +3,17 @@ import type { Inspection } from '../types'
 import { safeLink } from '../history'
 import { Status } from './Status'
 
-export function Results({ result }: { result: Inspection | null }) {
+export function Results({ result, loading = false }: { result: Inspection | null; loading?: boolean }) {
+  if (!result && loading) return <section className="card empty-result" aria-busy="true"><FileSearch size={30}/><h2>Inspection in progress</h2><p>Generating an answer, extracting claims, and checking available evidence.<br/>Remote providers may take a moment. No verdict has been issued.</p></section>
   if (!result) return <section className="card empty-result"><FileSearch size={30} /><h2>Evidence before confidence.</h2><p>Run an inspection to see the generated answer,<br />atomic claims, and the evidence behind each verdict.</p><div className="empty-steps">GENERATE <span>→</span> RETRIEVE <span>→</span> VERIFY</div></section>
   return <>
     <section className="card response-panel">
       <div className="card-heading"><h2><MessageSquareText size={18} />Primary response</h2><span className="eyebrow">02 / OUTPUT</span></div>
+      <p className="muted">Production verdict: rule verifier authority.</p>
       <div className={`verdict-banner verdict-${result.verdict.toLowerCase()}`}><Status value={result.verdict}/><p>{result.decision_reasons.join(' ')}</p></div>
       <p className="answer">{result.primary_response}</p>
+      {result.telemetry.extraction_failure && <p className="notice">Extraction uncertainty: factual coverage could not be established. This inspection requires review.</p>}
+      {result.telemetry.grounding_warning && <p className="notice">Claim grounding warning: one or more extracted propositions could not be safely mapped to the answer/context.</p>}
       {result.telemetry.verification_mode && <p className="muted">Verification mode: {result.telemetry.verification_mode === 'binary_entailment' ? 'Binary entailment' : 'Three-way NLI'} · {result.telemetry.verifier_model} · {result.telemetry.verifier_status?.replaceAll('_', ' ')}. Retrieval: {result.telemetry.retrieval_status?.replaceAll('_', ' ')}.</p>}
       {result.telemetry.claim_coverage_warning && <p className="notice">Coverage warning: factual content may be missing from the claims below. Estimated lexical coverage: {(result.telemetry.claim_coverage_ratio * 100).toFixed(0)}%.</p>}
       {result.telemetry.provider_failures.length > 0 && <p className="notice">Degraded providers: {result.telemetry.provider_failures.join(' · ')}. Verification is incomplete.</p>}
@@ -30,7 +34,14 @@ export function Results({ result }: { result: Inspection | null }) {
             <div className="flags">{Object.entries(e.mismatches).filter(([, value]) => value).map(([key]) => <span key={key}>{key.replaceAll('_', ' ')}</span>)}</div>
           </article>)}
           {!claim.evidence.length && <p className="muted">No source passages retrieved.</p>}
-          <details className="technical"><summary>Technical details</summary><pre>{JSON.stringify({ verification_method: claim.verification_method, score_is_calibrated: claim.score_is_calibrated, contradiction_strength: claim.contradiction_strength, signals: Object.fromEntries(Object.entries(claim.signals).filter(([key]) => !claim.verification_method.includes('binary_entailment') || !['max_entailment', 'max_contradiction', 'max_neutral'].includes(key))) }, null, 2)}</pre></details>
+          <details className="technical"><summary>Technical details</summary>
+            {result.telemetry.extraction_mode && <p>Extraction: {result.telemetry.extraction_mode}. Contextualized: {claim.contextualized ? 'yes' : 'no'}.{claim.source_quote && <> Answer quote: “{claim.source_quote}” (sentence {claim.source_sentence_index ?? 'unmapped'}).</>}</p>}
+            {claim.shadow && <div>
+              <p>Rule verifier: <strong>{claim.rule_status ?? claim.status}</strong><br />Learned shadow: <strong>{claim.shadow.status ?? 'UNAVAILABLE'}</strong><br />Status: {claim.shadow.agree === null ? 'DEGRADED' : claim.shadow.agree ? 'AGREEMENT' : 'DISAGREEMENT'}</p>
+              <p className="muted">Shadow only — does not affect guardrail decision.</p>
+              <p className="muted">{claim.shadow.reason} Scores are uncalibrated.</p>
+            </div>}
+            <pre>{JSON.stringify({ verification_method: claim.verification_method, score_is_calibrated: claim.score_is_calibrated, contradiction_strength: claim.contradiction_strength, shadow: claim.shadow, signals: Object.fromEntries(Object.entries(claim.signals).filter(([key]) => !claim.verification_method.includes('binary_entailment') || !['max_entailment', 'max_contradiction', 'max_neutral'].includes(key))) }, null, 2)}</pre></details>
         </div>
       </details>)}
       <details className="technical"><summary>Inspection metadata</summary><pre>{JSON.stringify({ request_id: result.request_id, threshold: result.threshold, risk_score_kind: result.risk_score_kind, telemetry: result.telemetry }, null, 2)}</pre></details>

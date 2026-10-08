@@ -1,0 +1,51 @@
+[
+  {
+    "contradiction_threshold": 0.3,
+    "contradiction_precision": 0.5391705069124424,
+    "contradiction_recall": 0.7358490566037735,
+    "false_contradiction_rate": 0.20876826722338204,
+    "macro_f1": 0.6975261735900035
+  },
+  {
+    "contradiction_threshold": 0.4,
+    "contradiction_precision": 0.5754189944134078,
+    "contradiction_recall": 0.6477987421383647,
+    "false_contradiction_rate": 0.15866388308977036,
+    "macro_f1": 0.6905432059278214
+  },
+  {
+    "contradiction_threshold": 0.5,
+    "contradiction_precision": 0.6413793103448275,
+    "contradiction_recall": 0.5849056603773585,
+    "false_contradiction_rate": 0.10855949895615867,
+    "macro_f1": 0.6955967818095964
+  },
+  {
+    "contradiction_threshold": 0.6,
+    "contradiction_precision": 0.6885245901639344,
+    "contradiction_recall": 0.5283018867924528,
+    "false_contradiction_rate": 0.07933194154488518,
+    "macro_f1": 0.6914207614037414
+  },
+  {
+    "contradiction_threshold": 0.7,
+    "contradiction_precision": 0.723404255319149,
+    "contradiction_recall": 0.4276729559748428,
+    "false_contradiction_rate": 0.054279749478079335,
+    "macro_f1": 0.6663741646869487
+  },
+  {
+    "contradiction_threshold": 0.8,
+    "contradiction_precision": 0.7297297297297297,
+    "contradiction_recall": 0.33962264150943394,
+    "false_contradiction_rate": 0.04175365344467641,
+    "macro_f1": 0.63813404611495
+  },
+  {
+    "contradiction_threshold": 0.9,
+    "contradiction_precision": 0.7924528301886793,
+    "contradiction_recall": 0.2641509433962264,
+    "false_contradiction_rate": 0.022964509394572025,
+    "macro_f1": 0.6150982460252354
+  }
+]

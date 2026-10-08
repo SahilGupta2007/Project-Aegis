@@ -10,15 +10,15 @@ from app.config import Settings
 from app.evidence import WikipediaRetriever
 from app.main import create_app
 from app.pipeline import Pipeline
-from app.providers import ProviderError, RemoteModels, Transport
+from app.providers import ExtractionDiagnostics, ProviderError, RemoteModels, Transport
 from app.schemas import NLI, AtomicClaim, Evidence, Generation, InspectRequest
 
 
 class FakeModels:
     verification_mode = "three_way_nli"
 
-    def __init__(self, kind="support", fail=""):
-        self.kind, self.fail = kind, fail
+    def __init__(self, kind="support", fail="", grounding=False):
+        self.kind, self.fail, self.grounding = kind, fail, grounding
         self.embedded: list[str] = []
 
     async def generate(self, prompt):
@@ -27,9 +27,19 @@ class FakeModels:
         return Generation(
             answer="The Eiffel Tower opened in 1889.",
             claims=[
-                AtomicClaim(text="The Eiffel Tower opened in 1889.", verifiable=True, claim_type="factual")
+                AtomicClaim(
+                    text="The Eiffel Tower opened in 1889.",
+                    verifiable=True,
+                    claim_type="factual",
+                    source_sentence_index=0,
+                    source_quote="opened in 1889",
+                    contextualized=False,
+                )
             ],
-        ), False
+        ), ExtractionDiagnostics(
+            grounding_warning=self.grounding,
+            discarded_claim_count=int(self.grounding),
+        )
 
     async def embed(self, texts):
         self.embedded = texts
@@ -90,6 +100,12 @@ async def test_pipeline(kind, fail, empty, expected):
     assert result.verdict == expected
     assert result.telemetry.total_latency_ms >= 0
     assert not result.score_is_calibrated
+    assert result.telemetry.extraction_mode == "standard"
+    assert not result.telemetry.contextualization_used
+    assert result.telemetry.retry_count == result.telemetry.claim_retry_count
+    assert result.telemetry.coverage_warning == result.telemetry.claim_coverage_warning
+    assert result.telemetry.grounding_warning == result.telemetry.claim_grounding_warning
+    assert not result.telemetry.extraction_failure
     if fail:
         assert result.telemetry.provider_failures
     if fail == "embedding":
@@ -98,6 +114,29 @@ async def test_pipeline(kind, fail, empty, expected):
         assert result.claims[0].evidence[0].nli is None
     if not fail and not empty:
         assert len(models.embedded) == 1  # Claim and identical evidence share an embedding.
+        assert result.claims[0].source_sentence_index == 0
+        assert result.claims[0].source_quote == "opened in 1889"
+
+
+async def test_grounding_uncertainty_forces_review_not_block():
+    result = await Pipeline(FakeModels("contra", grounding=True), FakeRetriever(), settings()).inspect(
+        InspectRequest(prompt="When did the tower open?"), "test"
+    )
+    assert result.verdict == "REVIEW"
+    assert result.telemetry.claim_grounding_warning
+    assert result.telemetry.discarded_claim_count == 1
+
+
+async def test_grounding_uncertainty_forces_review_with_optional_risk_model():
+    class FakeRiskModel:
+        def predict(self, features):
+            return 0.99
+
+    result = await Pipeline(
+        FakeModels("contra", grounding=True), FakeRetriever(), settings(), FakeRiskModel()
+    ).inspect(InspectRequest(prompt="When did the tower open?"), "test")
+    assert result.verdict == "REVIEW"
+    assert result.risk_score_kind == "learned_uncalibrated_risk"
 
 
 async def test_context_does_not_replace_independent_evidence():
@@ -190,26 +229,52 @@ async def test_structured_fallback_bounded():
         calls.append(json.loads(request.content))
         if len(calls) == 1:
             return httpx.Response(400)
+        content = {"answer": "Hello!"} if len(calls) == 2 else {"claims": []}
         return httpx.Response(
             200,
-            json={
-                "choices": [
-                    {
-                        "finish_reason": "stop",
-                        "message": {"content": json.dumps({"answer": "Hello!", "claims": []})},
-                    }
-                ]
-            },
+            json={"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(content)}}]},
         )
 
     config = Settings(_env_file=None, groq_api_key="test-only")
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-        generation, _ = await RemoteModels(Transport(client, config), config).generate("Hello")
+        generation, diagnostics = await RemoteModels(Transport(client, config), config).generate("Hello")
     assert generation.answer == "Hello!"
-    assert len(calls) == 2
+    assert diagnostics.retry_count == 0
+    assert len(calls) == 3
     assert calls[0]["response_format"]["type"] == "json_schema"
     assert calls[1]["response_format"]["type"] == "json_object"
-    assert "one independently checkable proposition" in calls[0]["messages"][0]["content"]
+    assert calls[2]["response_format"]["type"] == "json_schema"
+    assert "Answer the user's question" in calls[0]["messages"][0]["content"]
+    assert "background knowledge" in calls[2]["messages"][0]["content"]
+
+
+async def test_extraction_provider_failure_preserves_answer_for_review():
+    calls = 0
+
+    async def handler(request):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "message": {"content": json.dumps({"answer": "A generated answer."})},
+                        }
+                    ]
+                },
+            )
+        return httpx.Response(429)
+
+    config = Settings(_env_file=None, groq_api_key="test-only")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        generation, diagnostics = await RemoteModels(Transport(client, config), config).generate("Question")
+    assert generation.answer == "A generated answer."
+    assert generation.claims == []
+    assert diagnostics.extraction_failed and diagnostics.grounding_warning
+    assert diagnostics.provider_error == "groq: rate_limited"
 
 
 async def test_nli_pair_payload_and_embedding_validation():

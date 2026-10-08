@@ -1,0 +1,74 @@
+[
+  {
+    "contradiction_threshold": 0.0,
+    "contradiction_precision": 0.5211267605633803,
+    "contradiction_recall": 0.6416184971098265,
+    "false_contradiction_rate": 0.16037735849056603,
+    "macro_f1": 0.6895453423950832,
+    "insufficient_evidence_rate": 0.3856613102595797,
+    "selected": false
+  },
+  {
+    "contradiction_threshold": 0.3,
+    "contradiction_precision": 0.5211267605633803,
+    "contradiction_recall": 0.6416184971098265,
+    "false_contradiction_rate": 0.16037735849056603,
+    "macro_f1": 0.6895453423950832,
+    "insufficient_evidence_rate": 0.3856613102595797,
+    "selected": false
+  },
+  {
+    "contradiction_threshold": 0.4,
+    "contradiction_precision": 0.5265700483091788,
+    "contradiction_recall": 0.630057803468208,
+    "false_contradiction_rate": 0.1540880503144654,
+    "macro_f1": 0.6887956151706364,
+    "insufficient_evidence_rate": 0.3930778739184178,
+    "selected": false
+  },
+  {
+    "contradiction_threshold": 0.5,
+    "contradiction_precision": 0.580110497237569,
+    "contradiction_recall": 0.6069364161849711,
+    "false_contradiction_rate": 0.11949685534591195,
+    "macro_f1": 0.6976332239985724,
+    "insufficient_evidence_rate": 0.4252163164400494,
+    "selected": false
+  },
+  {
+    "contradiction_threshold": 0.6,
+    "contradiction_precision": 0.6176470588235294,
+    "contradiction_recall": 0.48554913294797686,
+    "false_contradiction_rate": 0.08176100628930817,
+    "macro_f1": 0.6762995185325282,
+    "insufficient_evidence_rate": 0.48084054388133496,
+    "selected": false
+  },
+  {
+    "contradiction_threshold": 0.7,
+    "contradiction_precision": 0.6979166666666666,
+    "contradiction_recall": 0.3872832369942196,
+    "false_contradiction_rate": 0.04559748427672956,
+    "macro_f1": 0.6567202392945254,
+    "insufficient_evidence_rate": 0.5302843016069221,
+    "selected": true
+  },
+  {
+    "contradiction_threshold": 0.8,
+    "contradiction_precision": 0.75,
+    "contradiction_recall": 0.26011560693641617,
+    "false_contradiction_rate": 0.02358490566037736,
+    "macro_f1": 0.614128790687445,
+    "insufficient_evidence_rate": 0.5747836835599506,
+    "selected": false
+  },
+  {
+    "contradiction_threshold": 0.9,
+    "contradiction_precision": 0.8387096774193549,
+    "contradiction_recall": 0.15028901734104047,
+    "false_contradiction_rate": 0.007861635220125786,
+    "macro_f1": 0.5642146810877461,
+    "insufficient_evidence_rate": 0.6106304079110012,
+    "selected": false
+  }
+]

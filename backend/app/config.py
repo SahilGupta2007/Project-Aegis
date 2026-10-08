@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -32,6 +33,8 @@ class Settings(BaseSettings):
         max_length=300,
     )
     risk_model_path: str = ""
+    aegis_learned_verifier_mode: Literal["off", "shadow"] = "off"
+    aegis_learned_model_path: str = "benchmark_results/scifact_final_verifier/model_a_frozen.joblib"
 
     @field_validator("wikimedia_user_agent")
     @classmethod

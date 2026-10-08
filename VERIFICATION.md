@@ -1,5 +1,7 @@
 # Local verification — 2026-09-17
 
+Historical record. The current release checks are in [docs/RELEASE_VALIDATION.md](docs/RELEASE_VALIDATION.md). Older test counts/provider requirements below are not the current deployment contract.
+
 Historical second-audit record. The 2026-09-18 integration pass and current results are in [LIVE_INTEGRATION.md](LIVE_INTEGRATION.md): 100 backend tests, 7 frontend tests, live shared binary entailment, and an unresolved Wikimedia robot-policy block. The older dedicated-endpoint requirement below is superseded; three-way NLI is now optional.
 
 Executed in Windows PowerShell with Python 3.13.13 and Node 24.14.0. These are implementation checks, not claims about factual detection accuracy.

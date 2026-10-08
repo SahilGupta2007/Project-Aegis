@@ -3,7 +3,7 @@ services:
     name: project-aegis-api
     runtime: python
     rootDir: backend
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements-runtime-lock.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --limit-concurrency 32 --timeout-keep-alive 5
     healthCheckPath: /api/health
     envVars:
@@ -11,9 +11,13 @@ services:
         value: 3.13.13
       - key: BACKEND_ENV
         value: production
+      - key: AEGIS_LEARNED_VERIFIER_MODE
+        value: off
       - key: GROQ_API_KEY
         sync: false
       - key: HF_TOKEN
         sync: false
       - key: ALLOWED_ORIGINS
+        sync: false
+      - key: WIKIMEDIA_USER_AGENT
         sync: false

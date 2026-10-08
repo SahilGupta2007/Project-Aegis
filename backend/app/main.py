@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from time import perf_counter
 from uuid import uuid4
 
@@ -15,7 +16,7 @@ from app.config import Settings
 from app.evidence import WikipediaRetriever
 from app.pipeline import Pipeline, elapsed
 from app.providers import ProviderError, RemoteModels, Transport
-from app.schemas import InspectRequest, InspectResponse
+from app.schemas import HealthResponse, InspectRequest, InspectResponse, ProviderObservation
 
 logger = logging.getLogger("aegis")
 
@@ -45,6 +46,7 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
                 RemoteModels(transport, settings), WikipediaRetriever(transport), settings, risk_model
             )
             app.state.active = 0
+            app.state.provider_observations = {}
             yield
 
     app = FastAPI(title="Project Aegis", version="0.1.0", lifespan=lifespan)
@@ -109,6 +111,7 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
 
     @app.exception_handler(ProviderError)
     async def provider_error(request: Request, exc: ProviderError):
+        observe_provider(exc.provider, exc.code)
         logger.warning(
             json.dumps(
                 {
@@ -124,7 +127,18 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
             status_code=exc.status,
         )
 
-    @app.get("/api/health")
+    def observe_provider(provider: str, code: str):
+        if code == "not_used":
+            return
+        # Last observation is process-local and timestamped, not a live health guarantee.
+        status = "healthy" if code == "healthy" else "degraded"
+        if code in {"not_configured", "http_401", "http_403"}:
+            status = "unavailable"
+        app.state.provider_observations[provider] = ProviderObservation(
+            status=status, code=code, observed_at=datetime.now(timezone.utc).isoformat()
+        )
+
+    @app.get("/api/health", response_model=HealthResponse)
     async def health():
         groq_configured = bool(settings.groq_api_key.get_secret_value())
         hf_configured = bool(settings.hf_token.get_secret_value())
@@ -134,12 +148,17 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
             "provider_status_kind": "configuration_only_not_live_probe",
             "verification_mode": "three_way_nli" if settings.hf_nli_url else "binary_entailment",
             "verifier_model": settings.hf_nli_model,
+            "verdict_authority": "rules",
+            "shadow_mode": settings.aegis_learned_verifier_mode,
+            "shadow_model_status": app.state.pipeline.shadow_verifier.status,
+            "shadow_error_code": app.state.pipeline.shadow_verifier.error_code,
             "providers": {
                 "groq": "configured" if groq_configured else "not_configured",
                 "huggingface_embeddings": "configured" if hf_configured else "not_configured",
                 "huggingface_nli": "configured" if hf_configured else "not_configured",
                 "wikipedia": "configured",
             },
+            "provider_observations": app.state.provider_observations,
             "limits": {
                 "max_claims": settings.max_claims,
                 "max_evidence_per_claim": settings.max_evidence_per_claim,
@@ -166,6 +185,8 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
             )
         finally:
             app.state.active -= 1
+        for provider, code in result.telemetry.providers.items():
+            observe_provider(provider, code)
         logger.info(
             json.dumps(
                 {

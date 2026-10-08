@@ -34,6 +34,41 @@ function fixture(): Inspection {
 }
 
 describe('verifier capability rendering and storage', () => {
+  it('shows an intentional loading state without an issued verdict', () => {
+    const html = renderToStaticMarkup(<Results result={null} loading/>)
+    expect(html).toContain('Inspection in progress')
+    expect(html).toContain('No verdict has been issued')
+    expect(html).not.toContain('verdict-pass')
+  })
+  it('surfaces extraction uncertainty and no-evidence states', () => {
+    const result = fixture()
+    result.verdict = 'REVIEW'
+    result.telemetry.extraction_failure = true
+    result.telemetry.grounding_warning = true
+    result.claims[0].evidence = []
+    const html = renderToStaticMarkup(<Results result={result}/>)
+    expect(html).toContain('Extraction uncertainty')
+    expect(html).toContain('Claim grounding warning')
+    expect(html).toContain('No source passages retrieved')
+    expect(html).toContain('verdict-review')
+  })
+  it('keeps production PASS visible when shadow contradicts, and stores optional diagnostics', () => {
+    const result = fixture()
+    result.claims[0].shadow = {
+      enabled: true, model_status: 'ready', rule_status: 'SUPPORTED', status: 'CONTRADICTED',
+      raw_class: 'CONTRADICTED', contradiction_score: 0.8, abstained: false, threshold: 0.7,
+      score_is_calibrated: false, model_version: 'frozen', feature_schema_version: 'scifact-aggregate-v1',
+      agree: false, disagreement_type: 'RULE_SUPPORTED_SHADOW_CONTRADICTED', reason: 'Observed comparison.',
+      error_code: null, feature_latency_ms: 0.1, inference_latency_ms: 0.5, total_latency_ms: 0.7,
+    }
+    const html = renderToStaticMarkup(<Results result={result}/>)
+    expect(html).toContain('verdict-pass')
+    expect(html).toContain('DISAGREEMENT')
+    expect(html).toContain('Shadow only — does not affect guardrail decision')
+    expect(parseHistory(JSON.stringify([{ timestamp: '2026-10-07', result }]))).toHaveLength(1)
+    delete result.claims[0].shadow
+    expect(parseHistory(JSON.stringify([{ timestamp: '2026-10-07', result }]))).toHaveLength(1)
+  })
   it('renders binary support without invented NLI labels', () => {
     const result = fixture()
     result.claims[0].signals = { max_entailment: 0, max_contradiction: 0, max_neutral: 0 }

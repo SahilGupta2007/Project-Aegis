@@ -1,0 +1,157 @@
+{
+  "dataset": "FEVER 2018 official labeled shared-task development split",
+  "source": "https://fever.ai/dataset/fever.html",
+  "license": "Wikipedia article terms or CC BY-SA 3.0 fallback; see https://fever.ai/download/fever/license.html",
+  "split_size": 19998,
+  "split_class_counts": {
+    "SUPPORTS": 6666,
+    "REFUTES": 6666,
+    "NOT ENOUGH INFO": 6666
+  },
+  "selected_class_counts": {
+    "SUPPORTS": 100,
+    "REFUTES": 100,
+    "NOT ENOUGH INFO": 100
+  },
+  "completed_class_counts": {
+    "REFUTES": 100,
+    "NOT ENOUGH INFO": 100,
+    "SUPPORTS": 100
+  },
+  "complete": true,
+  "sample_size": 300,
+  "model_changed": false,
+  "model_threshold": 0.7,
+  "score_is_calibrated": false,
+  "method": "Gold evidence for SUPPORTS/REFUTES; absence policy for NEI; no retrieval evaluation",
+  "metrics": {
+    "count": 300,
+    "accuracy": 0.6866666666666666,
+    "macro_precision": 0.7845548607590183,
+    "macro_recall": 0.6866666666666666,
+    "macro_f1": 0.6333715987157181,
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 0.9072164948453608,
+        "recall": 0.88,
+        "f1": 0.8934010152284264,
+        "support": 100
+      },
+      "CONTRADICTED": {
+        "precision": 0.9,
+        "recall": 0.18,
+        "f1": 0.3,
+        "support": 100
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.546448087431694,
+        "recall": 1.0,
+        "f1": 0.7067137809187279,
+        "support": 100
+      }
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 88,
+        "CONTRADICTED": 2,
+        "INSUFFICIENT_EVIDENCE": 10
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 9,
+        "CONTRADICTED": 18,
+        "INSUFFICIENT_EVIDENCE": 73
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 100
+      }
+    },
+    "false_contradiction_rate": 0.01,
+    "false_support_rate": 0.045,
+    "abstention_rate": 0.61,
+    "gold_evidence_abstention_rate": 0.415
+  },
+  "rule_metrics": {
+    "count": 300,
+    "accuracy": 0.44333333333333336,
+    "macro_precision": 0.42404000959134036,
+    "macro_recall": 0.44333333333333336,
+    "macro_f1": 0.34423867071511394,
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 0.8918918918918919,
+        "recall": 0.33,
+        "f1": 0.4817518248175182,
+        "support": 100
+      },
+      "CONTRADICTED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 100
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.38022813688212925,
+        "recall": 1.0,
+        "f1": 0.5509641873278237,
+        "support": 100
+      }
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 33,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 67
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 96
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 100
+      }
+    },
+    "false_contradiction_rate": 0.0,
+    "false_support_rate": 0.02,
+    "abstention_rate": 0.8766666666666667,
+    "gold_evidence_abstention_rate": 0.815
+  },
+  "nei_model_inference_count": 0,
+  "nei_absence_policy_count": 100,
+  "latency_ms": {
+    "embedding": {
+      "p50": 1324.1698000001634,
+      "p90": 1353.6700100001326,
+      "p95": 1368.4654400002728,
+      "count": 200
+    },
+    "bart": {
+      "p50": 1434.660900000381,
+      "p90": 8896.217049999535,
+      "p95": 24436.490419998972,
+      "count": 200
+    },
+    "feature": {
+      "p50": 0.9218999994118349,
+      "p90": 1.225269999667944,
+      "p95": 1.3829499988787557,
+      "count": 200
+    },
+    "model": {
+      "p50": 1.7705000000205473,
+      "p90": 2.5029099993844284,
+      "p95": 2.790824999829055,
+      "count": 200
+    },
+    "total": {
+      "p50": 2710.8965499992337,
+      "p90": 4481.351579999321,
+      "p95": 16708.207979999264,
+      "count": 300
+    }
+  }
+}

@@ -8,6 +8,7 @@ export function Diagnostics({ result }: { result: Inspection | null }) {
     { name: 'Generation', ms: t.generation_latency_ms }, { name: 'Coverage', ms: t.coverage_latency_ms },
     { name: 'Retrieval', ms: t.retrieval_latency_ms }, { name: 'Embeddings', ms: t.embedding_latency_ms },
     { name: 'Verifier', ms: t.nli_latency_ms }, { name: 'Decision', ms: t.verification_latency_ms },
+    ...(t.shadow_model_status && t.shadow_model_status !== 'disabled' ? [{ name: 'Shadow', ms: t.shadow_total_latency_ms ?? 0 }] : []),
   ] : []
   return <aside className="card diagnostics">
     <div className="card-heading"><h2><ChartNoAxesCombined size={18} />Diagnostics</h2><span className="eyebrow">LIVE TRACE</span></div>
@@ -21,6 +22,11 @@ export function Diagnostics({ result }: { result: Inspection | null }) {
       <div><strong className="bad-text">{result?.summary.contradicted ?? '—'}</strong><span>Contradicted</span></div>
       <div><strong className="warn-text">{result?.summary.insufficient_evidence ?? '—'}</strong><span>Insufficient evidence</span></div>
     </div>
+    {t?.shadow_model_status && <details className="technical"><summary>Learned shadow comparison</summary>
+      <p>Model: {t.shadow_model_status}. Evaluated: {t.shadow_claims_evaluated ?? 0} claims.</p>
+      <p>Agreements: {t.shadow_agreements ?? 0} · Disagreements: {t.shadow_disagreements ?? 0}{t.shadow_agreement_rate != null ? ` · Agreement ${(t.shadow_agreement_rate * 100).toFixed(0)}%` : ''}</p>
+      <p className="muted">Shadow only — does not affect guardrail decision. Agreement measures comparison with rules, not accuracy.</p>
+    </details>}
     <div className="chart-heading"><span><Activity size={15} />Pipeline latency</span><strong>{t ? `${(t.total_latency_ms / 1000).toFixed(2)}s` : '—'}</strong></div>
     {t ? <><div className="latency-chart" role="img" aria-label={data.map(d => `${d.name}: ${d.ms} milliseconds`).join(', ')}>
       <ResponsiveContainer width="100%" height="100%"><BarChart data={data} layout="vertical" margin={{ left: 0, right: 14 }}>
