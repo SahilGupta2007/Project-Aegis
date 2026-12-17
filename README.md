@@ -2,6 +2,16 @@
 
 Project Aegis is a research workbench for checking factual claims in LLM answers. It shows what the model asserted, which passages the verifier used, and why the rules supported a claim, contradicted it, or sent it for review. Aegis takes its name from the mythological shield.
 
+## Live inspection screenshots
+
+This local run returned `PASS` for one extracted authorship claim after local ONNX scored three retrieved Wikipedia passages. The graph shows how each passage contributed, and the Inspector shows the verdict and scores.
+
+![Completed live inspection showing the answer, a supported claim, three Wikipedia passages, and the Inspector](docs/figures/aegis-live-inspection.png)
+
+The same workspace before submitting a question.
+
+![Live Graph workspace with the prompt input, example prompts, and evidence Inspector](docs/figures/aegis-live-workspace.png)
+
 ## Core features
 
 - **Spatial Evidence Graph Studio.** Follow an answer through its extracted claims to the passages used to check them. Select a highlighted span in the answer or a claim node to open its evidence.
