@@ -1,0 +1,18 @@
+{
+  "scope": "Developer-selected intended entities from the API candidate descriptions; assisted demonstration, not the automatic 30-case evaluation. Author/country/date statement values are not embedded in provider code. All labels/QIDs are validated against API data.",
+  "claims": [
+    "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322].",
+    "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686].",
+    "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322].",
+    "Canberra [Q3114] is the capital of Australia [Q408].",
+    "Canberra [Q3114] is not the capital of Australia [Q408].",
+    "Sydney [Q3130] is the capital of Australia [Q408].",
+    "Sydney [Q3130] is the capital of New South Wales [Q3224].",
+    "Pretoria [Q3926] is a capital of South Africa [Q258].",
+    "Rio de Janeiro [Q8678] was the capital of Brazil [Q155] in 1950.",
+    "The Eiffel Tower [Q243] opened in 1889.",
+    "The Eiffel Tower [Q243] opened in 1989.",
+    "Hamlet [Q41567] opened in 1600.",
+    "Rome [Q220] is the capital of Vatican City [Q237]."
+  ]
+}

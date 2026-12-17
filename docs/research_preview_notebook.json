@@ -1,0 +1,38 @@
+{
+  "notebook": "notebooks/Project_Aegis_EDA.ipynb",
+  "cells": 36,
+  "executed_code_cells": 16,
+  "execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "embedded_png_figures": 13,
+  "cell_errors": [],
+  "kernel": "aegis-eda",
+  "notebook_sha256": "60088f9e1863d0acdfa71368cc21080a780e93191d3b22c1e0e3d4684040c47d",
+  "dataset_validation_output": [
+    "Validated: SciFact 809 train + 300 raw dev + 150 inspected dev; FEVER 300; FEVERFact 200 + assistant audit 40.\nSciFact feature matrix: (809, 37) | frozen SHA-256 matched.\n",
+    "Dimensions: (809, 14) | raw dev: 300 | saved feature matrix: (809, 37)\n",
+    "Input cases: 200 | gold atomic claims: 771 | single-claim: 8 | multi-claim: 192\n"
+  ],
+  "network_inference": "None; only saved local data and summaries loaded",
+  "execution_warnings": [
+    "Windows ZMQ selector-thread fallback",
+    "Local Jupyter TCP transport warning"
+  ],
+  "scope": "EDA environment only; no backend production dependency added"
+}

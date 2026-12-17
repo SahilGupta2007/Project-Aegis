@@ -102,6 +102,8 @@ class ShadowVerifier:
         try:
             if self.model is None:
                 diagnostic.error_code = self.error_code
+            elif self.settings.aegis_embedding_provider != "huggingface":
+                diagnostic.error_code = "incompatible_embedding_provider"
             elif (
                 mode != "binary_entailment"
                 or self.settings.hf_embedding_model != "BAAI/bge-small-en-v1.5"

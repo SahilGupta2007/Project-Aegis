@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { Results } from './Results'
+import { passagePresentation } from '../passageClassification'
+import { Diagnostics } from './Diagnostics'
 import { isInspection, parseHistory } from '../history'
 import type { Inspection } from '../types'
 
@@ -34,6 +36,20 @@ function fixture(): Inspection {
 }
 
 describe('verifier capability rendering and storage', () => {
+  it('identifies Cloudflare embedding diagnostics separately from HF BART', () => {
+    const result = fixture()
+    result.telemetry.embedding_provider = 'cloudflare'
+    result.telemetry.embedding_model = '@cf/baai/bge-small-en-v1.5'
+    result.telemetry.embedding_pooling = 'mean'
+    result.telemetry.embedding_status = 'healthy'
+    result.telemetry.providers = { cloudflare_embeddings: 'healthy', huggingface_nli: 'http_402' }
+    result.telemetry.provider_failures = ['huggingface_nli: http_402']
+    const html = renderToStaticMarkup(<Diagnostics result={result}/>)
+    expect(html).toContain('Embeddings: Cloudflare')
+    expect(html).toContain('mean pooling')
+    expect(html).toContain('healthy')
+    expect(renderToStaticMarkup(<Results result={result}/>)).toContain('huggingface_nli: http_402')
+  })
   it('shows an intentional loading state without an issued verdict', () => {
     const html = renderToStaticMarkup(<Results result={null} loading/>)
     expect(html).toContain('Inspection in progress')
@@ -83,19 +99,63 @@ describe('verifier capability rendering and storage', () => {
     expect(isInspection(result)).toBe(true)
     expect(parseHistory(JSON.stringify([{ timestamp: '2026-09-18', result }]))).toHaveLength(1)
   })
-  it('still renders true three-way NLI', () => {
+  it('renders local ONNX scores and lexical fallback provenance', () => {
     const result = fixture()
     result.telemetry.verification_mode = 'three_way_nli'
+    result.telemetry.verifier_provider = 'local_onnx'
+    result.telemetry.retrieval_ranking = 'lexical_fallback'
+    result.telemetry.provider_failures = ['cloudflare_embeddings: connection_failed']
     const e = result.claims[0].evidence[0]
     e.verification_mode = 'three_way_nli'
     e.evidence_support_score = null
     e.nli = { entailment: 0.95, contradiction: 0.03, neutral: 0.02 }
     const html = renderToStaticMarkup(<Results result={result}/>)
-    expect(html).toContain('Entailment 0.95')
-    expect(html).toContain('Contradiction 0.03')
-    expect(html).toContain('Neutral 0.02')
+    expect(html).toContain('Local ONNX')
+    expect(html).toContain('ranked by local lexical overlap')
+    expect(html).toContain('cloudflare_embeddings: connection_failed')
+    expect(html).toContain('aria-label="Three-way NLI scores"')
+    for (const [label, score] of [['Entailment', '0.95'], ['Contradiction', '0.03'], ['Neutral', '0.02']]) {
+      expect(html).toContain(`>${label}<`)
+      expect(html).toContain(`>${score}<`)
+    }
     expect(html).not.toContain('Evidence Support:')
     expect(isInspection(result)).toBe(true)
+  })
+  it('renders answer, claim, and passage nodes and keeps paraphrased claims selectable', () => {
+    const result = fixture()
+    result.claims.push({ ...result.claims[0], claim_id: 'claim-2', text: 'Visitors were first admitted during the exposition.' })
+    const html = renderToStaticMarkup(<Results result={result} onWikidata={() => {}}/>)
+    expect(html).toContain('Inspect inline claim 1: The tower opened in 1889')
+    expect(html).not.toContain('Inspect inline claim 2')
+    expect(html).toContain('data-graph-node="answer"')
+    expect(html).toContain('data-graph-node="claim-1"')
+    expect(html).toContain('data-graph-node="source-0-0"')
+    expect(html).toContain('aria-label="Claim 2: Visitors were first admitted during the exposition."')
+    expect(html).toContain('aria-label="Claim 1 evidence"')
+    expect(html).not.toContain('aria-label="Claim 2 evidence"')
+    expect(html).toContain('Check in Wikidata')
+  })
+  it('keeps punctuation inside an inline keyboard control before the marker', () => {
+    const html = renderToStaticMarkup(<Results result={fixture()}/>)
+    expect(html).toContain('<span role="button" tabindex="0" class="inline-claim')
+    expect(html).toContain('The tower opened in 1889.<sup>[1]</sup></span>')
+  })
+  it('uses backend passage classifications, including temporal conflicts despite raw entailment', () => {
+    const result = fixture()
+    const evidence = result.claims[0].evidence[0]
+    evidence.passage_classification = 'conflicting'
+    evidence.temporal_mismatch = 'past_tenure'
+    evidence.nli = { entailment: 0.99, contradiction: 0.005, neutral: 0.005 }
+    result.claims[0].supporting_evidence_count = 0
+    result.claims[0].contradicting_evidence_count = 1
+    const html = renderToStaticMarkup(<Results result={result}/>)
+    expect(html).toContain('source-bad')
+    expect(html).toContain('passage-label bad">Conflicting')
+    expect(html).toContain('1 conflicting')
+    expect(html).toContain('Temporal mismatch: past tenure')
+    evidence.passage_classification = undefined
+    evidence.nli = { entailment: 0.005, contradiction: 0.99, neutral: 0.005 }
+    expect(passagePresentation(evidence).tone).toBe('idle')
   })
   it('rejects corrupted scores or mixed binary/three-way payloads', () => {
     const result = fixture()

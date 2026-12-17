@@ -1,7 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getHealth } from './api'
+import { getHealth, inspectStructured } from './api'
 
 afterEach(() => vi.unstubAllGlobals())
+
+it('runs a supplied claim through the Wikidata companion without generation', async () => {
+  const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ claims: [] })))
+  vi.stubGlobal('fetch', fetch)
+  const input = { claims: ['The Eiffel Tower opened in 1889.'], use_nli_fallback: false }
+  await inspectStructured(input)
+  expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/guardrail\/inspect-structured$/), expect.objectContaining({
+    method: 'POST', body: JSON.stringify(input),
+  }))
+})
 
 describe('safe API failure messages', () => {
   it.each([

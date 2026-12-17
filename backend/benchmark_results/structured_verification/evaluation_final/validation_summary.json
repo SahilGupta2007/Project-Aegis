@@ -1,0 +1,153 @@
+{
+  "created_at": "2026-11-18T08:57:25.594146+00:00",
+  "target": 30,
+  "structured_completed": 0,
+  "nli_completed": 30,
+  "eligible": 27,
+  "automatic": {
+    "completed": 0,
+    "all_claims": null,
+    "eligible_claims": null
+  },
+  "assisted": {
+    "completed": 0,
+    "metrics": null,
+    "reason": "No explicitly recorded user-selected QIDs for these frozen 30 cases. Older developer-assisted demonstrations are separate."
+  },
+  "local_nli": {
+    "denominator": 30,
+    "resolved": 10,
+    "supported_predictions": 8,
+    "supported_correct": 8,
+    "supported_precision": 1.0,
+    "contradicted_predictions": 2,
+    "contradicted_correct": 2,
+    "contradicted_precision": 1.0,
+    "false_supports": 0,
+    "false_contradictions": 0,
+    "abstentions": 20,
+    "abstention_rate": 0.6666666666666666,
+    "supported_recall": 0.5333333333333333,
+    "contradicted_recall": 0.2222222222222222,
+    "reference_label_matches": 16,
+    "reference_label_match_rate": 0.5333333333333333,
+    "resolved_coverage": 0.3333333333333333,
+    "resolved_reference_precision": 1.0
+  },
+  "local_nli_eligible": {
+    "denominator": 27,
+    "resolved": 10,
+    "supported_predictions": 8,
+    "supported_correct": 8,
+    "supported_precision": 1.0,
+    "contradicted_predictions": 2,
+    "contradicted_correct": 2,
+    "contradicted_precision": 1.0,
+    "false_supports": 0,
+    "false_contradictions": 0,
+    "abstentions": 17,
+    "abstention_rate": 0.6296296296296297,
+    "supported_recall": 0.5333333333333333,
+    "contradicted_recall": 0.2222222222222222,
+    "reference_label_matches": 13,
+    "reference_label_match_rate": 0.48148148148148145,
+    "resolved_coverage": 0.37037037037037035,
+    "resolved_reference_precision": 1.0
+  },
+  "combined": null,
+  "provider_usage_this_sprint": {
+    "wikidata": {
+      "requests": 4,
+      "api_maxlag": 4,
+      "maxlag": 4,
+      "retry_wait_seconds": 36.666690134221874,
+      "retry_requests": 3
+    },
+    "nli": {
+      "wikipedia_requests": 55,
+      "cloudflare_embeddings_requests": 29,
+      "embedding_text_cache_hits": 11,
+      "wikipedia_cache_hits": 3
+    }
+  },
+  "fresh_maxlag_responses": 4,
+  "last_wikidata_event": {
+    "observed_at": "2026-11-18T08:44:26.255479+00:00",
+    "request": {
+      "format": "json",
+      "maxlag": 5,
+      "action": "wbsearchentities",
+      "search": "Hobbit",
+      "language": "en",
+      "uselang": "en",
+      "type": "item",
+      "limit": 10
+    },
+    "attempt": 4,
+    "api_error": {
+      "code": "maxlag",
+      "info": "Waiting for wdqs1012: 18.683333333333 seconds lagged.",
+      "host": "wdqs1012",
+      "lag": 18.683333333333334,
+      "type": "wikibase-queryservice",
+      "queryserviceLag": 1121,
+      "*": "See https://www.wikidata.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    },
+    "error": "maxlag",
+    "retry_after_seconds": 5.0,
+    "stopped": "retry_count_or_wait_budget",
+    "http_status": 200,
+    "headers": {
+      "retry-after": "5",
+      "x-database-lag": "18"
+    },
+    "latency_ms_including_backoff": 1991.57
+  },
+  "local_nli_degraded_case_ids": [
+    "s02",
+    "s27"
+  ],
+  "nli_latency_ms_mixed_live_and_cached": {
+    "wikipedia": {
+      "p50": 1216.0,
+      "p95": 2171.5704999999984
+    },
+    "cloudflare": {
+      "p50": 485.76,
+      "p95": 753.5174999999998
+    },
+    "tokenization": {
+      "p50": 0.97,
+      "p95": 2.0574999999999997
+    },
+    "onnx_inference": {
+      "p50": 73.055,
+      "p95": 119.95499999999988
+    },
+    "total": {
+      "p50": 1820.925,
+      "p95": 3679.614499999996
+    }
+  },
+  "memory_last_invocation": {
+    "rss": 321548288,
+    "peak_rss": 461074432
+  },
+  "saved_fixture_demos": {
+    "count": 13,
+    "statuses": {
+      "STRUCTURED_SUPPORTED": 5,
+      "STRUCTURED_INSUFFICIENT": 6,
+      "STRUCTURED_CONTRADICTED": 2
+    },
+    "all_statuses_unchanged": true,
+    "not_frozen_evaluation": true
+  },
+  "decision": "NO-GO for a measured automatic-reliability release while structured evaluation is incomplete; retain experimental assisted tool",
+  "limitations": [
+    "Structured/NLI reliability comparison unavailable until both complete.",
+    "Developer-authored reference expectations; no independent human validation.",
+    "Wikidata reference records are exposed, not independently fact-checked.",
+    "No threshold, model, entity resolver, claim text, label or production authority changed."
+  ]
+}

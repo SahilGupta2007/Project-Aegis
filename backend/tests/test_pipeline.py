@@ -80,7 +80,9 @@ class FakeRetriever:
 
 
 def settings(**kwargs):
-    return Settings(_env_file=None, groq_api_key="", hf_token="", **kwargs)
+    return Settings(
+        _env_file=None, groq_api_key="", hf_token="", aegis_primary_verifier="huggingface_legacy", **kwargs
+    )
 
 
 @pytest.mark.parametrize(

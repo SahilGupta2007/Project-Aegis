@@ -1,0 +1,58 @@
+{
+  "backend": {
+    "pytest": {
+      "passed": 379,
+      "expected_failures": 3,
+      "failed": 0,
+      "warnings": 1
+    },
+    "ruff_check": "passed",
+    "ruff_format": "passed (89 files)",
+    "pip_check": "passed"
+  },
+  "frontend": {
+    "tests": {
+      "passed": 25,
+      "failed": 0
+    },
+    "lint": "passed",
+    "production_build": "passed"
+  },
+  "browser": {
+    "live": "Observed real subject and author candidate selection, exact P50 support, and statement link. Three HTTP 200 claim-only requests; no generation call.",
+    "live_request_ids": [
+      "87438b61-5c0d-4998-9954-bb84c2f67b79",
+      "ce96f9bc-a1ed-4247-951a-aa56cb48c5c9",
+      "40468b6f-ed01-4b0b-ba61-4dfce2216d88"
+    ],
+    "live_wikidata_requests": 7,
+    "cached_confirmation_request_id": "226d464b-cbb1-4223-a8a2-ae831cf376db",
+    "cached_confirmation_wikidata_requests": 0,
+    "mocked": [
+      "stale in-flight result hidden after input edit",
+      "reuse from NLI claim sends claims only",
+      "no production inspection call"
+    ],
+    "screenshot": "docs/figures/structured_verification.png"
+  },
+  "accounting": {
+    "scope": "This sprint, known recorded demo/evaluation/browser activity plus three direct read-only diagnostics. No unknown history reconstructed.",
+    "wikidata_requests": 73,
+    "http_429": 0,
+    "api_maxlag_responses": 4,
+    "wikipedia_requests": 2,
+    "cloudflare_embedding_requests": 3,
+    "groq_requests": 0,
+    "huggingface_inference_requests": 0
+  },
+  "memory": {
+    "structured_service_rss_bytes": 69550080,
+    "structured_service_peak_rss_bytes": 69615616,
+    "nli_evaluation_peak_rss_bytes": 460406784
+  },
+  "production_behavior_changed": false,
+  "frozen_models_or_thresholds_changed": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

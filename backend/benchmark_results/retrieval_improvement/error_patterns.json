@@ -1,0 +1,64 @@
+{
+  "abstention_and_decision_reasons": {
+    "baseline": {
+      "hedged_or_conditional_source": 7,
+      "no_decisive_usable_evidence": 17,
+      "decisive_entailment": 8,
+      "decisive_contradiction": 4
+    },
+    "candidate_v1": {
+      "hedged_or_conditional_source": 14,
+      "decisive_entailment": 5,
+      "no_decisive_usable_evidence": 12,
+      "conflicting_evidence": 1,
+      "decisive_contradiction": 2,
+      "all_evidence_rejected": 2
+    }
+  },
+  "embedding_relevance_distributions": {
+    "baseline": {
+      "other_page": {
+        "count": 29,
+        "p50": 0.5776164531707764,
+        "p95": 0.7399155020713806
+      },
+      "reference_page_other_text": {
+        "count": 32,
+        "p50": 0.7026841640472412,
+        "p95": 0.8812137365341186
+      },
+      "reference_signature_SUPPORTED": {
+        "count": 6,
+        "p50": 0.8557674586772919,
+        "p95": 0.9152812063694
+      },
+      "reference_signature_CONTRADICTED": {
+        "count": 4,
+        "p50": 0.8173708021640778,
+        "p95": 0.9081589847803115
+      }
+    },
+    "candidate_v1": {
+      "reference_signature_SUPPORTED": {
+        "count": 68,
+        "p50": 0.7340258657932281,
+        "p95": 0.9098901391029358
+      },
+      "reference_page_other_text": {
+        "count": 363,
+        "p50": 0.6484522819519043,
+        "p95": 0.8030815899372101
+      },
+      "other_page": {
+        "count": 369,
+        "p50": 0.6145645380020142,
+        "p95": 0.759880256652832
+      },
+      "reference_signature_CONTRADICTED": {
+        "count": 25,
+        "p50": 0.75962895154953,
+        "p95": 0.8776699066162109
+      }
+    }
+  }
+}

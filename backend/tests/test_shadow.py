@@ -20,7 +20,9 @@ from benchmarks.learned import FEATURE_NAMES, ConservativeModelA, matrix
 
 
 def settings(**kwargs):
-    return Settings(_env_file=None, groq_api_key="", hf_token="", **kwargs)
+    return Settings(
+        _env_file=None, groq_api_key="", hf_token="", aegis_primary_verifier="huggingface_legacy", **kwargs
+    )
 
 
 @pytest.fixture
@@ -184,6 +186,20 @@ def test_disabled_mode_does_not_load_model(trusted_file, monkeypatch):
     shadow = ShadowVerifier(settings())
     assert shadow.status == "disabled"
     assert shadow.observe("claim", "SUPPORTED", compatible_evidence(), "binary_entailment") is None
+
+
+def test_cloudflare_embeddings_are_not_sent_to_frozen_shadow(trusted_file):
+    path, *_ = trusted_file
+    shadow = ShadowVerifier(
+        settings(
+            aegis_learned_verifier_mode="shadow",
+            aegis_learned_model_path=str(path),
+            aegis_embedding_provider="cloudflare",
+        )
+    )
+    result = shadow.observe("claim", "SUPPORTED", compatible_evidence(), "binary_entailment")
+    assert result.status is None and result.model_status == "degraded"
+    assert result.error_code == "incompatible_embedding_provider"
 
 
 @pytest.mark.parametrize("missing", ["evidence", "bart", "embedding", "three_way", "context"])

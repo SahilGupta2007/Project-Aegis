@@ -1,0 +1,2124 @@
+{
+  "created_at": "2026-11-18T08:57:25.590468+00:00",
+  "source_sha256": "6c814e691bb9c96b400e2aa8499f0b518caff4e43bffed17ce47f5b0f5b89df3",
+  "policy_sha256": "afaffc3e073488f697353f7fe0657b1661aa9a9524f84a05ad235edb88d1470e",
+  "network_requests": 0,
+  "cases": [
+    {
+      "claim": "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "f134a60e-3d59-488e-85a1-3846d50aedfa",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_SUPPORTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_SUPPORTED",
+        "parsed": {
+          "subject": "Pride and Prejudice [Q170583]",
+          "property_id": "P50",
+          "value": "Jane Austen [Q36322]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q170583",
+          "label": "Pride and Prejudice",
+          "description": "1813 novel by Jane Austen",
+          "url": "https://www.wikidata.org/wiki/Q170583",
+          "claim": "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322]."
+        },
+        "object": {
+          "qid": "Q36322",
+          "label": "Jane Austen",
+          "description": "author, novelist, writer (1775–1817)",
+          "url": "https://www.wikidata.org/wiki/Q36322",
+          "claim": "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322]."
+        },
+        "statements": [
+          {
+            "id": "q170583$B75E4AC3-63D2-446B-80A6-A9E358FEAC48",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 36322,
+              "id": "Q36322"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "9424852ca7d9d48269148c57acbefacca1899882",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "b7f8bea3bb10c237323eb448dc4798948923bd5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 11921,
+                          "id": "Q11921"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "d5847b9b6032aa8b13dae3c2dfd9ed5d114d21b3",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "5a343e7e758a4282a01316d3e959b6e653b767fc",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 11920,
+                          "id": "Q11920"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "c456dc5cd2117249948c288206ff3f8b1bf574f0",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8449,
+                          "id": "Q8449"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q170583#q170583-B75E4AC3-63D2-446B-80A6-A9E358FEAC48",
+            "matches": true,
+            "reference_status": "import_or_retrieval_only_no_external_reference"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q170583",
+              "label": "Pride and Prejudice",
+              "description": "1813 novel by Jane Austen",
+              "url": "https://www.wikidata.org/wiki/Q170583",
+              "claim": "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q36322",
+              "label": "Jane Austen",
+              "description": "author, novelist, writer (1775–1817)",
+              "url": "https://www.wikidata.org/wiki/Q36322",
+              "claim": "Pride and Prejudice [Q170583] was written by Jane Austen [Q36322]."
+            }
+          ]
+        },
+        "reason": "An applicable Wikidata statement matches the exact entity IDs or opening date precision.",
+        "has_statement_reference": true,
+        "latency_ms": 0.29
+      }
+    },
+    {
+      "claim": "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "18c6e450-8d50-4201-af36-a05e01060acf",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_INSUFFICIENT",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_INSUFFICIENT",
+        "parsed": {
+          "subject": "Pride and Prejudice [Q170583]",
+          "property_id": "P50",
+          "value": "Charles Dickens [Q5686]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q170583",
+          "label": "Pride and Prejudice",
+          "description": "1813 novel by Jane Austen",
+          "url": "https://www.wikidata.org/wiki/Q170583",
+          "claim": "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686]."
+        },
+        "object": {
+          "qid": "Q5686",
+          "label": "Charles Dickens",
+          "description": "English novelist and social critic (1812–1870)",
+          "url": "https://www.wikidata.org/wiki/Q5686",
+          "claim": "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686]."
+        },
+        "statements": [
+          {
+            "id": "q170583$B75E4AC3-63D2-446B-80A6-A9E358FEAC48",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 36322,
+              "id": "Q36322"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "9424852ca7d9d48269148c57acbefacca1899882",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "b7f8bea3bb10c237323eb448dc4798948923bd5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 11921,
+                          "id": "Q11921"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "d5847b9b6032aa8b13dae3c2dfd9ed5d114d21b3",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "5a343e7e758a4282a01316d3e959b6e653b767fc",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 11920,
+                          "id": "Q11920"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "c456dc5cd2117249948c288206ff3f8b1bf574f0",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8449,
+                          "id": "Q8449"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q170583#q170583-B75E4AC3-63D2-446B-80A6-A9E358FEAC48",
+            "matches": false,
+            "reference_status": "import_or_retrieval_only_no_external_reference"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q170583",
+              "label": "Pride and Prejudice",
+              "description": "1813 novel by Jane Austen",
+              "url": "https://www.wikidata.org/wiki/Q170583",
+              "claim": "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q5686",
+              "label": "Charles Dickens",
+              "description": "English novelist and social critic (1812–1870)",
+              "url": "https://www.wikidata.org/wiki/Q5686",
+              "claim": "Pride and Prejudice [Q170583] was written by Charles Dickens [Q5686]."
+            }
+          ]
+        },
+        "reason": "Required property/value not established. Other listed values are not a closed-world proof of contradiction.",
+        "has_statement_reference": false,
+        "latency_ms": 0.07
+      }
+    },
+    {
+      "claim": "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "6b7ac9ca-bb00-48e4-b5e9-604aef43b7bf",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_CONTRADICTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_CONTRADICTED",
+        "parsed": {
+          "subject": "Pride and Prejudice [Q170583]",
+          "property_id": "P50",
+          "value": "Jane Austen [Q36322]",
+          "negated": true,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q170583",
+          "label": "Pride and Prejudice",
+          "description": "1813 novel by Jane Austen",
+          "url": "https://www.wikidata.org/wiki/Q170583",
+          "claim": "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322]."
+        },
+        "object": {
+          "qid": "Q36322",
+          "label": "Jane Austen",
+          "description": "author, novelist, writer (1775–1817)",
+          "url": "https://www.wikidata.org/wiki/Q36322",
+          "claim": "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322]."
+        },
+        "statements": [
+          {
+            "id": "q170583$B75E4AC3-63D2-446B-80A6-A9E358FEAC48",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 36322,
+              "id": "Q36322"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "9424852ca7d9d48269148c57acbefacca1899882",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "b7f8bea3bb10c237323eb448dc4798948923bd5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 11921,
+                          "id": "Q11921"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "d5847b9b6032aa8b13dae3c2dfd9ed5d114d21b3",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "5a343e7e758a4282a01316d3e959b6e653b767fc",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 11920,
+                          "id": "Q11920"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              },
+              {
+                "hash": "c456dc5cd2117249948c288206ff3f8b1bf574f0",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8449,
+                          "id": "Q8449"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q170583#q170583-B75E4AC3-63D2-446B-80A6-A9E358FEAC48",
+            "matches": true,
+            "reference_status": "import_or_retrieval_only_no_external_reference"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q170583",
+              "label": "Pride and Prejudice",
+              "description": "1813 novel by Jane Austen",
+              "url": "https://www.wikidata.org/wiki/Q170583",
+              "claim": "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q36322",
+              "label": "Jane Austen",
+              "description": "author, novelist, writer (1775–1817)",
+              "url": "https://www.wikidata.org/wiki/Q36322",
+              "claim": "Pride and Prejudice [Q170583] was not written by Jane Austen [Q36322]."
+            }
+          ]
+        },
+        "reason": "An applicable exact property/value statement contradicts the negated claim.",
+        "has_statement_reference": true,
+        "latency_ms": 0.05
+      }
+    },
+    {
+      "claim": "Canberra [Q3114] is the capital of Australia [Q408].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "fba21311-7923-49da-b576-aedf368ba5e9",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_SUPPORTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Canberra [Q3114] is the capital of Australia [Q408].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_SUPPORTED",
+        "parsed": {
+          "subject": "Australia [Q408]",
+          "property_id": "P36",
+          "value": "Canberra [Q3114]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q408",
+          "label": "Australia",
+          "description": "country in Oceania",
+          "url": "https://www.wikidata.org/wiki/Q408",
+          "claim": "Canberra [Q3114] is a capital of Australia [Q408]."
+        },
+        "object": {
+          "qid": "Q3114",
+          "label": "Canberra",
+          "description": "capital city of Australia",
+          "url": "https://www.wikidata.org/wiki/Q3114",
+          "claim": "Canberra [Q3114] is a capital of Australia [Q408]."
+        },
+        "statements": [
+          {
+            "id": "q408$0A27874B-64AE-4798-A26A-1CC6011516BF",
+            "rank": "preferred",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3114,
+              "id": "Q3114"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "7f247bfeee0d990d64d105fb9bf97e13aa6ed457",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1927-05-09T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [
+              {
+                "hash": "f8a479ac033ed6f4f72978ec3ec546782a2b8529",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "5f9227a5a511c979890787d42e45d8e33b2b7fe3",
+                      "datavalue": {
+                        "value": "http://www.australia.gov.au/about-government/states-territories-and-local-government/capital-cities",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "75f0e3d6dc85dffe870bf72abbddfa1a638e1aac",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2016-07-27T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P813"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q408#q408-0A27874B-64AE-4798-A26A-1CC6011516BF",
+            "matches": true,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q408$55c20d53-4fbc-4a10-2b2d-e7b7b9e16811",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3141,
+              "id": "Q3141"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "ef34ae05b61b7cb9b61f26ad70ecad20a595a3ae",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1901-01-01T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "ecc6ca94fef82dac15f4eea427eba7cad9d6cbb2",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1927-05-09T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [],
+            "has_reference": false,
+            "applicability": "nonpreferred_current",
+            "source_url": "https://www.wikidata.org/wiki/Q408#Q408-55c20d53-4fbc-4a10-2b2d-e7b7b9e16811",
+            "matches": false,
+            "reference_status": "unreferenced"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q408",
+              "label": "Australia",
+              "description": "country in Oceania",
+              "url": "https://www.wikidata.org/wiki/Q408",
+              "claim": "Canberra [Q3114] is a capital of Australia [Q408]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q3114",
+              "label": "Canberra",
+              "description": "capital city of Australia",
+              "url": "https://www.wikidata.org/wiki/Q3114",
+              "claim": "Canberra [Q3114] is a capital of Australia [Q408]."
+            }
+          ]
+        },
+        "reason": "An applicable Wikidata statement matches the exact entity IDs or opening date precision.",
+        "has_statement_reference": true,
+        "latency_ms": 0.26
+      }
+    },
+    {
+      "claim": "Canberra [Q3114] is not the capital of Australia [Q408].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "87861973-179d-484f-bd5a-e03b466ba1a9",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_CONTRADICTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Canberra [Q3114] is not the capital of Australia [Q408].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_CONTRADICTED",
+        "parsed": {
+          "subject": "Australia [Q408]",
+          "property_id": "P36",
+          "value": "Canberra [Q3114]",
+          "negated": true,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q408",
+          "label": "Australia",
+          "description": "country in Oceania",
+          "url": "https://www.wikidata.org/wiki/Q408",
+          "claim": "Canberra [Q3114] is not a capital of Australia [Q408]."
+        },
+        "object": {
+          "qid": "Q3114",
+          "label": "Canberra",
+          "description": "capital city of Australia",
+          "url": "https://www.wikidata.org/wiki/Q3114",
+          "claim": "Canberra [Q3114] is not a capital of Australia [Q408]."
+        },
+        "statements": [
+          {
+            "id": "q408$0A27874B-64AE-4798-A26A-1CC6011516BF",
+            "rank": "preferred",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3114,
+              "id": "Q3114"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "7f247bfeee0d990d64d105fb9bf97e13aa6ed457",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1927-05-09T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [
+              {
+                "hash": "f8a479ac033ed6f4f72978ec3ec546782a2b8529",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "5f9227a5a511c979890787d42e45d8e33b2b7fe3",
+                      "datavalue": {
+                        "value": "http://www.australia.gov.au/about-government/states-territories-and-local-government/capital-cities",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "75f0e3d6dc85dffe870bf72abbddfa1a638e1aac",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2016-07-27T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P813"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q408#q408-0A27874B-64AE-4798-A26A-1CC6011516BF",
+            "matches": true,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q408$55c20d53-4fbc-4a10-2b2d-e7b7b9e16811",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3141,
+              "id": "Q3141"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "ef34ae05b61b7cb9b61f26ad70ecad20a595a3ae",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1901-01-01T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "ecc6ca94fef82dac15f4eea427eba7cad9d6cbb2",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1927-05-09T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [],
+            "has_reference": false,
+            "applicability": "nonpreferred_current",
+            "source_url": "https://www.wikidata.org/wiki/Q408#Q408-55c20d53-4fbc-4a10-2b2d-e7b7b9e16811",
+            "matches": false,
+            "reference_status": "unreferenced"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q408",
+              "label": "Australia",
+              "description": "country in Oceania",
+              "url": "https://www.wikidata.org/wiki/Q408",
+              "claim": "Canberra [Q3114] is not a capital of Australia [Q408]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q3114",
+              "label": "Canberra",
+              "description": "capital city of Australia",
+              "url": "https://www.wikidata.org/wiki/Q3114",
+              "claim": "Canberra [Q3114] is not a capital of Australia [Q408]."
+            }
+          ]
+        },
+        "reason": "An applicable exact property/value statement contradicts the negated claim.",
+        "has_statement_reference": true,
+        "latency_ms": 0.09
+      }
+    },
+    {
+      "claim": "Sydney [Q3130] is the capital of Australia [Q408].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "907b89a2-0c68-464f-9bd5-b3a3d65453f2",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_INSUFFICIENT",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Sydney [Q3130] is the capital of Australia [Q408].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_INSUFFICIENT",
+        "parsed": {
+          "subject": "Australia [Q408]",
+          "property_id": "P36",
+          "value": "Sydney [Q3130]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q408",
+          "label": "Australia",
+          "description": "country in Oceania",
+          "url": "https://www.wikidata.org/wiki/Q408",
+          "claim": "Sydney [Q3130] is a capital of Australia [Q408]."
+        },
+        "object": {
+          "qid": "Q3130",
+          "label": "Sydney",
+          "description": "capital city of New South Wales, Australia",
+          "url": "https://www.wikidata.org/wiki/Q3130",
+          "claim": "Sydney [Q3130] is a capital of Australia [Q408]."
+        },
+        "statements": [
+          {
+            "id": "q408$0A27874B-64AE-4798-A26A-1CC6011516BF",
+            "rank": "preferred",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3114,
+              "id": "Q3114"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "7f247bfeee0d990d64d105fb9bf97e13aa6ed457",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1927-05-09T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [
+              {
+                "hash": "f8a479ac033ed6f4f72978ec3ec546782a2b8529",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "5f9227a5a511c979890787d42e45d8e33b2b7fe3",
+                      "datavalue": {
+                        "value": "http://www.australia.gov.au/about-government/states-territories-and-local-government/capital-cities",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "75f0e3d6dc85dffe870bf72abbddfa1a638e1aac",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2016-07-27T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P813"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q408#q408-0A27874B-64AE-4798-A26A-1CC6011516BF",
+            "matches": false,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q408$55c20d53-4fbc-4a10-2b2d-e7b7b9e16811",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3141,
+              "id": "Q3141"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "ef34ae05b61b7cb9b61f26ad70ecad20a595a3ae",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1901-01-01T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "ecc6ca94fef82dac15f4eea427eba7cad9d6cbb2",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1927-05-09T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [],
+            "has_reference": false,
+            "applicability": "nonpreferred_current",
+            "source_url": "https://www.wikidata.org/wiki/Q408#Q408-55c20d53-4fbc-4a10-2b2d-e7b7b9e16811",
+            "matches": false,
+            "reference_status": "unreferenced"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q408",
+              "label": "Australia",
+              "description": "country in Oceania",
+              "url": "https://www.wikidata.org/wiki/Q408",
+              "claim": "Sydney [Q3130] is a capital of Australia [Q408]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q3130",
+              "label": "Sydney",
+              "description": "capital city of New South Wales, Australia",
+              "url": "https://www.wikidata.org/wiki/Q3130",
+              "claim": "Sydney [Q3130] is a capital of Australia [Q408]."
+            }
+          ]
+        },
+        "reason": "Required property/value not established. Other listed values are not a closed-world proof of contradiction.",
+        "has_statement_reference": false,
+        "latency_ms": 0.08
+      }
+    },
+    {
+      "claim": "Sydney [Q3130] is the capital of New South Wales [Q3224].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "79190e05-8494-43a6-bda9-7a7724b2e711",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_SUPPORTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Sydney [Q3130] is the capital of New South Wales [Q3224].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_SUPPORTED",
+        "parsed": {
+          "subject": "New South Wales [Q3224]",
+          "property_id": "P36",
+          "value": "Sydney [Q3130]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q3224",
+          "label": "New South Wales",
+          "description": "state of Australia",
+          "url": "https://www.wikidata.org/wiki/Q3224",
+          "claim": "Sydney [Q3130] is a capital of New South Wales [Q3224]."
+        },
+        "object": {
+          "qid": "Q3130",
+          "label": "Sydney",
+          "description": "capital city of New South Wales, Australia",
+          "url": "https://www.wikidata.org/wiki/Q3130",
+          "claim": "Sydney [Q3130] is a capital of New South Wales [Q3224]."
+        },
+        "statements": [
+          {
+            "id": "q3224$56A3E4C6-33C4-4215-9377-83030324561F",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3130,
+              "id": "Q3130"
+            },
+            "qualifiers": {},
+            "references": [],
+            "has_reference": false,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q3224#q3224-56A3E4C6-33C4-4215-9377-83030324561F",
+            "matches": true,
+            "reference_status": "unreferenced"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q3224",
+              "label": "New South Wales",
+              "description": "state of Australia",
+              "url": "https://www.wikidata.org/wiki/Q3224",
+              "claim": "Sydney [Q3130] is a capital of New South Wales [Q3224]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q3130",
+              "label": "Sydney",
+              "description": "capital city of New South Wales, Australia",
+              "url": "https://www.wikidata.org/wiki/Q3130",
+              "claim": "Sydney [Q3130] is a capital of New South Wales [Q3224]."
+            }
+          ]
+        },
+        "reason": "An applicable Wikidata statement matches the exact entity IDs or opening date precision.",
+        "has_statement_reference": false,
+        "latency_ms": 0.05
+      }
+    },
+    {
+      "claim": "Pretoria [Q3926] is a capital of South Africa [Q258].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "3ecbafa0-a810-4faa-9143-f7195a0bb3cc",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_INSUFFICIENT",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Pretoria [Q3926] is a capital of South Africa [Q258].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_INSUFFICIENT",
+        "parsed": {
+          "subject": "South Africa [Q258]",
+          "property_id": "P36",
+          "value": "Pretoria [Q3926]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q258",
+          "label": "South Africa",
+          "description": "country in southern Africa",
+          "url": "https://www.wikidata.org/wiki/Q258",
+          "claim": "Pretoria [Q3926] is a capital of South Africa [Q258]."
+        },
+        "object": {
+          "qid": "Q3926",
+          "label": "Pretoria",
+          "description": "administrative capital of South Africa located in the Gauteng province",
+          "url": "https://www.wikidata.org/wiki/Q3926",
+          "claim": "Pretoria [Q3926] is a capital of South Africa [Q258]."
+        },
+        "statements": [
+          {
+            "id": "q258$45FA18AF-AD77-46AF-8C4F-80E0B0B66797",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3926,
+              "id": "Q3926"
+            },
+            "qualifiers": {
+              "P518": [
+                {
+                  "snaktype": "value",
+                  "property": "P518",
+                  "hash": "b97018e068a240eb63cd4bfa91761024918c3333",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 35798,
+                      "id": "Q35798"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "references": [
+              {
+                "hash": "4b9817c1f1f9e1c4a2485913843073134e5f09d3",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 5375741,
+                          "id": "Q5375741"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P1417": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1417",
+                      "hash": "da3624f2043988953f5d34e5864e6a4c4dc11fca",
+                      "datavalue": {
+                        "value": "place/Pretoria",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "29f3157b58d05ec9396b693b8c5785dbfef29939",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2025-05-08T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P1417",
+                  "P813"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "unsupported_qualifier",
+            "source_url": "https://www.wikidata.org/wiki/Q258#q258-45FA18AF-AD77-46AF-8C4F-80E0B0B66797",
+            "matches": false,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q258$6cfdfa49-4730-bbcc-5c63-5f34469f270a",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 37701,
+              "id": "Q37701"
+            },
+            "qualifiers": {
+              "P518": [
+                {
+                  "snaktype": "value",
+                  "property": "P518",
+                  "hash": "fe374b2755da00c4361b17be30afcb2b172698e7",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 105985,
+                      "id": "Q105985"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "references": [
+              {
+                "hash": "5010b107bc5675d592f43af82d9a214344e48e4c",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 5375741,
+                          "id": "Q5375741"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P1417": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1417",
+                      "hash": "ad3eb1f221a89a1b645e65b4ee197dcbe7a000a3",
+                      "datavalue": {
+                        "value": "place/Bloemfontein",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "29f3157b58d05ec9396b693b8c5785dbfef29939",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2025-05-08T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P1417",
+                  "P813"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "unsupported_qualifier",
+            "source_url": "https://www.wikidata.org/wiki/Q258#Q258-6cfdfa49-4730-bbcc-5c63-5f34469f270a",
+            "matches": false,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q258$27941c24-4459-00e6-3aba-0c42f18dfcdd",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 5465,
+              "id": "Q5465"
+            },
+            "qualifiers": {
+              "P518": [
+                {
+                  "snaktype": "value",
+                  "property": "P518",
+                  "hash": "4319c903c5ca3fe227e1f2c86199dd34a80077a5",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 11204,
+                      "id": "Q11204"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "references": [
+              {
+                "hash": "99535fdb0bde3937074c0761db4ab08450893fe8",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 5375741,
+                          "id": "Q5375741"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P1417": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1417",
+                      "hash": "903c3202d295543d3866254c6b13317de5288e70",
+                      "datavalue": {
+                        "value": "place/Cape-Town",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "29f3157b58d05ec9396b693b8c5785dbfef29939",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2025-05-08T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P1417",
+                  "P813"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "unsupported_qualifier",
+            "source_url": "https://www.wikidata.org/wiki/Q258#Q258-27941c24-4459-00e6-3aba-0c42f18dfcdd",
+            "matches": false,
+            "reference_status": "external_reference_record_not_independently_checked"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q258",
+              "label": "South Africa",
+              "description": "country in southern Africa",
+              "url": "https://www.wikidata.org/wiki/Q258",
+              "claim": "Pretoria [Q3926] is a capital of South Africa [Q258]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q3926",
+              "label": "Pretoria",
+              "description": "administrative capital of South Africa located in the Gauteng province",
+              "url": "https://www.wikidata.org/wiki/Q3926",
+              "claim": "Pretoria [Q3926] is a capital of South Africa [Q258]."
+            }
+          ]
+        },
+        "reason": "Unknown, qualified, or conflicting statements require review.",
+        "has_statement_reference": false,
+        "latency_ms": 0.05
+      }
+    },
+    {
+      "claim": "Rio de Janeiro [Q8678] was the capital of Brazil [Q155] in 1950.",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "ab41351f-3093-428c-8857-9681edc39081",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_SUPPORTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Rio de Janeiro [Q8678] was the capital of Brazil [Q155] in 1950.",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_SUPPORTED",
+        "parsed": {
+          "subject": "Brazil [Q155]",
+          "property_id": "P36",
+          "value": "Rio de Janeiro [Q8678]",
+          "negated": false,
+          "year": 1950,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q155",
+          "label": "Brazil",
+          "description": "country in South America",
+          "url": "https://www.wikidata.org/wiki/Q155",
+          "claim": "Rio de Janeiro [Q8678] is a capital of Brazil [Q155] in 1950."
+        },
+        "object": {
+          "qid": "Q8678",
+          "label": "Rio de Janeiro",
+          "description": "city of Rio de Janeiro state, Brazil",
+          "url": "https://www.wikidata.org/wiki/Q8678",
+          "claim": "Rio de Janeiro [Q8678] is a capital of Brazil [Q155] in 1950."
+        },
+        "statements": [
+          {
+            "id": "Q155$21140730-4833-9970-92a7-e2db71649b10",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 8678,
+              "id": "Q8678"
+            },
+            "qualifiers": {
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "7256eae8b22bc43b3922a35b593b44c196e7f601",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1960-04-22T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [],
+            "has_reference": false,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q155#Q155-21140730-4833-9970-92a7-e2db71649b10",
+            "matches": true,
+            "reference_status": "unreferenced"
+          },
+          {
+            "id": "q155$14A8A9D4-F7D1-4B46-BB83-C015F95E7DF3",
+            "rank": "preferred",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 2844,
+              "id": "Q2844"
+            },
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "2ea608f2aeef7a848a7e37fb78b493fc84146fd8",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1960-04-22T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "references": [],
+            "has_reference": false,
+            "applicability": "outside_or_boundary_time",
+            "source_url": "https://www.wikidata.org/wiki/Q155#q155-14A8A9D4-F7D1-4B46-BB83-C015F95E7DF3",
+            "matches": false,
+            "reference_status": "unreferenced"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q155",
+              "label": "Brazil",
+              "description": "country in South America",
+              "url": "https://www.wikidata.org/wiki/Q155",
+              "claim": "Rio de Janeiro [Q8678] is a capital of Brazil [Q155] in 1950."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q8678",
+              "label": "Rio de Janeiro",
+              "description": "city of Rio de Janeiro state, Brazil",
+              "url": "https://www.wikidata.org/wiki/Q8678",
+              "claim": "Rio de Janeiro [Q8678] is a capital of Brazil [Q155] in 1950."
+            }
+          ]
+        },
+        "reason": "An applicable Wikidata statement matches the exact entity IDs or opening date precision.",
+        "has_statement_reference": false,
+        "latency_ms": 0.09
+      }
+    },
+    {
+      "claim": "The Eiffel Tower [Q243] opened in 1889.",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "679dd01a-3818-429f-a889-6950d5f9f1dd",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_SUPPORTED",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "The Eiffel Tower [Q243] opened in 1889.",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_SUPPORTED",
+        "parsed": {
+          "subject": "The Eiffel Tower [Q243]",
+          "property_id": "P1619",
+          "value": "1889",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q243",
+          "label": "Eiffel Tower",
+          "description": "tower located on the Champ de Mars in Paris, France",
+          "url": "https://www.wikidata.org/wiki/Q243",
+          "claim": "The Eiffel Tower [Q243] opened in 1889."
+        },
+        "object": {
+          "value": "1889",
+          "precision": "year"
+        },
+        "statements": [
+          {
+            "id": "Q243$cde015cb-4ddf-19f9-8f24-d1576c7d3e6c",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "time": "+1889-03-31T00:00:00Z",
+              "timezone": 0,
+              "before": 0,
+              "after": 0,
+              "precision": 11,
+              "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "7f5cc3ad8ddc34086df1b89b3653357c11005f67",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "53eeaf44c15349fd80c550ab31c7e80968500b31",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 96310851,
+                          "id": "Q96310851"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "f059d7cd6947fe8ff63d86262bb3f2faee92e2a3",
+                      "datavalue": {
+                        "value": "29",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q243#Q243-cde015cb-4ddf-19f9-8f24-d1576c7d3e6c",
+            "matches": true,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q243$13ed7d9d-4507-201c-e382-d904b62e2b9e",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "time": "+1889-05-15T00:00:00Z",
+              "timezone": 0,
+              "before": 0,
+              "after": 0,
+              "precision": 11,
+              "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "7ce450b7b2b816c1c612b1ab8f4bbfe9b51c8f49",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "26347cd74e6396084d47f236c7cfbf51db814b73",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 124694281,
+                          "id": "Q124694281"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q243#Q243-13ed7d9d-4507-201c-e382-d904b62e2b9e",
+            "matches": true,
+            "reference_status": "external_reference_record_not_independently_checked"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q243",
+              "label": "Eiffel Tower",
+              "description": "tower located on the Champ de Mars in Paris, France",
+              "url": "https://www.wikidata.org/wiki/Q243",
+              "claim": "The Eiffel Tower [Q243] opened in 1889."
+            }
+          ]
+        },
+        "reason": "An applicable Wikidata statement matches the exact entity IDs or opening date precision.",
+        "has_statement_reference": true,
+        "latency_ms": 0.07
+      }
+    },
+    {
+      "claim": "The Eiffel Tower [Q243] opened in 1989.",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "ace9ca2a-647a-4143-87bb-cf7293c3722a",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_INSUFFICIENT",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "The Eiffel Tower [Q243] opened in 1989.",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_INSUFFICIENT",
+        "parsed": {
+          "subject": "The Eiffel Tower [Q243]",
+          "property_id": "P1619",
+          "value": "1989",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q243",
+          "label": "Eiffel Tower",
+          "description": "tower located on the Champ de Mars in Paris, France",
+          "url": "https://www.wikidata.org/wiki/Q243",
+          "claim": "The Eiffel Tower [Q243] opened in 1989."
+        },
+        "object": {
+          "value": "1989",
+          "precision": "year"
+        },
+        "statements": [
+          {
+            "id": "Q243$cde015cb-4ddf-19f9-8f24-d1576c7d3e6c",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "time": "+1889-03-31T00:00:00Z",
+              "timezone": 0,
+              "before": 0,
+              "after": 0,
+              "precision": 11,
+              "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "7f5cc3ad8ddc34086df1b89b3653357c11005f67",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "53eeaf44c15349fd80c550ab31c7e80968500b31",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 96310851,
+                          "id": "Q96310851"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "f059d7cd6947fe8ff63d86262bb3f2faee92e2a3",
+                      "datavalue": {
+                        "value": "29",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q243#Q243-cde015cb-4ddf-19f9-8f24-d1576c7d3e6c",
+            "matches": false,
+            "reference_status": "external_reference_record_not_independently_checked"
+          },
+          {
+            "id": "Q243$13ed7d9d-4507-201c-e382-d904b62e2b9e",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "time": "+1889-05-15T00:00:00Z",
+              "timezone": 0,
+              "before": 0,
+              "after": 0,
+              "precision": 11,
+              "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+            },
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "7ce450b7b2b816c1c612b1ab8f4bbfe9b51c8f49",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "26347cd74e6396084d47f236c7cfbf51db814b73",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 124694281,
+                          "id": "Q124694281"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "has_reference": true,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q243#Q243-13ed7d9d-4507-201c-e382-d904b62e2b9e",
+            "matches": false,
+            "reference_status": "external_reference_record_not_independently_checked"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q243",
+              "label": "Eiffel Tower",
+              "description": "tower located on the Champ de Mars in Paris, France",
+              "url": "https://www.wikidata.org/wiki/Q243",
+              "claim": "The Eiffel Tower [Q243] opened in 1989."
+            }
+          ]
+        },
+        "reason": "Required property/value not established. Other listed values are not a closed-world proof of contradiction.",
+        "has_statement_reference": false,
+        "latency_ms": 0.06
+      }
+    },
+    {
+      "claim": "Hamlet [Q41567] opened in 1600.",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "255ea17c-4447-4593-a101-f3a6f5386533",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_INSUFFICIENT",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Hamlet [Q41567] opened in 1600.",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_INSUFFICIENT",
+        "parsed": {
+          "subject": "Hamlet [Q41567]",
+          "property_id": "P1619",
+          "value": "1600",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q41567",
+          "label": "Hamlet",
+          "description": "tragedy by William Shakespeare",
+          "url": "https://www.wikidata.org/wiki/Q41567",
+          "claim": "Hamlet [Q41567] opened in 1600."
+        },
+        "object": {
+          "value": "1600",
+          "precision": "year"
+        },
+        "statements": [],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q41567",
+              "label": "Hamlet",
+              "description": "tragedy by William Shakespeare",
+              "url": "https://www.wikidata.org/wiki/Q41567",
+              "claim": "Hamlet [Q41567] opened in 1600."
+            }
+          ]
+        },
+        "reason": "Required property/value not established. Other listed values are not a closed-world proof of contradiction.",
+        "has_statement_reference": false,
+        "latency_ms": 0.03
+      }
+    },
+    {
+      "claim": "Rome [Q220] is the capital of Vatican City [Q237].",
+      "origin": "saved_live_API_fixture_policy_replay",
+      "entity_selection": "previously developer-selected; not user-selected benchmark data",
+      "original_request_id": "5b73a048-360b-4232-ad4e-08ca22f24f45",
+      "original_retrieved_at": null,
+      "timestamp_note": "Historical capture did not store a retrieval timestamp; not reconstructed from file times.",
+      "original_status": "STRUCTURED_INSUFFICIENT",
+      "replay_status_unchanged": true,
+      "result": {
+        "claim": "Rome [Q220] is the capital of Vatican City [Q237].",
+        "policy_version": "wikidata-v1-open-world",
+        "production_decision_authority": false,
+        "status": "STRUCTURED_INSUFFICIENT",
+        "parsed": {
+          "subject": "Vatican City [Q237]",
+          "property_id": "P36",
+          "value": "Rome [Q220]",
+          "negated": false,
+          "year": null,
+          "uncertain": null
+        },
+        "subject": {
+          "qid": "Q237",
+          "label": "Vatican City",
+          "description": "Holy See's independent state, an enclave within Rome, Italy",
+          "url": "https://www.wikidata.org/wiki/Q237",
+          "claim": "Rome [Q220] is a capital of Vatican City [Q237]."
+        },
+        "object": {
+          "qid": "Q220",
+          "label": "Rome",
+          "description": "capital and largest city of Italy",
+          "url": "https://www.wikidata.org/wiki/Q220",
+          "claim": "Rome [Q220] is a capital of Vatican City [Q237]."
+        },
+        "statements": [
+          {
+            "id": "Q237$603984a4-44da-a134-ff51-cccc638c1895",
+            "rank": "normal",
+            "snaktype": "value",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 237,
+              "id": "Q237"
+            },
+            "qualifiers": {},
+            "references": [],
+            "has_reference": false,
+            "applicability": "applicable",
+            "source_url": "https://www.wikidata.org/wiki/Q237#Q237-603984a4-44da-a134-ff51-cccc638c1895",
+            "matches": false,
+            "reference_status": "unreferenced"
+          }
+        ],
+        "candidates": {
+          "subject": [
+            {
+              "qid": "Q237",
+              "label": "Vatican City",
+              "description": "Holy See's independent state, an enclave within Rome, Italy",
+              "url": "https://www.wikidata.org/wiki/Q237",
+              "claim": "Rome [Q220] is a capital of Vatican City [Q237]."
+            }
+          ],
+          "object": [
+            {
+              "qid": "Q220",
+              "label": "Rome",
+              "description": "capital and largest city of Italy",
+              "url": "https://www.wikidata.org/wiki/Q220",
+              "claim": "Rome [Q220] is a capital of Vatican City [Q237]."
+            }
+          ]
+        },
+        "reason": "Required property/value not established. Other listed values are not a closed-world proof of contradiction.",
+        "has_statement_reference": false,
+        "latency_ms": 0.04
+      }
+    }
+  ]
+}

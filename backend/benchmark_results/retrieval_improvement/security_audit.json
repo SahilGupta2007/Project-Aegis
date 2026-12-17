@@ -1,0 +1,15 @@
+{
+  "committed_env_example_history_inspected": true,
+  "history_diff_characters_inspected": 2369,
+  "credential_like_values_in_env_example_committed_history": 0,
+  "all_ref_committed_diff_cloudflare_token_pattern_matches": 0,
+  "historical_tokens_matching_current_configured_credentials": 0,
+  "current_credential_scan_files": 110,
+  "current_credential_matches": 0,
+  "real_env_ignored": true,
+  "real_env_tracked": false,
+  "raw_cache_and_provider_events_ignored": true,
+  "exposed_sample_validity": "Not externally tested. Treat previously exposed sample as possibly compromised; revoke if it was active and has not already been revoked.",
+  "pushed": false,
+  "deployed": false
+}

@@ -95,7 +95,7 @@ def rss_bytes() -> int | None:
 
 
 async def run(live: bool) -> None:
-    settings = Settings(aegis_learned_verifier_mode="shadow")
+    settings = Settings(aegis_learned_verifier_mode="shadow", aegis_primary_verifier="huggingface_legacy")
     before = rss_bytes()
     shadow = ShadowVerifier(settings)
     after = rss_bytes()

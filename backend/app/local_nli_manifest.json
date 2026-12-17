@@ -1,0 +1,17 @@
+{
+  "model_id": "cross-encoder/nli-deberta-v3-xsmall",
+  "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "license": "Apache-2.0 (pinned model card)",
+  "onnx_file": "onnx/model_quint8_avx2.onnx",
+  "required_cpu_feature": "AVX2",
+  "labels": ["contradiction", "entailment", "neutral"],
+  "maximum_length": 512,
+  "files": {
+    "onnx/model_quint8_avx2.onnx": {"size": 87377068, "sha256": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337"},
+    "tokenizer.json": {"size": 8656624, "sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"},
+    "config.json": {"size": 1053, "sha256": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342"},
+    "tokenizer_config.json": {"size": 1346, "sha256": "f3eecd07c370ef0bf7dd3780d3cd68cf9c8b00c267e21a208ddcd8f82bfec1a6"},
+    "special_tokens_map.json": {"size": 301, "sha256": "ed7c099c988dbb414b18a6980d20cb57b91b7cd119f6f6941eb364b0e892e712"},
+    "README.md": {"size": 2871, "sha256": "4aeb5585a9eeb71b2d572249f9faa22ef3378c6abee3eeaffaae8c961068a2c6"}
+  }
+}

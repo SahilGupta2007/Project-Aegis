@@ -1,0 +1,19 @@
+{
+  "wikidata": {},
+  "wikidata_memory_cache": {},
+  "nli": {
+    "wikipedia_requests": 53,
+    "embedding_text_cache_hits": 11,
+    "cloudflare_embeddings_requests": 28,
+    "wikipedia_cache_hits": 3
+  },
+  "memory_before": {
+    "rss": 58298368,
+    "peak_rss": 58298368
+  },
+  "memory_current": {
+    "rss": 321548288,
+    "peak_rss": 461074432
+  },
+  "historical_request_accounting": "This invocation only; completed records are never reconstructed."
+}

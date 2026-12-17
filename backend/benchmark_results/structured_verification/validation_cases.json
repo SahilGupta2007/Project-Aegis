@@ -1,0 +1,223 @@
+{
+  "version": "structured-validation-v1",
+  "seed": 42,
+  "authorship": "Developer-authored reference expectations; not independent human annotations. Factual basis is cited separately from Wikidata API output.",
+  "selection": "30 fixed cases authored before verifier execution. Prior Eiffel/Sydney/Austen cases are separate regressions. These are exploratory held-out diagnostics and must not be tuned on.",
+  "protocol": {
+    "structured": "Frozen wikidata-v1-open-world; P50/P36/P1619 only; mismatches abstain; exact positive statements can contradict explicit negation.",
+    "nli": "Existing baseline retrieval, Cloudflare mean BGE, frozen local ONNX policy 0.60/0.98/0.30; generation bypassed.",
+    "combined": "Structured decisive result preferred; NLI fallback for unresolved claims; opposing decisive results abstain. Both remain visible."
+  },
+  "cases": [
+    {
+      "id": "s01",
+      "claim": "The Hobbit was written by J. R. R. Tolkien.",
+      "label": "SUPPORTED",
+      "category": "authorship",
+      "reference": "https://en.wikipedia.org/wiki/The_Hobbit"
+    },
+    {
+      "id": "s02",
+      "claim": "Nineteen Eighty-Four was written by George Orwell.",
+      "label": "SUPPORTED",
+      "category": "authorship",
+      "reference": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
+    },
+    {
+      "id": "s03",
+      "claim": "Beloved was written by Toni Morrison.",
+      "label": "SUPPORTED",
+      "category": "authorship",
+      "reference": "https://www.pulitzer.org/winners/toni-morrison"
+    },
+    {
+      "id": "s04",
+      "claim": "Things Fall Apart was written by Chinua Achebe.",
+      "label": "SUPPORTED",
+      "category": "authorship",
+      "reference": "https://en.wikipedia.org/wiki/Things_Fall_Apart"
+    },
+    {
+      "id": "s05",
+      "claim": "Frankenstein was written by Mary Shelley.",
+      "label": "SUPPORTED",
+      "category": "name_collision",
+      "reference": "https://en.wikipedia.org/wiki/Frankenstein"
+    },
+    {
+      "id": "s06",
+      "claim": "The Hobbit was written by Mary Shelley.",
+      "label": "CONTRADICTED",
+      "category": "incorrect_author",
+      "reference": "https://en.wikipedia.org/wiki/The_Hobbit"
+    },
+    {
+      "id": "s07",
+      "claim": "Dracula was written by Mary Shelley.",
+      "label": "CONTRADICTED",
+      "category": "incorrect_author",
+      "reference": "https://en.wikipedia.org/wiki/Dracula"
+    },
+    {
+      "id": "s08",
+      "claim": "The Hobbit was not written by J. R. R. Tolkien.",
+      "label": "CONTRADICTED",
+      "category": "explicit_negation",
+      "reference": "https://en.wikipedia.org/wiki/The_Hobbit"
+    },
+    {
+      "id": "s09",
+      "claim": "Tokyo is the capital of Japan.",
+      "label": "SUPPORTED",
+      "category": "capital",
+      "reference": "https://en.wikipedia.org/wiki/Tokyo"
+    },
+    {
+      "id": "s10",
+      "claim": "Nairobi is the capital of Kenya.",
+      "label": "SUPPORTED",
+      "category": "capital",
+      "reference": "https://en.wikipedia.org/wiki/Nairobi"
+    },
+    {
+      "id": "s11",
+      "claim": "Ottawa is the capital of Canada.",
+      "label": "SUPPORTED",
+      "category": "capital",
+      "reference": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html"
+    },
+    {
+      "id": "s12",
+      "claim": "Oslo is the capital of Norway.",
+      "label": "SUPPORTED",
+      "category": "capital",
+      "reference": "https://en.wikipedia.org/wiki/Oslo"
+    },
+    {
+      "id": "s13",
+      "claim": "Munich is the capital of Bavaria.",
+      "label": "SUPPORTED",
+      "category": "subnational_capital",
+      "reference": "https://en.wikipedia.org/wiki/Munich"
+    },
+    {
+      "id": "s14",
+      "claim": "Pretoria is a capital of South Africa.",
+      "label": "SUPPORTED",
+      "category": "multiple_capitals",
+      "reference": "https://www.gov.za/about-sa/south-africa-glance"
+    },
+    {
+      "id": "s15",
+      "claim": "Toronto is the capital of Canada.",
+      "label": "CONTRADICTED",
+      "category": "incorrect_capital",
+      "reference": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html"
+    },
+    {
+      "id": "s16",
+      "claim": "Mombasa is the capital of Kenya.",
+      "label": "CONTRADICTED",
+      "category": "incorrect_capital",
+      "reference": "https://en.wikipedia.org/wiki/Nairobi"
+    },
+    {
+      "id": "s17",
+      "claim": "Tokyo is not the capital of Japan.",
+      "label": "CONTRADICTED",
+      "category": "explicit_negation",
+      "reference": "https://en.wikipedia.org/wiki/Tokyo"
+    },
+    {
+      "id": "s18",
+      "claim": "Rio de Janeiro was the capital of Brazil in 1950.",
+      "label": "SUPPORTED",
+      "category": "historical",
+      "reference": "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
+    },
+    {
+      "id": "s19",
+      "claim": "Bonn is the capital of Germany.",
+      "label": "CONTRADICTED",
+      "category": "former_capital",
+      "reference": "https://en.wikipedia.org/wiki/Bonn"
+    },
+    {
+      "id": "s20",
+      "claim": "Sydney Opera House officially opened in 1973.",
+      "label": "SUPPORTED",
+      "category": "opening_date",
+      "reference": "https://www.sydneyoperahouse.com/our-story"
+    },
+    {
+      "id": "s21",
+      "claim": "The Golden Gate Bridge opened in 1937.",
+      "label": "SUPPORTED",
+      "category": "opening_date",
+      "reference": "https://www.goldengate.org/bridge/history-research/moments-events/key-dates/"
+    },
+    {
+      "id": "s22",
+      "claim": "Tower Bridge opened in 1894.",
+      "label": "SUPPORTED",
+      "category": "opening_date",
+      "reference": "https://www.towerbridge.org.uk/about-us"
+    },
+    {
+      "id": "s23",
+      "claim": "Sydney Opera House opened in 1983.",
+      "label": "CONTRADICTED",
+      "category": "incorrect_date",
+      "reference": "https://www.sydneyoperahouse.com/our-story"
+    },
+    {
+      "id": "s24",
+      "claim": "The Golden Gate Bridge opened in 1947.",
+      "label": "CONTRADICTED",
+      "category": "incorrect_date",
+      "reference": "https://www.goldengate.org/bridge/history-research/moments-events/key-dates/"
+    },
+    {
+      "id": "s25",
+      "claim": "Hamlet opened in 1600.",
+      "label": "INSUFFICIENT_EVIDENCE",
+      "category": "missing_or_inapplicable_property",
+      "reference": "https://en.wikipedia.org/wiki/Hamlet"
+    },
+    {
+      "id": "s26",
+      "claim": "Springfield is the capital of Georgia.",
+      "label": "INSUFFICIENT_EVIDENCE",
+      "category": "ambiguous_entity",
+      "reference": "https://en.wikipedia.org/wiki/Springfield"
+    },
+    {
+      "id": "s27",
+      "claim": "It is the capital of France.",
+      "label": "INSUFFICIENT_EVIDENCE",
+      "category": "anaphora",
+      "reference": "No resolvable subject for the asserted relation."
+    },
+    {
+      "id": "s28",
+      "claim": "Was Hamlet written by William Shakespeare?",
+      "label": "INSUFFICIENT_EVIDENCE",
+      "category": "question",
+      "reference": "Question rather than a factual assertion."
+    },
+    {
+      "id": "s29",
+      "claim": "Water boils at 100 degrees Celsius.",
+      "label": "INSUFFICIENT_EVIDENCE",
+      "category": "unsupported_relation",
+      "reference": "Temperature/pressure qualification and unsupported property mapping."
+    },
+    {
+      "id": "s30",
+      "claim": "Sydney Opera House may have opened in 1973.",
+      "label": "INSUFFICIENT_EVIDENCE",
+      "category": "hedged",
+      "reference": "Modal assertion intentionally requires review."
+    }
+  ]
+}

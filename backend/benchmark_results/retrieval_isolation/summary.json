@@ -1,0 +1,934 @@
+{
+  "development": {
+    "baseline_original": {
+      "completed": 9,
+      "verification": {
+        "accuracy": 0.5555555555555556,
+        "macro_precision": 0.7777777777777778,
+        "macro_recall": 0.6333333333333333,
+        "macro_f1": 0.5793650793650794,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "support": 5
+          },
+          "CONTRADICTED": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 2,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 1
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2
+          }
+        },
+        "false_contradiction_rate": 0.0,
+        "false_support_rate": 0.0,
+        "contradiction_recall": 0.5,
+        "count": 9,
+        "abstention_rate": 0.6666666666666666,
+        "gold_evidence_abstention_rate": 0.5714285714285714,
+        "incorrect_pass_equivalent_count": 0,
+        "incorrect_block_equivalent_count": 0
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 4,
+        "decisive_reference_hit_at_3_count": 2,
+        "decisive_reference_hit_at_3_rate": 0.2857142857142857,
+        "decisive_reference_in_candidate_pool_count": 2,
+        "correct_reference_article_in_search_count": 5,
+        "reference_article_precision_at_3_proxy": 0.4444444444444444,
+        "topic_precision_at_3_proxy": 0.4444444444444444,
+        "wrong_reference_article_selected_count": 10,
+        "median_candidate_passages": 2,
+        "same_baseline_pool_candidate_rank_decisive_hits": 1,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "retrieval_gap_proxy": 4
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 12,
+        "cloudflare_embeddings_requests": 9,
+        "local_nli_pairs": 18,
+        "embedding_text_cache_hits": 2,
+        "wikipedia_requests": 6
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 1.08,
+          "p90": 1004.792,
+          "p95": 1026.896
+        },
+        "cloudflare": {
+          "p50": 191.6,
+          "p90": 457.32000000000005,
+          "p95": 501.47999999999996
+        },
+        "onnx_inference": {
+          "p50": 47.82,
+          "p90": 62.598,
+          "p95": 62.634
+        },
+        "total": {
+          "p50": 344.2,
+          "p90": 1682.5140000000001,
+          "p95": 1856.3619999999999
+        }
+      }
+    },
+    "baseline_corrected_extract": {
+      "completed": 9,
+      "verification": {
+        "accuracy": 0.6666666666666666,
+        "macro_precision": 0.6666666666666666,
+        "macro_recall": 0.7000000000000001,
+        "macro_f1": 0.65,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.7499999999999999,
+            "support": 5
+          },
+          "CONTRADICTED": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 3,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 1
+          }
+        },
+        "false_contradiction_rate": 0.14285714285714285,
+        "false_support_rate": 0.0,
+        "contradiction_recall": 1.0,
+        "count": 9,
+        "abstention_rate": 0.3333333333333333,
+        "gold_evidence_abstention_rate": 0.2857142857142857,
+        "incorrect_pass_equivalent_count": 0,
+        "incorrect_block_equivalent_count": 1
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 5,
+        "decisive_reference_hit_at_3_count": 4,
+        "decisive_reference_hit_at_3_rate": 0.5714285714285714,
+        "decisive_reference_in_candidate_pool_count": 4,
+        "correct_reference_article_in_search_count": 5,
+        "reference_article_precision_at_3_proxy": 0.4444444444444444,
+        "topic_precision_at_3_proxy": 0.4444444444444444,
+        "wrong_reference_article_selected_count": 15,
+        "median_candidate_passages": 6,
+        "same_baseline_pool_candidate_rank_decisive_hits": 4,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "nli_or_policy_after_reference_match": 2,
+        "unsupported_decisive_prediction": 1
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 20,
+        "wikipedia_requests": 16,
+        "embedding_text_cache_hits": 19,
+        "cloudflare_embeddings_requests": 9,
+        "local_nli_pairs": 23,
+        "local_nli_cache_hits": 4
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 1657.94,
+          "p90": 2445.488,
+          "p95": 2482.564
+        },
+        "cloudflare": {
+          "p50": 487.35,
+          "p90": 870.946,
+          "p95": 1024.538
+        },
+        "onnx_inference": {
+          "p50": 76.76,
+          "p90": 142.47800000000004,
+          "p95": 220.23399999999992
+        },
+        "total": {
+          "p50": 2054.48,
+          "p90": 4119.024,
+          "p95": 5281.2919999999995
+        }
+      }
+    },
+    "candidate_v1_original": {
+      "completed": 9,
+      "verification": {
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.4166666666666667,
+        "macro_recall": 0.39999999999999997,
+        "macro_f1": 0.24444444444444446,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.33333333333333337,
+            "support": 5
+          },
+          "CONTRADICTED": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2
+          }
+        },
+        "false_contradiction_rate": 0.0,
+        "false_support_rate": 0.0,
+        "contradiction_recall": 0.0,
+        "count": 9,
+        "abstention_rate": 0.8888888888888888,
+        "gold_evidence_abstention_rate": 0.8571428571428571,
+        "incorrect_pass_equivalent_count": 0,
+        "incorrect_block_equivalent_count": 0
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 8,
+        "decisive_reference_hit_at_3_count": 5,
+        "decisive_reference_hit_at_3_rate": 0.7142857142857143,
+        "decisive_reference_in_candidate_pool_count": 6,
+        "correct_reference_article_in_search_count": 8,
+        "reference_article_precision_at_3_proxy": 0.7777777777777778,
+        "topic_precision_at_3_proxy": 0.7037037037037037,
+        "wrong_reference_article_selected_count": 6,
+        "median_candidate_passages": 24,
+        "same_baseline_pool_candidate_rank_decisive_hits": null,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "nli_or_policy_after_reference_match": 4,
+        "selection_gap_proxy": 1,
+        "retrieval_gap_proxy": 1
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 17,
+        "embedding_text_cache_hits": 41,
+        "cloudflare_embeddings_requests": 9,
+        "wikipedia_requests": 19,
+        "local_nli_pairs": 27
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 1556.65,
+          "p90": 2549.212,
+          "p95": 2569.636
+        },
+        "cloudflare": {
+          "p50": 328.01,
+          "p90": 973.272,
+          "p95": 1003.576
+        },
+        "onnx_inference": {
+          "p50": 119.13,
+          "p90": 158.236,
+          "p95": 164.148
+        },
+        "total": {
+          "p50": 2664.61,
+          "p90": 3323.468,
+          "p95": 3344.784
+        }
+      }
+    }
+  },
+  "held_out": {
+    "baseline_original": {
+      "completed": 27,
+      "verification": {
+        "accuracy": 0.5925925925925926,
+        "macro_precision": 0.6666666666666666,
+        "macro_recall": 0.5925925925925926,
+        "macro_f1": 0.5555555555555556,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5555555555555556,
+            "f1": 0.6666666666666667,
+            "support": 9
+          },
+          "CONTRADICTED": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "support": 9
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 5,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 3
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 6
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 9
+          }
+        },
+        "false_contradiction_rate": 0.05555555555555555,
+        "false_support_rate": 0.05555555555555555,
+        "contradiction_recall": 0.2222222222222222,
+        "count": 27,
+        "abstention_rate": 0.6666666666666666,
+        "gold_evidence_abstention_rate": 0.5,
+        "incorrect_pass_equivalent_count": 1,
+        "incorrect_block_equivalent_count": 1
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 17,
+        "decisive_reference_hit_at_3_count": 7,
+        "decisive_reference_hit_at_3_rate": 0.3888888888888889,
+        "decisive_reference_in_candidate_pool_count": 7,
+        "correct_reference_article_in_search_count": 19,
+        "reference_article_precision_at_3_proxy": 0.6415094339622641,
+        "topic_precision_at_3_proxy": 0.6415094339622641,
+        "wrong_reference_article_selected_count": 19,
+        "median_candidate_passages": 2,
+        "same_baseline_pool_candidate_rank_decisive_hits": 6,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "retrieval_gap_proxy": 7,
+        "nli_or_policy_after_reference_match": 4
+      },
+      "accounting": {
+        "wikipedia_requests": 46,
+        "cloudflare_embeddings_requests": 27,
+        "local_nli_pairs": 53,
+        "embedding_text_cache_hits": 12,
+        "wikipedia_cache_hits": 8
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 1012.94,
+          "p90": 1186.88,
+          "p95": 1318.7469999999998
+        },
+        "cloudflare": {
+          "p50": 139.71,
+          "p90": 228.622,
+          "p95": 281.842
+        },
+        "onnx_inference": {
+          "p50": 46.8,
+          "p90": 55.28600000000001,
+          "p95": 59.028999999999996
+        },
+        "total": {
+          "p50": 1253.23,
+          "p90": 1487.99,
+          "p95": 1724.9209999999998
+        }
+      }
+    },
+    "baseline_corrected_extract": {
+      "completed": 27,
+      "verification": {
+        "accuracy": 0.6666666666666666,
+        "macro_precision": 0.7319444444444444,
+        "macro_recall": 0.6666666666666666,
+        "macro_f1": 0.6526984126984127,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5555555555555556,
+            "f1": 0.6666666666666667,
+            "support": 9
+          },
+          "CONTRADICTED": {
+            "precision": 0.8,
+            "recall": 0.4444444444444444,
+            "f1": 0.5714285714285714,
+            "support": 9
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.5625,
+            "recall": 1.0,
+            "f1": 0.72,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 5,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 3
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 4,
+            "INSUFFICIENT_EVIDENCE": 4
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 9
+          }
+        },
+        "false_contradiction_rate": 0.05555555555555555,
+        "false_support_rate": 0.05555555555555555,
+        "contradiction_recall": 0.4444444444444444,
+        "count": 27,
+        "abstention_rate": 0.5925925925925926,
+        "gold_evidence_abstention_rate": 0.3888888888888889,
+        "incorrect_pass_equivalent_count": 1,
+        "incorrect_block_equivalent_count": 1
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 18,
+        "decisive_reference_hit_at_3_count": 9,
+        "decisive_reference_hit_at_3_rate": 0.5,
+        "decisive_reference_in_candidate_pool_count": 9,
+        "correct_reference_article_in_search_count": 19,
+        "reference_article_precision_at_3_proxy": 0.345679012345679,
+        "topic_precision_at_3_proxy": 0.345679012345679,
+        "wrong_reference_article_selected_count": 53,
+        "median_candidate_passages": 6,
+        "same_baseline_pool_candidate_rank_decisive_hits": 7,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "retrieval_gap_proxy": 5,
+        "nli_or_policy_after_reference_match": 4
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 71,
+        "wikipedia_requests": 35,
+        "embedding_text_cache_hits": 103,
+        "cloudflare_embeddings_requests": 23,
+        "local_nli_pairs": 57,
+        "local_nli_cache_hits": 24
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 626.59,
+          "p90": 1999.4360000000008,
+          "p95": 2289.139
+        },
+        "cloudflare": {
+          "p50": 196.59,
+          "p90": 480.89400000000006,
+          "p95": 510.417
+        },
+        "onnx_inference": {
+          "p50": 66.83,
+          "p90": 98.64600000000003,
+          "p95": 109.65199999999999
+        },
+        "total": {
+          "p50": 994.57,
+          "p90": 2641.9640000000004,
+          "p95": 2943.346
+        }
+      }
+    },
+    "candidate_v1_original": {
+      "completed": 27,
+      "verification": {
+        "accuracy": 0.5555555555555556,
+        "macro_precision": 0.8095238095238094,
+        "macro_recall": 0.5555555555555555,
+        "macro_f1": 0.5263403263403262,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846153,
+            "support": 9
+          },
+          "CONTRADICTED": {
+            "precision": 1.0,
+            "recall": 0.2222222222222222,
+            "f1": 0.3636363636363636,
+            "support": 9
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0,
+            "f1": 0.6,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 4,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 7
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 9
+          }
+        },
+        "false_contradiction_rate": 0.0,
+        "false_support_rate": 0.0,
+        "contradiction_recall": 0.2222222222222222,
+        "count": 27,
+        "abstention_rate": 0.7777777777777778,
+        "gold_evidence_abstention_rate": 0.6666666666666666,
+        "incorrect_pass_equivalent_count": 0,
+        "incorrect_block_equivalent_count": 0
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 22,
+        "decisive_reference_hit_at_3_count": 13,
+        "decisive_reference_hit_at_3_rate": 0.7222222222222222,
+        "decisive_reference_in_candidate_pool_count": 15,
+        "correct_reference_article_in_search_count": 27,
+        "reference_article_precision_at_3_proxy": 0.9142857142857143,
+        "topic_precision_at_3_proxy": 0.8142857142857143,
+        "wrong_reference_article_selected_count": 6,
+        "median_candidate_passages": 24,
+        "same_baseline_pool_candidate_rank_decisive_hits": null,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "nli_or_policy_after_reference_match": 8,
+        "selection_gap_proxy": 2,
+        "retrieval_gap_proxy": 2
+      },
+      "accounting": {
+        "wikipedia_requests": 42,
+        "embedding_text_cache_hits": 226,
+        "cloudflare_embeddings_requests": 24,
+        "wikipedia_cache_hits": 66,
+        "local_nli_pairs": 61,
+        "local_nli_cache_hits": 9
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 878.71,
+          "p90": 2003.1580000000004,
+          "p95": 2092.134
+        },
+        "cloudflare": {
+          "p50": 231.63,
+          "p90": 456.214,
+          "p95": 557.9779999999998
+        },
+        "onnx_inference": {
+          "p50": 80.19,
+          "p90": 116.30799999999999,
+          "p95": 130.81
+        },
+        "total": {
+          "p50": 1209.8,
+          "p90": 2403.4080000000004,
+          "p95": 2562.358
+        }
+      }
+    }
+  },
+  "all": {
+    "baseline_original": {
+      "completed": 36,
+      "verification": {
+        "accuracy": 0.5833333333333334,
+        "macro_precision": 0.6944444444444445,
+        "macro_recall": 0.5909090909090909,
+        "macro_f1": 0.554978354978355,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.875,
+            "recall": 0.5,
+            "f1": 0.6363636363636364,
+            "support": 14
+          },
+          "CONTRADICTED": {
+            "precision": 0.75,
+            "recall": 0.2727272727272727,
+            "f1": 0.39999999999999997,
+            "support": 11
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.4583333333333333,
+            "recall": 1.0,
+            "f1": 0.6285714285714286,
+            "support": 11
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 7,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 6
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 3,
+            "INSUFFICIENT_EVIDENCE": 7
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 11
+          }
+        },
+        "false_contradiction_rate": 0.04,
+        "false_support_rate": 0.045454545454545456,
+        "contradiction_recall": 0.2727272727272727,
+        "count": 36,
+        "abstention_rate": 0.6666666666666666,
+        "gold_evidence_abstention_rate": 0.52,
+        "incorrect_pass_equivalent_count": 1,
+        "incorrect_block_equivalent_count": 1
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 21,
+        "decisive_reference_hit_at_3_count": 9,
+        "decisive_reference_hit_at_3_rate": 0.36,
+        "decisive_reference_in_candidate_pool_count": 9,
+        "correct_reference_article_in_search_count": 24,
+        "reference_article_precision_at_3_proxy": 0.5915492957746479,
+        "topic_precision_at_3_proxy": 0.5915492957746479,
+        "wrong_reference_article_selected_count": 29,
+        "median_candidate_passages": 2.0,
+        "same_baseline_pool_candidate_rank_decisive_hits": 7,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "retrieval_gap_proxy": 11,
+        "nli_or_policy_after_reference_match": 4
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 20,
+        "cloudflare_embeddings_requests": 36,
+        "local_nli_pairs": 71,
+        "embedding_text_cache_hits": 14,
+        "wikipedia_requests": 52
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 996.715,
+          "p90": 1177.455,
+          "p95": 1242.5575
+        },
+        "cloudflare": {
+          "p50": 173.01,
+          "p90": 296.25,
+          "p95": 412.5825
+        },
+        "onnx_inference": {
+          "p50": 47.355,
+          "p90": 59.3,
+          "p95": 62.6025
+        },
+        "total": {
+          "p50": 1238.7150000000001,
+          "p90": 1552.3049999999998,
+          "p95": 1870.64
+        }
+      }
+    },
+    "baseline_corrected_extract": {
+      "completed": 36,
+      "verification": {
+        "accuracy": 0.6666666666666666,
+        "macro_precision": 0.7217348927875243,
+        "macro_recall": 0.6753246753246752,
+        "macro_f1": 0.6646325959827104,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.8888888888888888,
+            "recall": 0.5714285714285714,
+            "f1": 0.6956521739130435,
+            "support": 14
+          },
+          "CONTRADICTED": {
+            "precision": 0.75,
+            "recall": 0.5454545454545454,
+            "f1": 0.631578947368421,
+            "support": 11
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.5263157894736842,
+            "recall": 0.9090909090909091,
+            "f1": 0.6666666666666666,
+            "support": 11
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 8,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 5
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 1,
+            "CONTRADICTED": 6,
+            "INSUFFICIENT_EVIDENCE": 4
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 10
+          }
+        },
+        "false_contradiction_rate": 0.08,
+        "false_support_rate": 0.045454545454545456,
+        "contradiction_recall": 0.5454545454545454,
+        "count": 36,
+        "abstention_rate": 0.5277777777777778,
+        "gold_evidence_abstention_rate": 0.36,
+        "incorrect_pass_equivalent_count": 1,
+        "incorrect_block_equivalent_count": 2
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 23,
+        "decisive_reference_hit_at_3_count": 13,
+        "decisive_reference_hit_at_3_rate": 0.52,
+        "decisive_reference_in_candidate_pool_count": 13,
+        "correct_reference_article_in_search_count": 24,
+        "reference_article_precision_at_3_proxy": 0.37037037037037035,
+        "topic_precision_at_3_proxy": 0.37037037037037035,
+        "wrong_reference_article_selected_count": 68,
+        "median_candidate_passages": 6.0,
+        "same_baseline_pool_candidate_rank_decisive_hits": 11,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "nli_or_policy_after_reference_match": 6,
+        "unsupported_decisive_prediction": 1,
+        "retrieval_gap_proxy": 5
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 91,
+        "wikipedia_requests": 51,
+        "embedding_text_cache_hits": 122,
+        "cloudflare_embeddings_requests": 32,
+        "local_nli_pairs": 80,
+        "local_nli_cache_hits": 28
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 767.05,
+          "p90": 2268.045,
+          "p95": 2450.1225
+        },
+        "cloudflare": {
+          "p50": 222.47,
+          "p90": 568.01,
+          "p95": 670.7974999999999
+        },
+        "onnx_inference": {
+          "p50": 68.89,
+          "p90": 105.065,
+          "p95": 117.6075
+        },
+        "total": {
+          "p50": 1048.5349999999999,
+          "p90": 2900.55,
+          "p95": 3459.365
+        }
+      }
+    },
+    "candidate_v1_original": {
+      "completed": 36,
+      "verification": {
+        "accuracy": 0.5,
+        "macro_precision": 0.7931034482758621,
+        "macro_recall": 0.512987012987013,
+        "macro_f1": 0.46133603238866394,
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 1.0,
+            "recall": 0.35714285714285715,
+            "f1": 0.5263157894736842,
+            "support": 14
+          },
+          "CONTRADICTED": {
+            "precision": 1.0,
+            "recall": 0.18181818181818182,
+            "f1": 0.3076923076923077,
+            "support": 11
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "precision": 0.3793103448275862,
+            "recall": 1.0,
+            "f1": 0.5499999999999999,
+            "support": 11
+          }
+        },
+        "confusion_matrix": {
+          "SUPPORTED": {
+            "SUPPORTED": 5,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 9
+          },
+          "CONTRADICTED": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 9
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "SUPPORTED": 0,
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 11
+          }
+        },
+        "false_contradiction_rate": 0.0,
+        "false_support_rate": 0.0,
+        "contradiction_recall": 0.18181818181818182,
+        "count": 36,
+        "abstention_rate": 0.8055555555555556,
+        "gold_evidence_abstention_rate": 0.72,
+        "incorrect_pass_equivalent_count": 0,
+        "incorrect_block_equivalent_count": 0
+      },
+      "retrieval": {
+        "reference_topic_found_at_3_count": 30,
+        "decisive_reference_hit_at_3_count": 18,
+        "decisive_reference_hit_at_3_rate": 0.72,
+        "decisive_reference_in_candidate_pool_count": 21,
+        "correct_reference_article_in_search_count": 35,
+        "reference_article_precision_at_3_proxy": 0.8762886597938144,
+        "topic_precision_at_3_proxy": 0.7835051546391752,
+        "wrong_reference_article_selected_count": 12,
+        "median_candidate_passages": 24.0,
+        "same_baseline_pool_candidate_rank_decisive_hits": null,
+        "semantic_evidence_precision_at_3": null,
+        "exhaustive_evidence_recall_at_3": null,
+        "metric_limit": "Reference regex/title proxies, not exhaustive semantic evidence annotations. Null metrics require passage review."
+      },
+      "failure_stage_proxies": {
+        "nli_or_policy_after_reference_match": 12,
+        "selection_gap_proxy": 3,
+        "retrieval_gap_proxy": 3
+      },
+      "accounting": {
+        "wikipedia_cache_hits": 83,
+        "embedding_text_cache_hits": 267,
+        "cloudflare_embeddings_requests": 33,
+        "wikipedia_requests": 61,
+        "local_nli_pairs": 88,
+        "local_nli_cache_hits": 9
+      },
+      "latency_ms": {
+        "wikipedia": {
+          "p50": 941.78,
+          "p90": 2215.8199999999997,
+          "p95": 2330.5675
+        },
+        "cloudflare": {
+          "p50": 253.97500000000002,
+          "p90": 591.52,
+          "p95": 699.145
+        },
+        "onnx_inference": {
+          "p50": 86.03999999999999,
+          "p90": 138.15,
+          "p95": 157.3825
+        },
+        "total": {
+          "p50": 1403.88,
+          "p90": 2667.94,
+          "p95": 3141.1349999999998
+        }
+      }
+    }
+  }
+}

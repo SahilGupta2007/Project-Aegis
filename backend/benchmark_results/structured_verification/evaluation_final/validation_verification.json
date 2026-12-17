@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-18",
+  "backend": {
+    "pytest": {
+      "passed": 396,
+      "expected_failures": 3,
+      "failed": 0,
+      "warnings": 1
+    },
+    "ruff_check": "passed",
+    "ruff_format": "passed (94 files)",
+    "pip_check": "passed"
+  },
+  "frontend": {
+    "lint": "passed",
+    "tests": {
+      "passed": 25,
+      "failed": 0
+    },
+    "build": "passed",
+    "source_changed": false
+  },
+  "expected_failure_scope": [
+    "NLI exposition year mistaken for opening year",
+    "NLI completion year mistaken for opening year",
+    "NLI state-capital versus national-capital relation"
+  ],
+  "security": {
+    "files_scanned": 19,
+    "findings": [],
+    "audit_ids_preserved": true,
+    "all_selection_and_review_fields_blank": true,
+    "case_sha256": "a2909533d799950e2868013e297714fbc9d73e19a8f3359e410e09285e9f3fe5",
+    "semantic_implementation_sha256": "afaffc3e073488f697353f7fe0657b1661aa9a9524f84a05ad235edb88d1470e",
+    "backend_env_ignored": true,
+    "staged_files": 0,
+    "scope": "new sources/results, docs and existing .env.example; not a full historical repository audit"
+  },
+  "source_hashes": {
+    "benchmarks/structured_transport.py": "641436187473b787f27e91a4743a7f63a5010e264328eb6640549f8d2c6e5b0a",
+    "scripts/run_structured_verification.py": "aa4120ce2b36c7f3066d190eb471db7248c601d5f34c63a2c96dcdf4d9998835",
+    "scripts/report_structured_verification.py": "1322446628e34586d01eb58d6fb8828cb58b29f8244fbecd2c8bea56cd9dcdfd",
+    "tests/test_structured_transport.py": "0ca2d7167aedefb7faf30d50a3a0b723a655db662a149a7710866810ada121d8",
+    "tests/test_structured_report.py": "d736144f7df35c7e9391a90d1a8c666ec0956002fee526af6a933826edb208a8"
+  },
+  "resume_checks": {
+    "completed_nli_resume": "Observed zero new requests; completed components skipped",
+    "mock_cache_resume": "No duplicate request across transport instances",
+    "interrupted_jsonl": "Incomplete final write preserved separately; completed rows retained"
+  },
+  "model_or_threshold_changes": false,
+  "frozen_cases_changed": false,
+  "semantic_verifier_changed": false,
+  "production_behavior_changed": false,
+  "browser": "No new live browser run in this sprint. Prior real dashboard screenshot and request IDs preserved; CLI fixture replay was run offline.",
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

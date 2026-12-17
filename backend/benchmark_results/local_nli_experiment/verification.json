@@ -1,0 +1,20 @@
+{
+  "backend_pytest": {"passed": 308, "failed": 0, "warnings": 1},
+  "ruff_check": "passed",
+  "ruff_format_check": {"status": "passed", "files": 68},
+  "pip_check": "No broken requirements found",
+  "frontend_lint": "passed",
+  "frontend_tests": {"passed": 17, "failed": 0},
+  "frontend_build": "passed",
+  "real_model_benchmark_pairs": 2219,
+  "real_model_benchmark_pair_failures": 0,
+  "ordinary_tests_download_models": false,
+  "torch_installed": false,
+  "transformers_installed": false,
+  "sentence_transformers_installed": false,
+  "normal_inspection_authority_changed": false,
+  "frozen_model_a_sha256": "78fae3b363e1aa925ab7dbcdeb4b0a7870416f416c8b7d34ff8cd2a759fb58f1",
+  "production_nli_replacement_approved": false,
+  "pushed": false,
+  "deployed": false
+}

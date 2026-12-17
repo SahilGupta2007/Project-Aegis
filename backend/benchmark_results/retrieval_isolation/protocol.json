@@ -1,0 +1,14 @@
+{
+  "version": "retrieval-isolation-v1",
+  "cases_sha256": "d75b3281e0f19850001d46a8fcc7f704c6f0db48d7131523de53d2c5c6c246a1",
+  "original_predictions_sha256": "65f6c4859a94ea6e87aabe190e260723470db167b80be33f7275ff4bd73c519a",
+  "original_protocol_sha256": "bf60a0d7761c710644d04d9d6b34f364d429b80a38def0ed14031f6e0bf97b19",
+  "corrected_retriever_sha256": "b8420d5bea9da4d75b710c41e46ff9545f7ac8ba541b08d827ffa5956c7c6158",
+  "baseline_retriever_sha256": "5e183ad39271d4163945f61427d0e47d26019f01ffa1de4cfa036a5048224c51",
+  "policy_sha256": "c005cc90e37e9c3f1d1128d6a6e99b17a304b9074909a747defde8801e357b05",
+  "experimental_live_sha256": "57ee71938be19635c144244ff4d70317133a701184a6e3ecb72a33fb1d43adb4",
+  "embedding_model": "@cf/baai/bge-small-en-v1.5",
+  "pooling": "mean",
+  "evidence_budget": 3,
+  "wikipedia_max_requests_per_case": 4
+}

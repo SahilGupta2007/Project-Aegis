@@ -1,0 +1,67 @@
+{
+  "baseline": {
+    "rss": 60874752,
+    "peak_rss": 60874752
+  },
+  "startup_with_shadow": {
+    "rss": 141746176,
+    "peak_rss": 141746176
+  },
+  "after_repeated_requests": {
+    "rss": 387448832,
+    "peak_rss": 534925312
+  },
+  "cold_request_ms": 2500.7706000033068,
+  "model_load_ms": 2472.2040000015113,
+  "latency": [
+    {
+      "evidence_pairs": 1,
+      "p50_ms": 21.10124999853724,
+      "p90_ms": 23.138580001614173,
+      "p95_ms": 23.373369999171704
+    },
+    {
+      "evidence_pairs": 3,
+      "p50_ms": 56.73304999982065,
+      "p90_ms": 70.14180999976816,
+      "p95_ms": 71.27660499736521
+    }
+  ],
+  "response": {
+    "scope": "development_only_experiment",
+    "production_decision_authority": false,
+    "model_id": "cross-encoder/nli-deberta-v3-xsmall",
+    "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "score_is_calibrated": false,
+    "experimental_status": "SUPPORTED",
+    "review_required": false,
+    "reason": "decisive_entailment",
+    "policy": {
+      "entailment": 0.6,
+      "contradiction": 0.98,
+      "lexical_relevance": 0.3
+    },
+    "provider_status": "healthy",
+    "evidence": [
+      {
+        "snippet": "The Eiffel Tower opened in 1889.",
+        "source": "synthetic diagnostic",
+        "independent": true,
+        "local_nli": {
+          "entailment_score": 0.9953072149924297,
+          "contradiction_score": 0.0007652045104886907,
+          "neutral_score": 0.003927580497081735,
+          "predicted_nli_class": "SUPPORTED",
+          "score_is_calibrated": false,
+          "truncated": false,
+          "token_count": 17,
+          "tokenization_ms": 3.261199999542441,
+          "inference_ms": 19.701299999724142
+        }
+      }
+    ],
+    "latency_ms": 2496.585699998832
+  },
+  "production_path_called": false,
+  "remote_inference_requests": 0
+}

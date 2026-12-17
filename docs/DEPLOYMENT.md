@@ -20,7 +20,11 @@ Import the repository as a Render Blueprint using root `render.yaml`, or create 
 | `BACKEND_ENV` | `production` |
 | `AEGIS_LEARNED_VERIFIER_MODE` | `off` |
 
-Set secrets `GROQ_API_KEY`, `HF_TOKEN`, an honest `WIKIMEDIA_USER_AGENT` with real contact, and `ALLOWED_ORIGINS=https://your-dashboard.vercel.app` (exact origin, no wildcard/path/trailing slash). The Blueprint prompts for these unsynchronized values; never place credentials into YAML. Keep frozen remote models/defaults unchanged and `RISK_MODEL_PATH` empty. Deploy once the origin is known; changing allowed origins restarts the service. Review timeout/claim/concurrency defaults in `.env.example`; they are intentionally bounded.
+Set `GROQ_API_KEY`, an honest `WIKIMEDIA_USER_AGENT` with real contact, and `ALLOWED_ORIGINS=https://your-dashboard.vercel.app` (exact origin, no wildcard/path/trailing slash). The existing Blueprint also lists `HF_TOKEN` for the optional hosted paths. Keep credentials out of YAML and leave `RISK_MODEL_PATH` empty. Review timeout, claim, and concurrency defaults in `.env.example`.
+
+The primary verifier defaults to `AEGIS_PRIMARY_VERIFIER=local_onnx`. The existing Blueprint installs only the base runtime. Provision `requirements-local-nli.txt` and the pinned model separately on compatible AVX2 hardware, following the [model setup instructions](LOCAL_NLI_EXPERIMENT.md). Missing runtime files or dependencies can lead to REVIEW. A host must be checked for memory headroom with the model loaded. Formal end-to-end validation of the promoted pipeline has not been rerun. To explicitly select the old hosted path, set `AEGIS_PRIMARY_VERIFIER=huggingface_legacy` and provision `HF_TOKEN`.
+
+For optional Cloudflare ranking, configure `AEGIS_EMBEDDING_PROVIDER=cloudflare`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN`. The local primary path falls back to lexical ranking after an embedding provider failure and records both in inspection telemetry. [Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 After boot, check `https://your-api.onrender.com/api/health`, `/openapi.json`, and `/docs`. Configured credentials are not provider availability. Perform one controlled inspection to observe actual statuses. A 403 from Wikimedia requires operator/provider resolution, not spoofing/proxy bypass. Do not demonstrate live PASS/BLOCK as factual verification when retrieval is unavailable.
 
@@ -33,6 +37,8 @@ Default off is safe and works without research dependencies/artifacts. To enable
 The 3,469-byte classifier is tiny, but scikit-learn/Python imports added ~73 MiB in a development probe. Use one worker and check actual hosted RSS and concurrency headroom before increasing load. Historical ~124 MiB development RSS is not a production load-test guarantee.
 
 ## 3. Vercel frontend
+
+Keep `AEGIS_LOCAL_NLI_ENABLED=false` unless you need the historical loopback diagnostic in development. The flag is independent of primary ONNX verification. `AEGIS_STRUCTURED_VERIFICATION_ENABLED=true` enables the separate Wikidata companion using the same access boundary as the main inspection API. Leave it off on a public service without access controls.
 
 Import the same repository with root directory `frontend`, framework Vite, Node 24, install `npm ci`, build `npm run build`, output `dist`. `frontend/vercel.json` already defines build/output/security headers. Set **only** `VITE_API_BASE_URL=https://your-api.onrender.com` for the intended deployment environment. Never put backend tokens into Vercel frontend variables. Vite embeds variables at build time: rebuild after changing the API origin.
 

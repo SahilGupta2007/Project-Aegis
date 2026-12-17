@@ -1,0 +1,194 @@
+{
+  "version": "0.2.0 research preview",
+  "date": "2026-11-18",
+  "decision": "GO for local research demonstration; no production reliability claim",
+  "backend": {
+    "pytest": {
+      "passed": 397,
+      "xfailed": 3,
+      "failed": 0,
+      "warnings": 1
+    },
+    "ruff_check": "passed",
+    "ruff_format": "passed (96 files)",
+    "pip_check": "passed"
+  },
+  "frontend": {
+    "tests_passed": 28,
+    "lint": "passed",
+    "build": "passed",
+    "runtime_dependencies_added": 0
+  },
+  "notebook": {
+    "notebook": "notebooks/Project_Aegis_EDA.ipynb",
+    "cells": 36,
+    "executed_code_cells": 16,
+    "execution_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "embedded_png_figures": 13,
+    "cell_errors": [],
+    "kernel": "aegis-eda",
+    "notebook_sha256": "60088f9e1863d0acdfa71368cc21080a780e93191d3b22c1e0e3d4684040c47d",
+    "dataset_validation_output": [
+      "Validated: SciFact 809 train + 300 raw dev + 150 inspected dev; FEVER 300; FEVERFact 200 + assistant audit 40.\nSciFact feature matrix: (809, 37) | frozen SHA-256 matched.\n",
+      "Dimensions: (809, 14) | raw dev: 300 | saved feature matrix: (809, 37)\n",
+      "Input cases: 200 | gold atomic claims: 771 | single-claim: 8 | multi-claim: 192\n"
+    ],
+    "network_inference": "None; only saved local data and summaries loaded",
+    "execution_warnings": [
+      "Windows ZMQ selector-thread fallback",
+      "Local Jupyter TCP transport warning"
+    ],
+    "scope": "EDA environment only; no backend production dependency added"
+  },
+  "browser": {
+    "saved_examples_rendered": 13,
+    "saved_mode_api_requests": 0,
+    "external_api_requests": 0,
+    "mobile_horizontal_overflow": false,
+    "mocked_production_verdict": "REVIEW",
+    "production_threshold_unchanged": 0.75,
+    "page_errors": [],
+    "screenshots": [
+      "docs/figures/research_preview_desktop.png",
+      "docs/figures/research_preview_mobile.png"
+    ],
+    "scope": "Local frontend; all API routes blocked or mocked. No live inference or retrieval.",
+    "production_build": {
+      "saved_examples_rendered": 13,
+      "saved_mode_api_requests": 0,
+      "development_only_live_cards_absent": true
+    },
+    "actual_react_fastapi_health_connection": {
+      "http_status": 200,
+      "provider_observations": 0,
+      "inspection_calls": 0
+    }
+  },
+  "health": {
+    "status": 200,
+    "latency_ms": 452.2,
+    "provider_observations": 0,
+    "scope": "Local liveness/configuration request only; no inference or retrieval requested",
+    "backend_startup_rss_bytes": 66715648,
+    "backend_startup_peak_rss_bytes": 66715648,
+    "nli_model_loaded_for_measurement": false
+  },
+  "security": {
+    "files_scanned": 226,
+    "secret_findings": [],
+    "frozen_files_checked": 214,
+    "frozen_files_changed": [],
+    "readme_missing_local_links": [],
+    "notebook_contains_machine_specific_paths": false,
+    "worksheet_rows": 25,
+    "all_reviewer_fields_blank": true,
+    "staged_files": []
+  },
+  "provider_activity_this_sprint": {
+    "groq_inference": 0,
+    "wikipedia_retrieval": 0,
+    "wikidata_requests": 0,
+    "cloudflare_inference": 0,
+    "huggingface_inference": 0,
+    "model_downloads": 0,
+    "local_backend_health_requests": 2
+  },
+  "protected_state": {
+    "backend_app_and_research_files_checked": 214,
+    "files_changed": 0,
+    "structured_evaluation_completed": 0,
+    "structured_evaluation_target": 30,
+    "assisted_evaluation": "unmeasured; no user-selected QIDs",
+    "production_authority": "rules only; unchanged"
+  },
+  "worksheet": {
+    "rows": 25,
+    "reviewer_fields_blank": true,
+    "annotation_provenance": "Future independent review; no independent annotation performed"
+  },
+  "limitations": [
+    "Frozen structured reliability evaluation blocked at 0/30",
+    "No user-assisted benchmark selections",
+    "Local NLI false entailments and three expected failures remain",
+    "Production HF BART requires inference credits; last observed HTTP402",
+    "Full notebook re-execution requires documented ignored data/signals",
+    "Startup RSS is not loaded-NLI or concurrency memory"
+  ],
+  "files_changed_this_sprint": [
+    "README.md",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "frontend/src/App.tsx",
+    "frontend/src/styles.css",
+    "frontend/src/components/StructuredFactVerification.tsx",
+    "frontend/src/components/ExperimentalLocalNLI.tsx",
+    "frontend/src/components/Results.tsx",
+    "frontend/src/components/verificationReasons.ts",
+    "frontend/src/components/VerificationExplanation.tsx",
+    "frontend/src/components/StructuredResultDetails.tsx",
+    "frontend/src/components/ResearchDemonstration.tsx",
+    "frontend/src/components/ResearchDemonstration.test.tsx",
+    "backend/scripts/prepare_research_preview.py",
+    "backend/tests/test_research_preview.py",
+    "notebooks/Project_Aegis_EDA.ipynb",
+    "notebooks/README.md",
+    "research/README.md",
+    "research/evidence_quality_review.csv",
+    "docs/RESEARCH_PREVIEW_V0_2.md",
+    "docs/research_preview_browser.json",
+    "docs/research_preview_health.json",
+    "docs/research_preview_notebook.json",
+    "docs/research_preview_security.json",
+    "docs/research_preview_validation.json",
+    "docs/figures/research_preview_desktop.png",
+    "docs/figures/research_preview_mobile.png"
+  ],
+  "file_hashes": {
+    "README.md": "4cfd000de96cd93c004237b82735ce9c99a7561fa78b29669e9a7e1bf2ac4a67",
+    "frontend/package.json": "a2d5c965980fc8cfe477ef849662b30f4484a27dd5734235f1c7343cfb402353",
+    "frontend/package-lock.json": "db8663c0ad49d5809f4fc4ba154bfd4e72bfc15e6932febf682fb822716db0f7",
+    "frontend/src/App.tsx": "a8553e7e32546c57a16ae501dddad210b0a4733fe677e4459a1f77f82082f45c",
+    "frontend/src/styles.css": "1516887cda8a6b688cbe32ce00282e3daa71a5a12b98819506e61849e2e45004",
+    "frontend/src/components/StructuredFactVerification.tsx": "e1610a3076ff23447f5555cb3c91ecdebe42ee1aa380af0e09ab6adec74d6df8",
+    "frontend/src/components/ExperimentalLocalNLI.tsx": "8ab359c1dae696c1be9ed0294a7071d4c76e7710de7ad0f13bc0aaa394273445",
+    "frontend/src/components/Results.tsx": "633bf29c57b23a0163477e5b7178230b9e47ab0fa322be0af9bd01de11dfaf86",
+    "frontend/src/components/verificationReasons.ts": "55ec76d740dab6995406c34d5c110312e5ae833231865ed3ccf3e3fb18edf8c2",
+    "frontend/src/components/VerificationExplanation.tsx": "113b1e11ee25a951defad57f1627f6e00b284a97cb767fc6278d0f0268a6c28f",
+    "frontend/src/components/StructuredResultDetails.tsx": "b0a22c52206eec3f6ce2e043b4603765703055ef0f5d38cf512147c0ce3a6dc9",
+    "frontend/src/components/ResearchDemonstration.tsx": "0610fbde754daa2fe21e90e87e74cd94bca7f9643bd5b977f0ed19d640bf8dbd",
+    "frontend/src/components/ResearchDemonstration.test.tsx": "2c64cfe7072dde4e3f1746115ef53358d51c22c7cec076eb94df71b86a192a95",
+    "backend/scripts/prepare_research_preview.py": "25577a316a74480f85e0508af2b7787fbb6d7421db38e1c1d08dfb8e59b9452c",
+    "backend/tests/test_research_preview.py": "bc0ed1a67908b947ca5e59b35f131c31893cdcfccf58076250946a64d91866e9",
+    "notebooks/Project_Aegis_EDA.ipynb": "60088f9e1863d0acdfa71368cc21080a780e93191d3b22c1e0e3d4684040c47d",
+    "notebooks/README.md": "83d16b9d1262fe7d208645f1141e23cfdb05bbd11b9fe963fca56b9b827a7fa2",
+    "research/README.md": "b85ee9eb3f1abf7ed4a5129f7dd3f97c6b24f26018606b7e3afc12cca2806847",
+    "research/evidence_quality_review.csv": "8a37d8fcd3407b7b6b7f1a634df44cba258f53dbd8a44fc07e889045af25b707",
+    "docs/RESEARCH_PREVIEW_V0_2.md": "a124ae2bf1174695eb42e70a06392899a59333c067581a277d2569db079d5ec2",
+    "docs/research_preview_browser.json": "f0cc4f311454ce9d8e47d8f6e641e9a0ed44358793a9a3a0dd5d97328d90b201",
+    "docs/research_preview_health.json": "542315e221c3f9684ab5f68bc0028313689907c79dae2dd8c2a7ff1e8090e5b1",
+    "docs/research_preview_notebook.json": "f3c55c856bb9a089dbe52fc8b46c1c731c31b904d26ba3a665818b5a37978de2",
+    "docs/research_preview_security.json": "aaae7e8edddcaff7351b49d66734726639e67e86a165e9ff94544e0211d9c003",
+    "docs/figures/research_preview_desktop.png": "32a894ce05a4cad908bbee4417c6f517bb6fc983a9a8db3d16a63a9acc8d51be",
+    "docs/figures/research_preview_mobile.png": "6c1b6ec06a9da348bf38bc8f4a782bd531f4e1e972db229fae8eac502f2e72bd"
+  },
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

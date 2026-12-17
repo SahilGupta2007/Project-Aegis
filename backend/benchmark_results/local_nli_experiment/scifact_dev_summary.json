@@ -1,0 +1,110 @@
+{
+  "examples": 150,
+  "raw": {
+    "accuracy": 0.56,
+    "macro_precision": 0.6447960618846694,
+    "macro_recall": 0.56,
+    "macro_f1": 0.5568698398079011,
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 0.85,
+        "recall": 0.34,
+        "f1": 0.4857142857142858,
+        "support": 50
+      },
+      "CONTRADICTED": {
+        "precision": 0.6666666666666666,
+        "recall": 0.68,
+        "f1": 0.6732673267326733,
+        "support": 50
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.4177215189873418,
+        "recall": 0.66,
+        "f1": 0.5116279069767441,
+        "support": 50
+      }
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 17,
+        "CONTRADICTED": 2,
+        "INSUFFICIENT_EVIDENCE": 31
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 34,
+        "INSUFFICIENT_EVIDENCE": 15
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 2,
+        "CONTRADICTED": 15,
+        "INSUFFICIENT_EVIDENCE": 33
+      }
+    },
+    "false_contradiction_rate": 0.17,
+    "false_support_rate": 0.03,
+    "contradiction_recall": 0.68,
+    "count": 150,
+    "abstention_rate": 0.5266666666666666,
+    "gold_evidence_abstention_rate": 0.46,
+    "insufficient_evidence_prediction_rate": 0.5266666666666666
+  },
+  "policy": {
+    "accuracy": 0.56,
+    "macro_precision": 0.7187858665354976,
+    "macro_recall": 0.5599999999999999,
+    "macro_f1": 0.5433539327197593,
+    "per_class": {
+      "SUPPORTED": {
+        "precision": 0.8421052631578947,
+        "recall": 0.32,
+        "f1": 0.463768115942029,
+        "support": 50
+      },
+      "CONTRADICTED": {
+        "precision": 0.875,
+        "recall": 0.42,
+        "f1": 0.5675675675675675,
+        "support": 50
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": 0.4392523364485981,
+        "recall": 0.94,
+        "f1": 0.5987261146496815,
+        "support": 50
+      }
+    },
+    "confusion_matrix": {
+      "SUPPORTED": {
+        "SUPPORTED": 16,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 33
+      },
+      "CONTRADICTED": {
+        "SUPPORTED": 2,
+        "CONTRADICTED": 21,
+        "INSUFFICIENT_EVIDENCE": 27
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 2,
+        "INSUFFICIENT_EVIDENCE": 47
+      }
+    },
+    "false_contradiction_rate": 0.03,
+    "false_support_rate": 0.03,
+    "contradiction_recall": 0.42,
+    "count": 150,
+    "abstention_rate": 0.7133333333333334,
+    "gold_evidence_abstention_rate": 0.6,
+    "insufficient_evidence_prediction_rate": 0.7133333333333334
+  },
+  "pairs": 313,
+  "pair_errors": 0,
+  "inference_ms": {
+    "p50": 26.750500001071487,
+    "p90": 37.518180000188295,
+    "p95": 45.739199998934005
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "protocol": {
+    "version": "local-nli-experiment-v1",
+    "selection_data": "809 SciFact training examples; saved supplied-evidence passages, no new retrieval",
+    "cross_validation": "five official SciFact fold assignments restricted to training IDs; threshold selection on four folds, evaluation on fifth",
+    "cost": "mean over gold classes of errors: false contradiction=4, false support=2, decisive-label abstention=1, correct=0",
+    "tie_break": "macro F1, false contradiction rate, higher contradiction/entailment/relevance thresholds",
+    "entailment_grid": [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "contradiction_grid": [
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.98
+    ],
+    "lexical_relevance_grid": [
+      0.0,
+      0.15,
+      0.3
+    ],
+    "aggregation": "any qualifying support/contradiction from independent passages; competing signals abstain; no averaging",
+    "raw_argmax": "any passage entailment/contradiction argmax; competing signals abstain; otherwise neutral",
+    "relevance": "deterministic claim-token overlap only; no assumption of HF/Cloudflare score equivalence",
+    "overlength": "256 total pair tokens, no truncation; unusable pair recorded as error; no example dropped",
+    "dev": "previously inspected 150 cases, descriptive development comparison only",
+    "fever": "same frozen 300 IDs; primary 200 gold-evidence claims, NEI absence handled separately; no threshold tuning",
+    "scores": "uncalibrated normalized logits",
+    "production_authority": "unchanged historical rules; experiment has no production authority"
+  },
+  "policy": {
+    "entailment": 0.6,
+    "contradiction": 0.98,
+    "lexical_relevance": 0.3
+  },
+  "selection_source_sha256": "ba4d6a6fe19edf88ac14d6b1f3de5836758ba2682fbb4ab3ae70076a51bd1a19"
+}

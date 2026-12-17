@@ -1,0 +1,12 @@
+{
+  "policy": "wikidata-v1-open-world",
+  "cases_sha256": "a2909533d799950e2868013e297714fbc9d73e19a8f3359e410e09285e9f3fe5",
+  "implementation_sha256": "afaffc3e073488f697353f7fe0657b1661aa9a9524f84a05ad235edb88d1470e",
+  "nli_thresholds": [
+    0.6,
+    0.98,
+    0.3
+  ],
+  "retrieval": "baseline",
+  "cloudflare_pooling": "mean"
+}

@@ -1,0 +1,50 @@
+{
+  "scifact_train": {
+    "error_groups": {
+      "SUPPORTED->INSUFFICIENT_EVIDENCE": 216,
+      "CONTRADICTED->INSUFFICIENT_EVIDENCE": 99,
+      "INSUFFICIENT_EVIDENCE->SUPPORTED": 4,
+      "INSUFFICIENT_EVIDENCE->CONTRADICTED": 10,
+      "CONTRADICTED->SUPPORTED": 6,
+      "SUPPORTED->CONTRADICTED": 7
+    },
+    "decision_reasons": {
+      "decisive_entailment": 119,
+      "decisive_contradiction": 85,
+      "no_decisive_usable_evidence": 597,
+      "conflicting_evidence": 8
+    },
+    "pair_failures": {}
+  },
+  "scifact_dev": {
+    "error_groups": {
+      "SUPPORTED->INSUFFICIENT_EVIDENCE": 33,
+      "INSUFFICIENT_EVIDENCE->CONTRADICTED": 2,
+      "CONTRADICTED->INSUFFICIENT_EVIDENCE": 27,
+      "CONTRADICTED->SUPPORTED": 2,
+      "SUPPORTED->CONTRADICTED": 1,
+      "INSUFFICIENT_EVIDENCE->SUPPORTED": 1
+    },
+    "decision_reasons": {
+      "no_decisive_usable_evidence": 106,
+      "decisive_contradiction": 24,
+      "decisive_entailment": 19,
+      "conflicting_evidence": 1
+    },
+    "pair_failures": {}
+  },
+  "fever": {
+    "error_groups": {
+      "CONTRADICTED->INSUFFICIENT_EVIDENCE": 39,
+      "SUPPORTED->INSUFFICIENT_EVIDENCE": 44,
+      "SUPPORTED->CONTRADICTED": 1,
+      "CONTRADICTED->SUPPORTED": 1
+    },
+    "decision_reasons": {
+      "decisive_contradiction": 61,
+      "no_decisive_usable_evidence": 183,
+      "decisive_entailment": 56
+    },
+    "pair_failures": {}
+  }
+}

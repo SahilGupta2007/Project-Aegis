@@ -1,8 +1,10 @@
 import asyncio
 import json
+import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from random import uniform
 from typing import Any, Protocol
 from urllib.parse import quote
 
@@ -91,10 +93,12 @@ class ProviderError(Exception):
         *,
         retry_after_seconds: float | None = None,
         rate_limit_metadata: dict[str, str] | None = None,
+        upstream_code: int | None = None,
     ) -> None:
         self.provider, self.code, self.status = provider, code, status
         self.retry_after_seconds = retry_after_seconds
         self.rate_limit_metadata = rate_limit_metadata or {}
+        self.upstream_code = upstream_code
         super().__init__(f"{provider}: {code}")
 
 
@@ -131,6 +135,20 @@ class ModelProvider(Protocol):
     async def verify(self, premise: str, hypothesis: str) -> NLI | BinaryEntailment: ...
 
 
+TRANSPORT_DETAILS = {
+    httpx.ConnectError: "connection could not be established",
+    httpx.RemoteProtocolError: "peer closed the connection or sent an invalid response",
+    httpx.ReadTimeout: "response read timed out",
+    httpx.ConnectTimeout: "connection attempt timed out",
+    httpx.ReadError: "response read failed",
+    httpx.PoolTimeout: "connection pool acquisition timed out",
+}
+
+
+def upstream_timeout(seconds: float) -> httpx.Timeout:
+    return httpx.Timeout(connect=min(seconds, 5), read=seconds, write=min(seconds, 5), pool=min(seconds, 5))
+
+
 class Transport:
     """Shared connection pool and process-wide outbound concurrency budget."""
 
@@ -145,6 +163,52 @@ class Transport:
         self.rate_limit_events: list[dict[str, Any]] = []
 
     async def json(self, provider: str, method: str, url: str, **kwargs: Any) -> Any:
+        # Retry only read-only Wikipedia calls and Cloudflare embedding inference.
+        if (provider, method) not in {("wikipedia", "GET"), ("cloudflare_embeddings", "POST")}:
+            return await self._json_once(provider, method, url, **kwargs)
+        timeout = kwargs.get("timeout", self.settings.request_timeout_seconds)
+        if isinstance(timeout, (int, float)):
+            kwargs["timeout"] = upstream_timeout(timeout)
+        for attempt in range(1, 4):
+            try:
+                return await self._json_once(provider, method, url, **kwargs)
+            except ProviderError as exc:
+                cause = exc.__cause__
+                detail = next(
+                    (message for kind, message in TRANSPORT_DETAILS.items() if isinstance(cause, kind)),
+                    None,
+                )
+                transient = detail is not None or exc.code in {
+                    "rate_limited",
+                    "http_502",
+                    "http_503",
+                    "http_504",
+                }
+                permanent_cf = provider == "cloudflare_embeddings" and exc.upstream_code in {
+                    3036,
+                    5007,
+                    3042,
+                    5035,
+                }
+                backoff = (0.25 if attempt == 1 else 0.75) + uniform(0, 0.10)
+                delay = max(backoff, exc.retry_after_seconds or 0)
+                # A long Retry-After means stop, not retry sooner than the provider permits.
+                retry = transient and not permanent_cf and attempt < 3 and delay <= 3
+                logging.getLogger("aegis").warning(
+                    "upstream provider=%s attempt=%d code=%s exception=%s detail=%s retry=%s",
+                    provider,
+                    attempt,
+                    exc.code,
+                    type(cause).__name__ if cause else type(exc).__name__,
+                    detail or "upstream request failed",
+                    retry,
+                )
+                if not retry:
+                    raise
+                await asyncio.sleep(delay)
+        raise AssertionError("Unreachable retry state")
+
+    async def _json_once(self, provider: str, method: str, url: str, **kwargs: Any) -> Any:
         try:
             async with self.semaphore:
                 async with self.client.stream(method, url, **kwargs) as response:
@@ -155,6 +219,23 @@ class Transport:
                         captured_event = {"status_code": response.status_code, "headers": rate_metadata}
                         self.rate_limit_events.append(captured_event)
                     if response.status_code >= 400:
+                        upstream_code = None
+                        if provider == "cloudflare_embeddings":
+                            error_body = bytearray()
+                            async for chunk in response.aiter_bytes():
+                                error_body.extend(chunk)
+                                if len(error_body) > 4096:
+                                    break
+                            if len(error_body) <= 4096:
+                                try:
+                                    errors = json.loads(error_body).get("errors", [])
+                                    code = (
+                                        errors[0].get("code") if isinstance(errors, list) and errors else None
+                                    )
+                                    if type(code) is int:
+                                        upstream_code = code
+                                except (ValueError, AttributeError, TypeError):
+                                    pass
                         code = (
                             "rate_limited" if response.status_code == 429 else f"http_{response.status_code}"
                         )
@@ -164,6 +245,7 @@ class Transport:
                             429 if response.status_code == 429 else 502,
                             retry_after_seconds=retry_after_seconds(response.headers.get("Retry-After")),
                             rate_limit_metadata=rate_metadata,
+                            upstream_code=upstream_code,
                         )
                     if response.is_redirect:
                         raise ProviderError(provider, "redirect_rejected")
@@ -173,6 +255,17 @@ class Transport:
                         if len(content) > 2_000_000:
                             raise ProviderError(provider, "response_too_large")
                     result = json.loads(content)
+                    if provider == "wikipedia" and isinstance(result, dict):
+                        error = result.get("error")
+                        if isinstance(error, dict) and error.get("code") in ("maxlag", "ratelimited"):
+                            retry_after = retry_after_seconds(response.headers.get("Retry-After"))
+                            raise ProviderError(
+                                provider,
+                                "rate_limited",
+                                429,
+                                retry_after_seconds=retry_after if retry_after is not None else 5,
+                                rate_limit_metadata=rate_metadata,
+                            )
                     if captured_event is not None and isinstance(result, dict):
                         usage = result.get("usage")
                         if isinstance(usage, dict):
@@ -546,19 +639,80 @@ class RemoteModels:
         )
 
     async def embed(self, texts: list[str]) -> np.ndarray:
-        if not 1 <= len(texts) <= 100 or any(len(t) > 1200 for t in texts):
-            raise ProviderError("huggingface_embeddings", "input_bounds")
-        raw = await self.hf("embedding", {"inputs": texts, "truncate": True})
+        provider = (
+            "cloudflare_embeddings"
+            if self.settings.aegis_embedding_provider == "cloudflare"
+            else "huggingface_embeddings"
+        )
+        if (
+            not 1 <= len(texts) <= 100
+            or any(not t or len(t) > 1200 for t in texts)
+            or (provider == "cloudflare_embeddings" and any(len(t.split()) > 512 for t in texts))
+        ):
+            raise ProviderError(provider, "input_bounds")
+        if provider == "cloudflare_embeddings":
+            raw = await self.cloudflare_embeddings(texts)
+            result = raw.get("result") if isinstance(raw, dict) and raw.get("success") is True else None
+            if not isinstance(result, dict) or raw.get("errors") not in (None, []):
+                raise ProviderError(provider, "invalid_response")
+            if result.get("pooling") not in (None, self.settings.cloudflare_embedding_pooling):
+                raise ProviderError(provider, "invalid_response")
+            vectors = result.get("data")
+            if not isinstance(vectors, list) or len(vectors) != len(texts):
+                raise ProviderError(provider, "invalid_vectors")
+            if result.get("shape") not in (None, [len(texts), 384]):
+                raise ProviderError(provider, "invalid_vectors")
+            if any(
+                not isinstance(vector, list)
+                or len(vector) != 384
+                or any(type(value) not in (int, float) for value in vector)
+                for vector in vectors
+            ):
+                raise ProviderError(provider, "invalid_vectors")
+            raw = vectors
+        else:
+            raw = await self.hf("embedding", {"inputs": texts, "truncate": True})
         try:
             values = np.asarray(raw, dtype=np.float32)
-            if values.shape != (len(texts), self.settings.hf_embedding_dimension):
+            dimension = 384 if provider == "cloudflare_embeddings" else self.settings.hf_embedding_dimension
+            if values.shape != (len(texts), dimension):
                 raise ValueError("Expected pooled sentence vectors")
             norms = np.linalg.norm(values, axis=1, keepdims=True)
-            if not np.isfinite(values).all() or np.any(norms == 0):
+            if not np.isfinite(values).all() or not np.isfinite(norms).all() or np.any(norms == 0):
                 raise ValueError("Invalid vectors")
             return values / norms
         except (ValueError, TypeError) as exc:
-            raise ProviderError("huggingface_embeddings", "invalid_vectors") from exc
+            raise ProviderError(provider, "invalid_vectors") from exc
+
+    async def cloudflare_embeddings(self, texts: list[str]) -> Any:
+        settings = self.settings
+        if not settings.cloudflare_account_id or not settings.cloudflare_api_token.get_secret_value():
+            raise ProviderError("cloudflare_embeddings", "not_configured", 503)
+        url = (
+            "https://api.cloudflare.com/client/v4/accounts/"
+            f"{settings.cloudflare_account_id}/ai/run/{settings.cloudflare_embedding_model}"
+        )
+        provider = "cloudflare_embeddings"
+        try:
+            return await self.http.json(
+                provider,
+                "POST",
+                url,
+                headers={"Authorization": f"Bearer {settings.cloudflare_api_token.get_secret_value()}"},
+                json={"text": texts, "pooling": settings.cloudflare_embedding_pooling},
+            )
+        except ProviderError as exc:
+            if exc.upstream_code == 3036:
+                raise ProviderError(provider, "quota_exhausted", 503) from exc
+            if exc.upstream_code in {5007, 3042, 5035} or exc.code == "http_404":
+                raise ProviderError(provider, "invalid_configuration", 503) from exc
+            if exc.code == "http_401":
+                raise ProviderError(provider, "authentication_failed", 503) from exc
+            if exc.code == "http_403":
+                raise ProviderError(provider, "access_denied", 503) from exc
+            if exc.upstream_code == 3040:
+                raise ProviderError(provider, "capacity_unavailable", 503) from exc
+            raise
 
     async def nli(self, premise: str, hypothesis: str) -> NLI:
         # Use real pair classification. Zero-shot candidate-label scores are NOT three-way NLI.

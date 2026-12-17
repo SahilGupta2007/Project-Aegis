@@ -1,0 +1,18 @@
+{
+  "backend_pytest": {"exit_code": 0, "passed": 344, "warnings": 1, "warning": "Starlette/anyio BlockingPortal deprecation"},
+  "backend_ruff_check": {"exit_code": 0},
+  "backend_ruff_format_check": {"exit_code": 0, "files": 80},
+  "backend_pip_check": {"exit_code": 0},
+  "frontend_lint": {"exit_code": 0},
+  "frontend_test": {"exit_code": 0, "passed": 19, "files": 4},
+  "frontend_build": {"exit_code": 0},
+  "frozen_fixed_claim_records": 72,
+  "frozen_cases": 36,
+  "live_generated_question_cases": 5,
+  "resume_check": {"new_provider_requests": 0, "new_events": 0},
+  "browser_visual_inspection": false,
+  "production_authority_changed": false,
+  "models_or_thresholds_changed": false,
+  "pushed": false,
+  "deployed": false
+}

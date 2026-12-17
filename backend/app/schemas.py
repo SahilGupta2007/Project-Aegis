@@ -87,6 +87,8 @@ class Evidence(StrictModel):
     verification_mode: VerificationMode | None = None
     deterministic_conflict: bool = False
     verifier_error: str | None = None
+    passage_classification: Literal["supporting", "conflicting", "ambiguous"] | None = None
+    temporal_mismatch: Literal["past_tenure", "different_incumbent", "ambiguous_past_tenure"] | None = None
     mismatches: Mismatches = Field(default_factory=Mismatches)
 
 
@@ -170,8 +172,15 @@ class Telemetry(StrictModel):
     verifier_model: str = "facebook/bart-large-mnli"
     verifier_degraded: bool = False
     verifier_status: Literal["not_used", "healthy", "degraded"] = "not_used"
+    embedding_provider: Literal["huggingface", "cloudflare"] = "huggingface"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_pooling: str | None = None
+    embedding_dimension: int = 384
+    embedding_status: Literal["not_used", "healthy", "degraded"] = "not_used"
     retrieval_provider: str = "wikipedia"
     retrieval_status: str = "not_used"
+    retrieval_ranking: Literal["not_used", "embedding", "lexical_fallback"] = "not_used"
+    ranking_latency_ms: float = 0
     total_latency_ms: float = 0
     generation_latency_ms: float = 0
     coverage_latency_ms: float = 0
@@ -194,6 +203,7 @@ class Telemetry(StrictModel):
             "groq": "not_used",
             "wikipedia": "not_used",
             "huggingface_embeddings": "not_used",
+            "cloudflare_embeddings": "not_used",
             "huggingface_nli": "not_used",
         }
     )
@@ -234,11 +244,20 @@ class HealthResponse(StrictModel):
     version: str
     provider_status_kind: Literal["configuration_only_not_live_probe"]
     verification_mode: VerificationMode
+    verifier_provider: str
     verifier_model: str
+    embedding_provider: Literal["huggingface", "cloudflare"]
+    embedding_model: str
+    embedding_pooling: str | None
+    embedding_dimension: int
     verdict_authority: Literal["rules"]
     shadow_mode: Literal["off", "shadow"]
     shadow_model_status: Literal["disabled", "ready", "degraded"]
     shadow_error_code: str | None
+    experimental_local_nli_enabled: bool = False
+    experimental_structured_enabled: bool = False
+    structured_verification_enabled: bool = False
+    embedding_fallback: Literal["lexical", "none"]
     providers: dict[str, Literal["configured", "not_configured"]]
     provider_observations: dict[str, ProviderObservation]
     limits: dict[str, int]

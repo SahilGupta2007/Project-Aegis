@@ -1,0 +1,30 @@
+{
+  "target": 30,
+  "attempted_cases": 30,
+  "structured_attempted": 1,
+  "completed": 0,
+  "complete": false,
+  "provider_error_ids": [
+    "s01"
+  ],
+  "metrics": null,
+  "structured_completed": 0,
+  "nli_completed": 30,
+  "nli_full_sample_metrics": {
+    "denominator": 30,
+    "resolved": 10,
+    "supported_predictions": 8,
+    "supported_correct": 8,
+    "supported_precision": 1.0,
+    "contradicted_predictions": 2,
+    "contradicted_correct": 2,
+    "contradicted_precision": 1.0,
+    "false_supports": 0,
+    "false_contradictions": 0,
+    "abstentions": 20,
+    "abstention_rate": 0.6666666666666666,
+    "supported_recall": 0.5333333333333333,
+    "contradicted_recall": 0.2222222222222222
+  },
+  "note": "No partial structured-vs-NLI comparison. Complete NLI metrics are separate; unattempted structured cases are not abstentions."
+}

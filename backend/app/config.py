@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -16,6 +17,12 @@ class Settings(BaseSettings):
     hf_embedding_url: str = ""
     hf_nli_url: str = ""
     hf_nli_label_map: dict[str, str] = Field(default_factory=dict)
+    aegis_primary_verifier: Literal["local_onnx", "huggingface_legacy"] = "local_onnx"
+    aegis_embedding_provider: Literal["huggingface", "cloudflare"] = "huggingface"
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: SecretStr = SecretStr("")
+    cloudflare_embedding_model: Literal["@cf/baai/bge-small-en-v1.5"] = "@cf/baai/bge-small-en-v1.5"
+    cloudflare_embedding_pooling: Literal["mean", "cls"] = "mean"
     backend_env: str = "development"
     log_level: str = "INFO"
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
@@ -35,6 +42,15 @@ class Settings(BaseSettings):
     risk_model_path: str = ""
     aegis_learned_verifier_mode: Literal["off", "shadow"] = "off"
     aegis_learned_model_path: str = "benchmark_results/scifact_final_verifier/model_a_frozen.joblib"
+    # This opens the historical development diagnostic, independently of the primary verifier.
+    aegis_local_nli_enabled: bool = False
+    aegis_structured_verification_enabled: bool = False
+    aegis_experimental_retrieval_strategy: Literal["baseline", "candidate_v1"] = "baseline"
+    aegis_local_nli_model_path: str = ""
+    aegis_local_nli_max_length: int = Field(256, ge=16, le=512)
+    aegis_local_nli_max_concurrency: int = Field(1, ge=1, le=1)
+    aegis_local_nli_cpu_threads: int = Field(2, ge=1, le=4)
+    aegis_local_nli_timeout_seconds: float = Field(20, gt=0, le=60)
 
     @field_validator("wikimedia_user_agent")
     @classmethod
@@ -42,6 +58,13 @@ class Settings(BaseSettings):
         if not value.strip() or any(ord(c) < 32 or ord(c) > 126 for c in value):
             raise ValueError("Wikimedia User-Agent must contain printable ASCII text")
         return value.strip()
+
+    @field_validator("cloudflare_account_id")
+    @classmethod
+    def valid_cloudflare_account_id(cls, value: str) -> str:
+        if value and not re.fullmatch(r"[0-9a-fA-F]{32}", value):
+            raise ValueError("Cloudflare account ID must be 32 hexadecimal characters")
+        return value
 
     @field_validator("hf_embedding_url", "hf_nli_url")
     @classmethod

@@ -1,135 +1,205 @@
-# Project Aegis — Evidence-Grounded LLM Reliability & Observability
+﻿# Project Aegis v0.2 — Research Preview
 
-Project Aegis is an AI-safety inspection console that decomposes generated answers into factual claims and checks them against retrieved evidence. Its FastAPI pipeline combines remote relevance/support signals with conservative, explicit rules; a tiny frozen logistic classifier runs only as an observational shadow. A React dashboard exposes claims, evidence, provider degradation, latency, and rule/shadow disagreements. Benchmark-driven engineering informs the architecture without claiming universal truth or calibrated hallucination probabilities.
+**Evidence-grounded LLM reliability and observability. Experimental findings are not production reliability guarantees.**
 
-## Problem and safety principles
+Aegis turns an answer into inspectable claims, evidence, verification signals and explicit uncertainty. Its React dashboard separates the authoritative rule decision from optional learned, local-NLI and structured-data research findings.
 
-Self-consistency is not factuality: a model can repeat the same unsupported answer. Aegis makes evidence and uncertainty inspectable rather than equating confident generation with correctness.
+> **Start with the offline demonstration:** `cd frontend`, `npm ci`, `npm run dev`, then open **http://127.0.0.1:5173/?demo=structured**. It needs no backend, credentials, model download or healthy Wikidata API. Every displayed result is explicitly a saved historical, developer-assisted record—not a fresh check or independent accuracy measurement.
 
-- No evidence is not contradiction. Low binary entailment is not contradiction.
-- Rules alone determine PASS / BLOCK / REVIEW. Shadow output cannot block.
-- Ambiguous or questionable extraction requires REVIEW, even if a decomposer-introduced claim might otherwise look contradicted.
-- Scores are uncalibrated diagnostics, not truth or hallucination probabilities.
-- Evidence can be incomplete or wrong. PASS describes the available evidence, not universal certification.
+![Saved research demonstration in the v0.2 dashboard](docs/figures/research_preview_desktop.png)
 
-## Frozen architecture
+## 1. Motivation
+
+A confident answer can still be unsupported. Aegis exposes what was asserted, which evidence was selected, which method produced a finding, and why it supported, contradicted or abstained. Missing evidence is not contradiction; semantic similarity is not truth. Scores are uncalibrated diagnostics.
+
+This is a research prototype with documented failure cases. It is **not a production-ready fact-checking system**.
+
+## 2. Architecture and authority
 
 ```mermaid
 flowchart TD
-    U[User] --> UI[React dashboard] --> API[FastAPI]
-    API --> G[Groq generation]
-    G --> X[Hybrid claim extraction]
-    X --> R[Wikipedia evidence retrieval]
-    R --> BGE[Remote BGE relevance]
-    BGE --> BART[Remote binary BART support signal]
-    BART --> D[Deterministic mismatch signals]
-    D --> RULE[Authoritative rule verifier]
-    RULE --> V[Production PASS / BLOCK / REVIEW]
-    D -. reuse identical evidence signals .-> A[Frozen Model A: shadow only]
-    A --> T[Shadow comparison telemetry]
+    UI[React evidence console] --> G[Groq generation]
+    G --> X[Frozen hybrid atomic claim extraction]
+    X --> W[Wikipedia evidence retrieval]
+    W --> E[Embedding ranking or local lexical fallback]
+    E --> N[Local CPU ONNX three-way NLI]
+    N --> R[Authoritative deterministic rules]
+    E -. explicit legacy setting .-> B[Hosted HF verifier]
+    B --> R[Authoritative deterministic rules]
+    R --> V[Production PASS / BLOCK / REVIEW]
+    B -. compatible existing signals only .-> A[Frozen Model A: shadow telemetry]
+    UI -. optional companion request .-> D[Wikidata exact entity/property/value checks]
+    D --> EX[Separate companion findings]
+    F[Saved historical structured fixtures] --> DEMO[Offline research demonstration]
     V --> UI
-    T --> UI
+    A --> UI
+    EX --> UI
+    DEMO --> UI
 ```
 
-STANDARD extraction uses high-coverage Baseline-style decomposition for self-contained answers. CONTEXTUAL extraction is an exceptional path for short/elliptical answers such as `1889`: with `When did the Eiffel Tower open?`, it can reconstruct `The Eiffel Tower opened in 1889.` Only explicit prompt + answer content may be used; background knowledge is forbidden. Ambiguous yes/no questions cannot be reconstructed safely and require review. The hybrid is frozen; V1 and full V2 were not retained as general extraction policies.
+**Deterministic rules control PASS/BLOCK/REVIEW.** The default rules use local ONNX evidence scores. Learned shadow, Wikidata companion findings, and saved demonstrations are separate. Extraction uncertainty still yields REVIEW.
 
-Evidence is retrieved through the fixed Wikipedia Action API, not arbitrary URLs. `BAAI/bge-small-en-v1.5` provides remote embedding relevance. `facebook/bart-large-mnli` provides binary evidence support via the shared HF zero-shot adapter: neutral is excluded by that provider mode, so low support alone cannot prove contradiction. Deterministic conflicts and the existing rules determine claim states: SUPPORTED, CONTRADICTED, or INSUFFICIENT_EVIDENCE.
+## 3. Key capabilities
 
-## Why Model A stays shadow-only
+- **Hybrid extraction:** STANDARD decomposition for self-contained answers; narrow CONTEXTUAL reconstruction of short answers using only explicit prompt + answer content. Ambiguity abstains.
+- **Evidence inspection:** claim text, exact passages, source links, provider failures, scores and latency.
+- **Shadow comparison:** frozen Model A reuses compatible production features without additional remote calls. Disagreement is not accuracy.
+- **Primary local verification:** Groq + Wikipedia + quantized CPU ONNX NLI. If embedding ranking fails, Aegis ranks the retrieved passages by lexical overlap and records the provider failure and fallback.
+- **Structured verification:** P50 authorship, P36 capital and P1619 official opening. Exact QIDs, ranks, qualifiers, date precision and reference records are visible. Missing values never imply falsehood.
+- **Offline presentation:** thirteen saved assisted structured examples, distinct from live inspection. No automatic fixture fallback when live providers fail.
+- **Explainable diagnostics:** explicit backend reasons map to readable categories; unknown reasons display **Reason unavailable**. Explanations are not inferred from high scores.
 
-The SciFact-trained multiclass logistic regression is frozen at contradiction threshold **0.70**, with `score_is_calibrated=false`. It reuses already computed evidence features and adds no remote calls. Optional shadow loading validates the internal artifact hash, schema/order, classes, training hash, threshold, and scikit-learn version. Missing/corrupt/incompatible artifacts degrade diagnostics; rules continue unchanged.
+The existing dark dashboard, claim inspector, latency chart, provider diagnostics, threshold slider and local history are retained.
 
-| Frozen evaluation | Macro F1 | Contradiction precision | Contradiction recall | False contradiction |
-| --- | ---: | ---: | ---: | ---: |
-| SciFact selected training-fold operating point, 809 records | 65.67% | 69.79% | 38.73% | 4.56% |
-| FEVER A, 200 claims with gold evidence | 59.67% | 90.00% | 18.00% | 2.00% |
+## 4. Dataset usage and provenance
 
-FEVER A accuracy was 53%, support recall 88%, and abstention 41.5%. The model is **domain-sensitive; keep shadow-only**. Weak contradiction transfer, possible dataset shortcuts, and uncalibrated scores preclude decision authority. SciFact rules had 0% contradiction recall in the inspected development comparison; that is a different sample/protocol, not a directly controlled improvement estimate.
+| Resource | Role in Aegis | Frozen local slice / boundary |
+| --- | --- | --- |
+| [SciFact](https://github.com/allenai/scifact) | Numerical feature training and development of Model A; local NLI policy development | 809 training records; 150 previously inspected dev cases are not an unbiased final test |
+| [FEVER](https://fever.ai/) | Cross-domain verification evaluation, never Model A training | Locked 300 dev cases: 100 supports, 100 refutes, 100 NEI. Primary gold-evidence transfer uses 200 S/R cases |
+| [FEVERFact](https://github.com/aic-factcheck/claim_extraction) | Atomic extraction benchmarking and analysis | Same 200 deterministic test cases; separate 40-case assistant qualitative review, not independent human annotation |
+| Wikipedia | Live textual evidence | Retrieval outcomes differ from gold benchmark evidence |
+| Wikidata | Structured statements | Exact entity/property/value membership, not independent proof of truth |
 
-The claim-extraction experiments also favored coverage over superficially improved lexical precision: V1/full V2 lost too many asserted facts. The 40-case **assistant qualitative audit**, not independent human validation, rated Baseline useful coverage 100%, versus V1 85% and V2 92.5%; complete coverage was 92.5%, 67.5%, and 52.5%. V2's narrow short-answer capability was retained. See [evaluation methodology and results](docs/EVALUATION.md); lexical matching is not semantic accuracy.
+FEVER NEI has no annotated gold supporting/refuting evidence. Its empty-evidence diagnostic is **not a retrieval benchmark**. The FEVER release and selected distributions are distinguished in the notebook. Raw data, caches and most prediction traces remain ignored; see [license notes](LICENSE_NOTES.md) and [evaluation protocols](docs/EVALUATION.md). The FEVERFact source repository did not state a dataset license in the frozen research metadata; raw source text is not redistributed here.
 
-## Repository map
+## 5. Executed EDA notebook
 
-| Location | Purpose |
+Open [Project_Aegis_EDA.ipynb](notebooks/Project_Aegis_EDA.ipynb): **36 cells, 16 executed code cells, 13 embedded figures**, using real saved project data. It examines class distributions, missingness, duplicate records, claim/evidence lengths, outliers, evidence-set structure, Model A features/correlations and extraction complexity.
+
+The notebook validates frozen IDs, label mappings, feature order and the completed SciFact feature-matrix hash. It performs no training or remote inference. Correlations do not establish causality; numerical similarity is not a factuality probability.
+
+[EDA setup and reproducibility requirements](notebooks/README.md) keep pandas/Matplotlib/Jupyter separate from backend runtime dependencies. The executed notebook is viewable on GitHub. Full re-execution requires the documented ignored datasets and frozen raw signals; missing files produce concrete errors, not synthetic substitutes.
+
+## 6. Trained versus upstream models
+
+| Component | What Aegis did |
 | --- | --- |
-| `backend/app/` | Serving pipeline, frozen extraction/rules, remote adapters, observational shadow |
-| `frontend/src/` | Dashboard, optional diagnostics, bounded local browser history |
-| `backend/tests/` | Offline unit and production-pipeline integration tests |
-| `backend/benchmarks/`, `backend/scripts/` | Reproducible research adapters/runners; not request handlers |
-| `backend/benchmark_results/` | Selected aggregate reports, metrics, metadata, and trusted frozen Model A; raw predictions, audit rows, and downloaded data stay local |
-| `docs/` | Evaluation, configuration/security, deployment, measured release validation |
-| `LIVE_INTEGRATION.md`, `VERIFICATION.md` | Historical records, superseded by current docs |
+| Model A, multiclass Logistic Regression | Trained on 809 SciFact numerical feature records; frozen contradiction abstention threshold **0.70**, explicitly uncalibrated; shadow-only |
+| DeBERTa `cross-encoder/nli-deberta-v3-xsmall` | Pretrained upstream; used without local fine-tuning. Pinned revision and quantized ONNX download hashes are documented |
+| Groq generation/extraction, BGE embeddings, BART support | Remote pretrained services; not trained by Aegis |
 
-No active TDA or semantic-entropy implementation remains. `app/research.py` and its coefficient-training scripts are legacy optional binary risk-ranking research, not frozen Model A; leave `RISK_MODEL_PATH` empty. Historical scripts/results are retained rather than deleted. [License notes](LICENSE_NOTES.md) explain that a project distribution license has not yet been selected.
+Local NLI policy thresholds remain **entailment 0.60 / contradiction 0.98 / lexical relevance 0.30**. They are distinct from BART semantics and Model A's threshold. Model A's HF-trained feature distribution is not assumed compatible with Cloudflare embeddings; shadow inference skips incompatible features.
 
-## Local setup and running
+## 7. Verification methods and limits
 
-Use **Python 3.13.13** for the pinned environment and **Node 24**. Commands below are PowerShell, from the repository root. Never overwrite an existing `.env`.
+**Primary rules:** local NLI evaluates an evidence premise and claim hypothesis. The frozen policy uses entailment 0.60, contradiction 0.98, and lexical relevance 0.30, with abstention on incomplete inference, conflicting signals, or qualified sources. The request slider can raise the blocking gate above 0.98. The default path does not require hosted verifier credits.
 
-Backend terminal:
+**Research boundaries:** local NLI scores are uncalibrated. The model can yield high-confidence false entailments, including temporal association and national/state-capital errors. Formal evaluation of the promoted end-to-end pipeline and its lexical fallback has not been rerun. Earlier HF BART results apply to the legacy pipeline, and the gold-evidence ONNX figures below apply to the frozen experiment. [Experiment](docs/LOCAL_NLI_EXPERIMENT.md) · [Historical live validation](docs/LOCAL_NLI_LIVE_VALIDATION.md).
+
+**Optional hosted legacy verifier:** set `AEGIS_PRIMARY_VERIFIER=huggingface_legacy` to use the previous HF adapter. Hosted BART requires inference credits and previously returned HTTP 402. Existing HF results and Model A comparisons describe that historical configuration.
+
+**Experimental Wikidata:** supports only narrow parser patterns. Automatic entity resolution can abstain; the picker allows explicitly selected QIDs. Different listed values are not a closed-world proof of contradiction. Exact positive statements can contradict explicit negation. References can be absent or import-only; attached references are not independently checked. [Method and setup](docs/STRUCTURED_VERIFICATION_V1.md).
+
+## 8. Reproducible demonstration
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open **http://127.0.0.1:5173/?demo=structured**, or choose **SAVED RESEARCH DEMONSTRATION**. No backend is required. Choose a record and inspect its claim, developer-selected entity/QID, property, value, qualifiers, statement link, reference status and explanation.
+
+| Demonstration | Saved structured finding |
+| --- | --- |
+| Pride and Prejudice / Jane Austen, P50 | Support from structured data; import-only references disclosed |
+| Same authorship explicitly negated | Contradicted by an applicable positive statement |
+| Canberra / Australia, P36 | Support from the exact country-capital statement |
+| Sydney / Australia versus New South Wales | Country claim insufficient; state relation supported |
+| Eiffel Tower official opening, P1619 | Year 1889 matches; two stored dates differ on the day, so no unique opening day is claimed |
+| Hamlet opening / missing P1619 | Insufficient structured evidence |
+
+The thirteen saved cases contain **5 support, 2 contradiction, 6 insufficient** findings. These are demonstration counts, **not independent verification accuracy**. Historical retrieval timestamps were not captured and are explicitly missing. No fixtures are silently substituted into live responses.
+
+The same saved policy can be replayed from `backend` with `.venv/Scripts/python -m scripts.report_structured_verification --demo`; no external request is needed.
+
+## 9. Actual evaluation findings
+
+| Frozen protocol | Observed result | Important limit |
+| --- | --- | --- |
+| Model A, SciFact selected training-fold operating point, 809 records | Macro F1 65.67%; contradiction precision 69.79%, recall 38.73%; false contradiction 4.56% | Training-fold protocol, not cross-domain production reliability |
+| Model A, FEVER gold-evidence S/R, 200 claims | Accuracy 53%; contradiction recall 18%; support recall 88%; abstention 41.5% | Domain-sensitive; keep shadow-only |
+| Local ONNX policy, FEVER gold-evidence S/R, 200 claims | Contradiction precision 98.36%, recall 60%; support recall 55%; false contradiction 1% | Gold evidence; noisy live retrieval can fail differently |
+| Structured automatic validation, fixed 30 cases | **0/30 completed because Wikimedia returned sustained maxlag** | Reliability/precision/accuracy unmeasured; do not retry during this preview sprint |
+| User-assisted structured validation, same 30 | **Unmeasured**; no recorded user-selected QIDs | Older developer-assisted demonstrations were not substituted |
+| Existing local-NLI comparison, same 30 claims | 8 support, 2 contradiction, 20 abstentions; 10 decisive outputs matched developer-authored expectations | Small descriptive set, not independent human validation or a completed structured comparison |
+
+Protocols and label averaging differ; these rows are context, not a controlled ranking. FEVERFact lexical F1 is not semantic accuracy. V1/full V2 lost too much extraction coverage; the final hybrid retains Baseline-style standard extraction plus narrow V2 contextualization. The 40-case qualitative review was assistant-produced.
+
+[Structured validation report](backend/benchmark_results/structured_verification/evaluation_final/validation_report.md) · [FEVER report](backend/benchmark_results/fever_cross_domain/cross_domain_report.md) · [SciFact report](backend/benchmark_results/scifact_final_verifier/final_report.md).
+
+## 10. Known limitations
+
+- Local NLI can produce false support even at high scores; current expected-failure tests remain visible.
+- Structured verification covers only three relation types and often requires entity disambiguation. Its frozen automatic evaluation remains blocked at 0/30.
+- The legacy HF BART option requires its own hosted inference access. Embeddings are relevance signals.
+- Groq and Cloudflare have free-tier quotas; this is not unlimited free operation.
+- Uncalibrated scores, incomplete evidence, conservative abstention and possible dataset-shortcut features limit generalization claims.
+- The [independent evidence worksheet](research/evidence_quality_review.csv) is blank and ready for future review; independent evaluation has **not** occurred.
+- Browser history contains complete inspections locally, unencrypted; clear it on shared devices. No new collection of private prompts is introduced.
+- A locally measured sub-1-GiB process is not proof that a 512-MiB hosting plan or concurrent production load is suitable.
+
+## 11. Local setup and checks
+
+### Offline presentation only
+
+Use the frontend commands in section 8. A production build can also present the static demonstration: `npm run build`, then `npm run preview`; open the displayed URL with `?demo=structured`. Static demonstration availability does not enable any experimental backend endpoint.
+
+### Optional live local workspace
+
+Use the project-local environment (the tested baseline uses Python 3.13.13 and Node 24). Never overwrite an existing `.env` or put secrets into frontend `VITE_` values.
 
 ```powershell
 cd backend
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-runtime-lock.txt
+.venv/Scripts/python -m pip install -r requirements-local-nli.txt
+.venv/Scripts/python -m scripts.download_local_nli
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-# Edit backend/.env: GROQ_API_KEY, HF_TOKEN, and a real WIKIMEDIA_USER_AGENT contact.
-.venv/Scripts/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# Configure legitimate provider credentials/contact locally; never commit .env.
+.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Frontend terminal, from repository root:
+Frontend, from another terminal at repository root:
 
 ```powershell
 cd frontend
 npm ci
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-# VITE_API_BASE_URL=http://localhost:8000
+# VITE_API_BASE_URL=http://127.0.0.1:8000
 npm run dev
 ```
 
-Open http://localhost:5173; API docs are http://localhost:8000/docs. On Linux/macOS replace `.venv/Scripts/python` with `.venv/bin/python` and use `cp` to copy missing env files. Stop both processes with Ctrl+C.
+Select **LIVE INSPECTION**. The main console calls `/api/guardrail/inspect` with `AEGIS_PRIMARY_VERIFIER=local_onnx` as the backend default. The optional download command provisions the pinned local model. If the model or runtime is unavailable, factual verification may yield REVIEW. Use `AEGIS_EMBEDDING_PROVIDER=cloudflare` and the documented Cloudflare settings to enable that ranker.
 
-Keys are needed for live inference, not boot or offline tests. Missing Groq configuration returns a controlled 503. Wikimedia 403 in this development environment currently prevents independently retrieved live verification; such requests return REVIEW, not fabricated results. No paid endpoint, local neural weights, GPU, PyTorch, Transformers, or extra LLM judge is required.
+Enable the Wikidata companion with `AEGIS_STRUCTURED_VERIFICATION_ENABLED=true`. It serves `/api/guardrail/inspect-structured` on demand, respects Wikimedia maxlag and rate limits, and supports supplied claims without a Groq call. The historical diagnostic routes still require development configuration and loopback. The primary path does not require `AEGIS_LOCAL_NLI_ENABLED`. [Deployment and provisioning notes](docs/DEPLOYMENT.md)
 
-### Optional shadow mode
-
-Default/deployment mode is `off`. To enable the frozen observational model, install `requirements-shadow.txt` and explicitly set `AEGIS_LEARNED_VERIFIER_MODE=shadow`. The checked-in trusted `model_a_frozen.joblib` is at the default repository-relative `AEGIS_LEARNED_MODEL_PATH` in `.env.example`; its integrity and schema are validated before use. Do not train/recreate it during setup or load arbitrary user models. The additional library RSS matters more than the 3,469-byte artifact.
-
-### Configuration and API
-
-`backend/.env.example` is authoritative; [configuration and security](docs/SECURITY.md) documents every setting. Backend secrets must never appear in frontend `VITE_` variables. `VITE_API_BASE_URL` is the frontend's only backend-location setting and is public/build-time.
-
-`POST /api/guardrail/inspect` accepts a prompt (1–6,000 chars), finite numeric threshold [0,1], and optional context (up to 12,000 chars). Unknown fields are rejected. Response includes `primary_response`, authoritative `verdict`, claims/evidence, reasons, and telemetry; per-claim shadow fields are optional. User context is not independent evidence. Body size is capped at 80 KB; upstream JSON at 2 MB.
-
-```json
-{"prompt":"Who discovered penicillin?","threshold":0.75,"context":null}
-```
-
-`GET /api/health` is a cheap liveness/configuration check, not an inference probe. Top-level `configured` means credentials exist, not that providers work. `provider_observations` separately records timestamped, process-local healthy/degraded/unavailable results from actual requests; missing observations mean not yet observed. Old observations can be stale. OpenAPI is available at `/openapi.json` and `/docs`; there is no public secret/config dump route.
-
-## Testing
-
-Install the complete pinned offline-validation environment with `backend/requirements-lock.txt` (includes test/research dependencies). Runtime deployment uses only `requirements-runtime-lock.txt`; optional shadow uses `requirements-shadow.txt`.
+Backend validation (install existing `requirements-lock.txt` for the complete test environment):
 
 ```powershell
 cd backend
-.venv/Scripts/python -m pip install -r requirements-lock.txt
 .venv/Scripts/python -m pytest -q
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m ruff format --check .
 .venv/Scripts/python -m pip check
 ```
 
-From `frontend`: `npm run lint`, `npm test`, `npm run build`, and `npm audit --omit=dev`. Tests use mocked provider signals, not live inference. Production-pipeline tests explicitly prove shadow disagreements never change PASS/BLOCK/REVIEW. [Release validation](docs/RELEASE_VALIDATION.md) records actual commands, live degradation, browser checks, timings, and remaining blockers.
+Frontend: `npm run lint`, `npm test`, `npm run build`. Tests use mocks/saved records, not inference quota. See [v0.2 delivery validation](docs/RESEARCH_PREVIEW_V0_2.md) for actual outcomes, explanations, screenshots and limitations. [Security](docs/SECURITY.md), [deployment reference](docs/DEPLOYMENT.md) and [API configuration](backend/.env.example) remain available; this sprint performs no deployment.
 
-## Deployment
+## 12. Future research and repository map
 
-Primary path: **Render backend + Vercel frontend**, no Docker required. [Exact deployment steps](docs/DEPLOYMENT.md) cover locked installs, Python/Node versions, health path, explicit CORS, credentials, contact, and optional shadow provisioning. The default deploy is rules-only with shadow off. Configuration is validated locally; no hosted deployment was created in this pass.
+The next research activity can use the ready-to-review [evidence worksheet and instructions](research/README.md) for independent source-level annotation. It is not a recommendation to retune thresholds, add providers or retrain a model. Frozen results remain research evidence.
 
-Interactive latency depends on external providers; there is no guaranteed sub-second SLA. The historical integrated shadow probe measured ~1.37 ms local overhead, whereas FEVER supplied-evidence total latency was p50 2.78 s / p95 25.76 s. These are different workloads. Observed optional-shadow development RSS was ~124 MiB, below the <1 GB target; production concurrency memory has not been load-tested.
+| Location | Contents |
+| --- | --- |
+| `backend/app/` | Production pipeline and opt-in experimental services |
+| `backend/tests/` | Offline tests, including authority and endpoint isolation |
+| `frontend/src/` | Live workspace, saved demonstration, evidence explanations and local history |
+| `backend/benchmarks/`, `backend/scripts/` | Reproducible research tools; no implicit benchmark calls from UI |
+| `backend/benchmark_results/` | Frozen reports, metadata, curated public fixtures and Model A artifact |
+| `notebooks/` | Executed EDA and optional analysis dependencies |
+| `research/` | Blank evidence-review worksheet and annotation guidance |
+| `docs/` | Methods, validation, security and setup documentation |
 
-## Limitations and future work
-
-Wikimedia may reject environments. Provider quotas, cold starts, and timeouts dominate latency. Binary BART cannot distinguish contradiction from neutrality by itself; rule contradiction coverage is weak. Model A's FEVER contradiction recall is 18%; it is uncalibrated and domain-sensitive. Claim extraction/routing and coverage remain heuristic, and evidence can be misleading. History stores complete inspections locally, unencrypted, capped at 100 entries; clear it on shared devices.
-
-Future work, **not completed functionality**: a vetted alternative retrieval provider, true three-way remote NLI, separately designed cross-domain training/calibration on independent data, independent human extraction review, provider redundancy, and enterprise-document evidence. The next operational step is a controlled deployment/provider-access check, not another experiment or automatic model promotion.
+Project Aegis source code is available under the [MIT license](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for evidence, dataset, model, and dependency attribution.

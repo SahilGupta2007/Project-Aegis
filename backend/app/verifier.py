@@ -45,6 +45,10 @@ def verify_claim(
             and e.deterministic_conflict
         )
     ]
+    for item in evidence:
+        item.passage_classification = (
+            "supporting" if item in support else "conflicting" if item in contra else "ambiguous"
+        )
     flags = {key: any(getattr(e.mismatches, key) for e in usable) for key in Mismatches.model_fields}
     features = Features(
         **flags,
@@ -117,7 +121,10 @@ def response_verdict(
 ) -> tuple[Verdict, list[str]]:
     if coverage_warning:
         return "REVIEW", ["Claim extraction may be incomplete or insufficiently grounded"]
-    if any(c.status == "CONTRADICTED" and c.contradiction_strength >= threshold for c in claims):
+    if any(
+        c.status == "CONTRADICTED" and c.contradiction_strength > 0 and c.contradiction_strength >= threshold
+        for c in claims
+    ):
         return "BLOCK", [
             "At least one factual claim has decisive contradiction evidence above your threshold"
         ]

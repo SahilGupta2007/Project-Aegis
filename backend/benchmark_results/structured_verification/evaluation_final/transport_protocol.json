@@ -1,0 +1,13 @@
+{
+  "introduced_at": "2026-11-18T08:45:11.608483+00:00",
+  "scope": "benchmark transport only; frozen semantic implementation and cases unchanged",
+  "concurrency": 1,
+  "min_spacing_seconds": 1,
+  "maxlag": 5,
+  "max_retries_per_request": 3,
+  "max_backoff_seconds_per_case": 180,
+  "backoff": "max(Retry-After, 5 * 2**retry_index) + uniform(0,1) seconds",
+  "transport_sha256": "18b278890ab5be07417e277d82196ae84d30dff52aff93ca6763c55b8a36c772",
+  "finalized_transport_sha256": "641436187473b787f27e91a4743a7f63a5010e264328eb6640549f8d2c6e5b0a",
+  "post_live_changes": "Journal recovery also normalizes a complete final JSON record without a newline; API error keys are never cached, including empty error objects. No verifier semantic change."
+}

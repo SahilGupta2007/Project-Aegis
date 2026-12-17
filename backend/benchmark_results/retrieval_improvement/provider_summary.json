@@ -1,0 +1,24 @@
+{
+  "evaluation_and_smoke_requests": {
+    "wikipedia_cache_hits": 126,
+    "embedding_text_cache_hits": 405,
+    "cloudflare_embeddings_requests": 70,
+    "wikipedia_requests": 118,
+    "local_nli_pairs": 165,
+    "local_nli_cache_hits": 21,
+    "groq_requests": 10
+  },
+  "initial_diagnosis": {
+    "wikipedia_requests": 10
+  },
+  "session_count": 4,
+  "peak_rss_bytes": 463974400,
+  "wall_seconds": 116.34079870000278,
+  "model_load_ms_observations": [
+    1532.8711999973166,
+    2054.5193999932962
+  ],
+  "provider_failures": [],
+  "monetary_cost": null,
+  "billing_note": "No paid plan/fallback; exact monetary billing not measured."
+}

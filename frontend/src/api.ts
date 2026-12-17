@@ -1,4 +1,4 @@
-import type { Health, Inspection } from './types'
+import type { ExperimentalInspection, Health, Inspection, StructuredInspection } from './types'
 import { isInspection } from './history'
 
 const BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
@@ -34,6 +34,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 }
 
 export const getHealth = () => request<Health>('/api/health')
+export const inspectStructured = (input: { claims?: string[]; prompt?: string; use_nli_fallback: boolean; compare_nli?: boolean }) => request<StructuredInspection>(
+  '/api/guardrail/inspect-structured',
+  { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
+)
+export const inspectExperimentalLocalNLI = (prompt: string, retrieval_strategy: 'baseline' | 'candidate_v1' = 'baseline') => request<ExperimentalInspection>(
+  '/api/experimental/inspect-local-nli',
+  { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, retrieval_strategy }) },
+)
 export async function inspect(prompt: string, threshold: number): Promise<Inspection> {
   const result = await request<unknown>('/api/guardrail/inspect', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, threshold }),

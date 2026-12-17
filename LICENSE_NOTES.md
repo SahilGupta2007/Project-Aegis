@@ -1,6 +1,6 @@
 # License notes
 
-No project source-code distribution license has been selected by the owner. This document does not grant an MIT/Apache/other license or invent ownership terms. Choose an appropriate license before advertising unrestricted reuse.
+Project Aegis source code is distributed under the [MIT license](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and upstream terms.
 
 Dependencies retain their own licenses; consult installed package metadata/lockfiles and upstream notices before distributing. Hosted Groq and Hugging Face services remain subject to provider terms. Pretrained BGE/BART model licensing and hosted access are separate from this repository's source license.
 

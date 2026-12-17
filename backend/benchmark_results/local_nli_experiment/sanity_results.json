@@ -1,0 +1,244 @@
+{
+  "cases": [
+    {
+      "case": "exact",
+      "premise": "The Eiffel Tower opened in 1889.",
+      "hypothesis": "The Eiffel Tower opened in 1889.",
+      "expected_semantic_relation": "SUPPORTED",
+      "entailment_score": 0.9953072149924297,
+      "contradiction_score": 0.0007652045104886907,
+      "neutral_score": 0.003927580497081735,
+      "predicted_nli_class": "SUPPORTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 17,
+      "tokenization_ms": 1.1288999994576443,
+      "inference_ms": 13.75710000138497
+    },
+    {
+      "case": "paraphrase",
+      "premise": "Alexander Fleming discovered penicillin in 1928.",
+      "hypothesis": "Penicillin was discovered by Fleming in 1928.",
+      "expected_semantic_relation": "SUPPORTED",
+      "entailment_score": 0.9952175332343854,
+      "contradiction_score": 0.000793713461295382,
+      "neutral_score": 0.003988753304319238,
+      "predicted_nli_class": "SUPPORTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 19,
+      "tokenization_ms": 0.29069999800412916,
+      "inference_ms": 14.689399999042507
+    },
+    {
+      "case": "wrong_date",
+      "premise": "The Eiffel Tower opened in 1889.",
+      "hypothesis": "The Eiffel Tower opened in 1989.",
+      "expected_semantic_relation": "CONTRADICTED",
+      "entailment_score": 0.00034402940839942385,
+      "contradiction_score": 0.9986721814419219,
+      "neutral_score": 0.000983789149678704,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 17,
+      "tokenization_ms": 0.12069999866071157,
+      "inference_ms": 15.853299999434967
+    },
+    {
+      "case": "entity",
+      "premise": "Alexander Fleming discovered penicillin.",
+      "hypothesis": "Marie Curie discovered penicillin.",
+      "expected_semantic_relation": "CONTRADICTED",
+      "entailment_score": 0.0007491442893795776,
+      "contradiction_score": 0.9975330606174455,
+      "neutral_score": 0.0017177950931750404,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 13,
+      "tokenization_ms": 0.2409999979136046,
+      "inference_ms": 18.275800000992604
+    },
+    {
+      "case": "negation",
+      "premise": "The drug reduced symptoms.",
+      "hypothesis": "The drug did not reduce symptoms.",
+      "expected_semantic_relation": "CONTRADICTED",
+      "entailment_score": 0.00030419085069740816,
+      "contradiction_score": 0.9989918338524288,
+      "neutral_score": 0.0007039752968736428,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 15,
+      "tokenization_ms": 0.2812000020639971,
+      "inference_ms": 20.484900000155903
+    },
+    {
+      "case": "neutral",
+      "premise": "The Eiffel Tower opened in 1889.",
+      "hypothesis": "The Eiffel Tower is repainted every five years.",
+      "expected_semantic_relation": "INSUFFICIENT_EVIDENCE",
+      "entailment_score": 0.0005028683407722784,
+      "contradiction_score": 0.004591266393641029,
+      "neutral_score": 0.9949058652655867,
+      "predicted_nli_class": "INSUFFICIENT_EVIDENCE",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 19,
+      "tokenization_ms": 0.2520000016374979,
+      "inference_ms": 15.452500003448222
+    },
+    {
+      "case": "number",
+      "premise": "The trial included 100 participants.",
+      "hypothesis": "The trial included 200 participants.",
+      "expected_semantic_relation": "CONTRADICTED",
+      "entailment_score": 0.0008991678299714142,
+      "contradiction_score": 0.9959658632897277,
+      "neutral_score": 0.0031349688803009963,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 15,
+      "tokenization_ms": 0.25009999808389693,
+      "inference_ms": 17.1200000004319
+    },
+    {
+      "case": "direction",
+      "premise": "The experiment increased accuracy.",
+      "hypothesis": "The experiment decreased accuracy.",
+      "expected_semantic_relation": "CONTRADICTED",
+      "entailment_score": 0.00015276063334509972,
+      "contradiction_score": 0.9994679016321685,
+      "neutral_score": 0.00037933773448642415,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 13,
+      "tokenization_ms": 0.2572999983385671,
+      "inference_ms": 16.879700000572484
+    },
+    {
+      "case": "location",
+      "premise": "Marie Curie was born in Warsaw.",
+      "hypothesis": "Marie Curie was born in Paris.",
+      "expected_semantic_relation": "CONTRADICTED",
+      "entailment_score": 0.00020966093665639196,
+      "contradiction_score": 0.9991424820610066,
+      "neutral_score": 0.0006478570023370459,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 17,
+      "tokenization_ms": 0.21099999867146835,
+      "inference_ms": 18.958100001327693
+    },
+    {
+      "case": "compound",
+      "premise": "Marie Curie was born in Warsaw.",
+      "hypothesis": "Marie Curie was born in Warsaw and won two Nobel Prizes.",
+      "expected_semantic_relation": "INSUFFICIENT_EVIDENCE",
+      "entailment_score": 0.00022123028731554255,
+      "contradiction_score": 0.002462495546068971,
+      "neutral_score": 0.9973162741666154,
+      "predicted_nli_class": "INSUFFICIENT_EVIDENCE",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 22,
+      "tokenization_ms": 0.24929999926825985,
+      "inference_ms": 21.978199998557102
+    },
+    {
+      "case": "multi_sentence",
+      "premise": "Marie Curie was born in Warsaw. She won two Nobel Prizes.",
+      "hypothesis": "Marie Curie was born in Warsaw and won two Nobel Prizes.",
+      "expected_semantic_relation": "SUPPORTED",
+      "entailment_score": 0.9954455806495517,
+      "contradiction_score": 0.00037224555964779214,
+      "neutral_score": 0.004182173790800396,
+      "predicted_nli_class": "SUPPORTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 28,
+      "tokenization_ms": 0.38380000114557333,
+      "inference_ms": 21.943899999314453
+    },
+    {
+      "case": "ambiguous",
+      "premise": "The report says the treatment might work, but the results are inconclusive.",
+      "hypothesis": "The treatment works.",
+      "expected_semantic_relation": "INSUFFICIENT_EVIDENCE",
+      "entailment_score": 0.0012330298298935357,
+      "contradiction_score": 0.9829772643125749,
+      "neutral_score": 0.01578970585753141,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 21,
+      "tokenization_ms": 0.28359999851090834,
+      "inference_ms": 17.342299997835653
+    },
+    {
+      "case": "hedged",
+      "premise": "The drug may reduce symptoms in some patients.",
+      "hypothesis": "The drug definitely reduces symptoms in all patients.",
+      "expected_semantic_relation": "INSUFFICIENT_EVIDENCE",
+      "entailment_score": 0.00017701133859513316,
+      "contradiction_score": 0.9961013719734642,
+      "neutral_score": 0.0037216166879408723,
+      "predicted_nli_class": "CONTRADICTED",
+      "score_is_calibrated": false,
+      "truncated": false,
+      "token_count": 21,
+      "tokenization_ms": 0.21769999875687063,
+      "inference_ms": 16.705300000467105
+    },
+    {
+      "case": "missing",
+      "scores": null,
+      "aggregate": [
+        "INSUFFICIENT_EVIDENCE",
+        "no_decisive_usable_evidence"
+      ]
+    },
+    {
+      "case": "conflicting",
+      "evidence": [
+        {
+          "snippet": "The Eiffel Tower opened in 1889.",
+          "local_nli": {
+            "entailment_score": 0.9954265886335366,
+            "contradiction_score": 0.0006740478583660595,
+            "neutral_score": 0.003899363508097237,
+            "predicted_nli_class": "SUPPORTED",
+            "score_is_calibrated": false,
+            "truncated": false,
+            "token_count": 17,
+            "tokenization_ms": 0.2609000002848916,
+            "inference_ms": 52.71079999874928
+          }
+        },
+        {
+          "snippet": "The Eiffel Tower opened in 1989.",
+          "local_nli": {
+            "entailment_score": 0.0003732443144998353,
+            "contradiction_score": 0.9984898586529181,
+            "neutral_score": 0.0011368970325822,
+            "predicted_nli_class": "CONTRADICTED",
+            "score_is_calibrated": false,
+            "truncated": false,
+            "token_count": 17,
+            "tokenization_ms": 0.2609000002848916,
+            "inference_ms": 52.71079999874928
+          }
+        }
+      ],
+      "raw_aggregation": [
+        "INSUFFICIENT_EVIDENCE",
+        "conflicting_evidence"
+      ]
+    }
+  ]
+}

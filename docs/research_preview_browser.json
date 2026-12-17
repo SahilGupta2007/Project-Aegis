@@ -1,0 +1,24 @@
+{
+  "saved_examples_rendered": 13,
+  "saved_mode_api_requests": 0,
+  "external_api_requests": 0,
+  "mobile_horizontal_overflow": false,
+  "mocked_production_verdict": "REVIEW",
+  "production_threshold_unchanged": 0.75,
+  "page_errors": [],
+  "screenshots": [
+    "docs/figures/research_preview_desktop.png",
+    "docs/figures/research_preview_mobile.png"
+  ],
+  "scope": "Local frontend; all API routes blocked or mocked. No live inference or retrieval.",
+  "production_build": {
+    "saved_examples_rendered": 13,
+    "saved_mode_api_requests": 0,
+    "development_only_live_cards_absent": true
+  },
+  "actual_react_fastapi_health_connection": {
+    "http_status": 200,
+    "provider_observations": 0,
+    "inspection_calls": 0
+  }
+}

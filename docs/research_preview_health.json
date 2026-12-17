@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "latency_ms": 452.2,
+  "provider_observations": 0,
+  "scope": "Local liveness/configuration request only; no inference or retrieval requested",
+  "backend_startup_rss_bytes": 66715648,
+  "backend_startup_peak_rss_bytes": 66715648,
+  "nli_model_loaded_for_measurement": false
+}
